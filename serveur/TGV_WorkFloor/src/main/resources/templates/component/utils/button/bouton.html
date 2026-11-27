@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<button th:fragment="bouton(libelle, type, variante, id, desactive, classes)"
+        th:type="${type} ?: 'button'"
+        th:id="${id}"
+        th:disabled="${desactive}"
+        th:class="'btn btn-' + (${variante} ?: 'primaire')"
+        th:classappend="${classes}"
+        th:text="${libelle}">Valider</button>
+</body>
+</html>

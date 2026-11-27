@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="contenu">
+    <style>
+        .story { border: 1px solid #ccc; border-radius: 6px; margin: 1rem 0; }
+        .story-titre { margin: 0; padding: .5rem 1rem; background: #f3f3f3; font-weight: bold; }
+        .story-apercu { padding: 1.5rem 1rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+        .story-code { margin: 0; padding: 1rem; background: #1e1e1e; color: #ddd; overflow-x: auto; }
+    </style>
+
+    <h1>Librairie de composants</h1>
+
+    <!-- ===== Composant : bouton ===== -->
+    <h2>Bouton</h2>
+
+    <div class="story">
+        <p class="story-titre">Variantes</p>
+        <div class="story-apercu">
+            <button th:replace="~{component/utils/button/bouton :: bouton('Primaire', 'button', 'primaire', null, false, null)}"></button>
+            <button th:replace="~{component/utils/button/bouton :: bouton('Secondaire', 'button', 'secondaire', null, false, null)}"></button>
+            <button th:replace="~{component/utils/button/bouton :: bouton('Danger', 'button', 'danger', null, false, null)}"></button>
+        </div>
+        <pre class="story-code" th:inline="none"><code>&lt;button th:replace="~{component/utils/button/bouton :: bouton('Primaire', 'button', 'primaire', null, false, null)}"&gt;&lt;/button&gt;</code></pre>
+    </div>
+
+    <div class="story">
+        <p class="story-titre">Désactivé</p>
+        <div class="story-apercu">
+            <button th:replace="~{component/utils/button/bouton :: bouton('Indisponible', 'button', 'primaire', null, true, null)}"></button>
+        </div>
+        <pre class="story-code" th:inline="none"><code>&lt;button th:replace="~{component/utils/button/bouton :: bouton('Indisponible', 'button', 'primaire', null, true, null)}"&gt;&lt;/button&gt;</code></pre>
+    </div>
+
+    <div class="story">
+        <p class="story-titre">Type submit, avec id et classe supplémentaire</p>
+        <div class="story-apercu">
+            <button th:replace="~{component/utils/button/bouton :: bouton('Enregistrer', 'submit', 'primaire', 'btn-enregistrer', false, 'ma-classe')}"></button>
+        </div>
+        <pre class="story-code" th:inline="none"><code>&lt;button th:replace="~{component/utils/button/bouton :: bouton('Enregistrer', 'submit', 'primaire', 'btn-enregistrer', false, 'ma-classe')}"&gt;&lt;/button&gt;</code></pre>
+    </div>
+
+    <!-- Pour un nouveau composant : copier un bloc .story et changer l'appel -->
+</section>
+</body>
+</html>

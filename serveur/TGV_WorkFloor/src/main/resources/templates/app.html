@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" th:href="@{/css/bouton.css}">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>T.G.V Atelier</title>
 </head>
 <body>
-    <h1>TEST</h1>
+<main>
+    <th:block th:replace="~{${feature} :: contenu}"></th:block>
+</main>
 </body>
 </html>
