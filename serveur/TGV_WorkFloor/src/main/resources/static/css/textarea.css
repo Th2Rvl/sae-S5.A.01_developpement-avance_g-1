@@ -1,0 +1,24 @@
+.champ {
+    --champ-couleur: #1f3a5f;
+    --champ-rayon: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+}
+.champ-label { font-weight: 500; }
+.champ textarea {
+    padding: .7rem 1rem;
+    font: inherit;
+    border: 1px solid #8a8f98;
+    border-radius: var(--champ-rayon);
+    background: transparent;
+    resize: vertical;
+}
+.champ textarea:focus {
+    outline: none;
+    border-color: var(--champ-couleur);
+    box-shadow: 0 0 0 2px var(--champ-couleur);
+}
+.champ textarea:disabled { opacity: .5; cursor: not-allowed; }
+.champ textarea[aria-invalid="true"] { border-color: #dc2626; }
+.champ-erreur { margin: 0; color: #dc2626; font-size: .875rem; }
