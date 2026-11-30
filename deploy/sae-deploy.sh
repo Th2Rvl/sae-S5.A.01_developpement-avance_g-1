@@ -13,6 +13,9 @@ SAE="$(cd "$ICI/../.." && pwd)"                        # .../sae-s5 (docker-comp
 ACTION="${1:-}"
 CIBLE="${2:-}"
 
+# Via sudo, le dossier courant reste celui du compte "deploy" (/home/deploy), illisible
+cd "$SAE"
+
 # API de production : le service "api" du compose utilise l'image publiée par la CI
 #   image: ghcr.io/th2rvl/tgv-workfloor:latest
 COMPOSE=(docker compose --project-directory "$SAE")
