@@ -1,6 +1,7 @@
 # =============================================================================
 # CI de la base de données : vérifie à chaque pull request que les migrations
 # Flyway s'appliquent correctement sur une vraie base MySQL 8.4 jetable.
+# Construit aussi l'image Docker de l'API et la publie sur ghcr.io après un merge dans main.
 # =============================================================================
 name: CI base de données
 
@@ -109,11 +110,60 @@ jobs:
         run: $FLYWAY info
 
   # ---------------------------------------------------------------------------
+  # Image Docker de l'API (DEV008) : construite à chaque PR pour vérifier que le
+  # Dockerfile compile, publiée sur ghcr.io seulement après un merge dans main
+  # ---------------------------------------------------------------------------
+  image-api:
+    name: Image Docker de l'API
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read                  # lire le dépôt
+      packages: write                 # publier l'image sur ghcr.io avec le GITHUB_TOKEN
+    env:
+      PUBLIER: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    steps:
+      - name: Récupérer le code de la branche
+        uses: actions/checkout@v5
+
+      - name: Préparer Docker Buildx       # moteur de build qui gère le cache entre deux exécutions
+        uses: docker/setup-buildx-action@v4
+
+      - name: Se connecter au registre GitHub (ghcr.io)
+        if: env.PUBLIER == 'true'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}   # jeton fourni par GitHub, aucun secret à créer
+
+      - name: Calculer le nom et les tags de l'image
+        id: meta
+        uses: docker/metadata-action@v6    # met aussi le nom en minuscules, exigé par ghcr.io
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/tgv-workfloor
+          tags: |
+            # identifiant court du commit : version exacte, pour savoir ce qui tourne en prod
+            type=sha,prefix=
+            # latest : dernière version de main, celle que la prod récupère
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Construire l'image (et la publier sur main)
+        uses: docker/build-push-action@v7
+        with:
+          context: serveur/TGV_WorkFloor  # même contexte qu'en local : docker build serveur/TGV_WorkFloor
+          push: ${{ env.PUBLIER == 'true' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha            # réutilise les couches du build précédent
+          cache-to: type=gha,mode=max
+
+  # ---------------------------------------------------------------------------
   # Déploiement en PRODUCTION : après un merge dans main, APRÈS approbation
   # ---------------------------------------------------------------------------
   deploiement-prod:
     name: Déploiement production
-    needs: migrations
+    needs: [migrations, image-api]          # base testée ET image publiée
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment: production                 # attend l'approbation manuelle
