@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Librairie de composants (façon Storybook), servie sur /librairie.
+
+  Ajouter un composant :
+    1. créer feature/librairie/stories/<idComposant>.html avec, pour chaque variante :
+         - un fragment <idVariante>      : l'aperçu (appel(s) du composant)
+         - un fragment <idVariante>Code  : le code à copier (balise <code>)
+    2. le déclarer ci-dessous dans le catalogue (th:with) avec ses variantes.
+  Le volet de gauche et les cadres d'aperçu sont générés à partir du catalogue.
+-->
+<section th:fragment="contenu" class="librairie"
+         th:with="catalogue=${ {
+             {id:'bouton', nom:'Bouton', variantes:{
+                 {id:'plein', nom:'Plein (par défaut)'},
+                 {id:'contour', nom:'Contour'},
+                 {id:'texte', nom:'Texte seul'},
+                 {id:'danger', nom:'Danger'},
+                 {id:'petit', nom:'Petit'},
+                 {id:'grand', nom:'Grand, pleine largeur'},
+                 {id:'personnalise', nom:'Couleur et arrondi personnalisés'},
+                 {id:'desactive', nom:'Désactivé'},
+                 {id:'submit', nom:'Type submit, id et classe'}
+             }}
+         } }">
+    <link rel="stylesheet" th:href="@{/css/librairie.css}">
+
+    <nav th:replace="~{feature/librairie/librairieMenu :: librairieMenu(${catalogue})}"></nav>
+
+    <div class="librairie__stories">
+        <th:block th:each="composant : ${catalogue}">
+            <th:block th:each="variante : ${composant['variantes']}">
+                <article th:replace="~{feature/librairie/librairieStory :: librairieStory(${composant}, ${variante})}"></article>
+            </th:block>
+        </th:block>
+    </div>
+
+    <script th:src="@{/js/librairie.js}" defer></script>
+</section>
+</body>
+</html>

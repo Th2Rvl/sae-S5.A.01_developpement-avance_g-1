@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant bouton (component/utils/button/bouton.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="plein">
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Enregistrer')}"></button>
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Nouveau client', icone='plus')}"></button>
+</th:block>
+<code th:fragment="pleinCode">&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Enregistrer')}"&gt;&lt;/button&gt;
+&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Nouveau client', icone='plus')}"&gt;&lt;/button&gt;</code>
+
+<th:block th:fragment="contour">
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Rechercher', variante='contour')}"></button>
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Filtrer', contour=true)}"></button>
+</th:block>
+<code th:fragment="contourCode">&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Rechercher', variante='contour')}"&gt;&lt;/button&gt;
+&lt;!-- équivalent, conservé pour la rétrocompatibilité --&gt;
+&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Filtrer', contour=true)}"&gt;&lt;/button&gt;</code>
+
+<th:block th:fragment="texte">
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Annuler', variante='texte')}"></button>
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Enregistrer')}"></button>
+</th:block>
+<code th:fragment="texteCode">&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Annuler', variante='texte')}"&gt;&lt;/button&gt;
+&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Enregistrer')}"&gt;&lt;/button&gt;</code>
+
+<th:block th:fragment="danger">
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Annuler', variante='texte')}"></button>
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Supprimer définitivement', variante='danger')}"></button>
+</th:block>
+<code th:fragment="dangerCode">&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Supprimer définitivement', variante='danger')}"&gt;&lt;/button&gt;</code>
+
+<th:block th:fragment="petit">
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='OK', variante='contour', taille='petit')}"></button>
+</th:block>
+<code th:fragment="petitCode">&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='OK', variante='contour', taille='petit')}"&gt;&lt;/button&gt;</code>
+
+<th:block th:fragment="grand">
+    <div style="width: 336px">
+        <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Se connecter', taille='grand', pleineLargeur=true, type='submit')}"></button>
+    </div>
+</th:block>
+<code th:fragment="grandCode">&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Se connecter', taille='grand', pleineLargeur=true, type='submit')}"&gt;&lt;/button&gt;</code>
+
+<th:block th:fragment="personnalise">
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Couleur orange', couleur='#B85209')}"></button>
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Arrondi 4px', rayon='4px')}"></button>
+</th:block>
+<code th:fragment="personnaliseCode">&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Couleur orange', couleur='#B85209')}"&gt;&lt;/button&gt;
+&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Arrondi 4px', rayon='4px')}"&gt;&lt;/button&gt;</code>
+
+<th:block th:fragment="desactive">
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Indisponible', desactive=true)}"></button>
+</th:block>
+<code th:fragment="desactiveCode">&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Indisponible', desactive=true)}"&gt;&lt;/button&gt;</code>
+
+<th:block th:fragment="submit">
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Enregistrer', type='submit', id='btn-enregistrer', classes='ma-classe')}"></button>
+</th:block>
+<code th:fragment="submitCode">&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Enregistrer', type='submit', id='btn-enregistrer', classes='ma-classe')}"&gt;&lt;/button&gt;</code>
+
+</body>
+</html>
