@@ -1,23 +1,46 @@
-/* Composant textarea (component/utils/textArea/textarea.html)
-   Le conteneur .champ, .champ-aide et .message-erreur sont définis
-   dans component/utils/champ.css (chargé avec ce composant). */
+/* Composant textarea (component/utils/textArea/textarea.html) : valeurs de la maquette Figma */
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: inherit;
+}
+
+/* ---------- Libellé « Remarque (facultatif) » ---------- */
+.champ-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--texte, #1A1F24);
+}
+
+.champ-facultatif {
+    font-weight: 400;
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* ---------- Zone de saisie ---------- */
 .champ textarea {
     box-sizing: border-box;
     width: 100%;
-    padding: 10px 12px;
-    font: inherit;
-    background: var(--surface, #fff);
+    min-height: 79px;                /* hauteur de la maquette (3 lignes) */
+    padding: 10px 11px;              /* + 1px de bordure = texte à 12px du bord */
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.2;
+    color: var(--texte, #1A1F24);
+    background: var(--surface, #FFFFFF);
     border: 1px solid var(--contour, #79828D);
     border-radius: 4px;
     resize: vertical;
 }
 
 .champ textarea::placeholder {
-    color: var(--texte-secondaire, #56606B);
+    color: #757575;
 }
 
 .champ textarea:focus-visible {
-    outline: 2px solid #F28C28;
+    outline: 2px solid var(--tgv-orange-vif, #F28C28);
     outline-offset: 2px;
 }
 
@@ -26,6 +49,23 @@
     cursor: not-allowed;
 }
 
+/* Erreur : contour rouge 2px ; le padding baisse d'1px pour que le texte ne bouge pas */
 .champ textarea.champ-erreur {
+    padding: 9px 10px;
     border: 2px solid var(--erreur, #B3261E);
+}
+
+/* ---------- Textes sous le champ ---------- */
+.champ-aide,
+.message-erreur {
+    margin: 0;
+    font-size: 13px;
+}
+
+.champ-aide {
+    color: var(--texte-secondaire, #56606B);
+}
+
+.message-erreur {
+    color: var(--erreur, #B3261E);
 }
