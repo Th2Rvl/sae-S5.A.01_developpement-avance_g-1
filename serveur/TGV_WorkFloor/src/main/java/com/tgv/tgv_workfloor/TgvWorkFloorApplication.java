@@ -9,12 +9,7 @@ public class TgvWorkFloorApplication {
 
     public static void main(String[] args) {
 
-        //SpringApplication.run(TgvWorkFloorApplication.class, args);
-        var console = System.console();
-        String mdp = (console != null)
-                ? new String(console.readPassword("Mot de passe : "))   // saisie masquée
-                : args[0];
-        System.out.println(new BCryptPasswordEncoder().encode(mdp));
+        SpringApplication.run(TgvWorkFloorApplication.class, args);
     }
 
 }

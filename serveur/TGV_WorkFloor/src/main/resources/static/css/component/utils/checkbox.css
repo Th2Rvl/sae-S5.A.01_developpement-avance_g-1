@@ -1,0 +1,23 @@
+/* ---------- checkbox (atome) ---------- */
+.checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--texte);
+    cursor: pointer;
+}
+
+.checkbox__case {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--tgv-bleu);
+    cursor: pointer;
+}
+
+.checkbox__case:focus-visible {
+    outline: 2px solid var(--tgv-bleu);
+    outline-offset: 2px;
+}

@@ -13,6 +13,6 @@ public class ConnexionController {
     /** GET /connexion : renvoie le template feature/connexion/connexion. */
     @GetMapping("/connexion")
     public String afficherConnexion() {
-        throw new UnsupportedOperationException("À implémenter");
+        return "feature/connexion/connexion";
     }
 }
