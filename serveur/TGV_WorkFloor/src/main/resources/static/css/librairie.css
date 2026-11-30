@@ -1,0 +1,135 @@
+/* Librairie de composants (/librairie) */
+body:has(.librairie) {
+    margin: 0;
+    font-family: Roboto, system-ui, sans-serif;
+    background: #F2F4F7;
+    color: #1A1F24;
+}
+
+.librairie {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+/* ---------- Volet de gauche ---------- */
+.librairie-menu {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 24px 12px;
+    background: #FFFFFF;
+    border-right: 1px solid #DCE1E8;
+}
+
+.librairie-menu__titre {
+    margin: 0 0 12px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: #56606B;
+}
+
+.librairie-menu__liste,
+.librairie-menu__variantes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.librairie-menu__nom {
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.librairie-menu__nom:hover {
+    background: #F2F4F7;
+}
+
+.librairie-menu__variantes {
+    margin: 2px 0 8px 12px;
+    padding-left: 12px;
+    border-left: 1px solid #DCE1E8;
+}
+
+.librairie-menu__lien {
+    display: block;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #56606B;
+    text-decoration: none;
+}
+
+.librairie-menu__lien:hover {
+    background: #F2F4F7;
+    color: #1A1F24;
+}
+
+.librairie-menu__lien--actif,
+.librairie-menu__lien--actif:hover {
+    background: #E3EDF9;
+    color: #1E3A5F;
+    font-weight: 500;
+}
+
+/* ---------- Zone d'aperçu : une variante à la fois ---------- */
+.librairie__stories {
+    padding: 32px;
+    min-width: 0;
+}
+
+.story {
+    display: none;
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgb(16 24 40 / .12);
+    overflow: hidden;
+}
+
+/* La variante ciblée par l'ancre (#composant--variante), sinon la première */
+.story:target,
+.librairie__stories:not(:has(.story:target)) .story:first-child {
+    display: block;
+}
+
+.story__entete {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid #DCE1E8;
+}
+
+.story__composant {
+    margin: 0 0 4px;
+    font-size: 13px;
+    color: #56606B;
+}
+
+.story__titre {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.story__apercu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 40px 24px;
+}
+
+.story__code {
+    margin: 0;
+    padding: 16px 24px;
+    background: #1A1F24;
+    color: #DCE1E8;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-x: auto;
+}
