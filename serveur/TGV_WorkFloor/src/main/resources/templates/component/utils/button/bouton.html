@@ -1,13 +1,37 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
+<!--
+  Bouton de l'interface Atelier (valeurs de la maquette Figma).
+  Paramètres nommés, tous optionnels sauf libelle :
+    libelle       : texte du bouton
+    variante      : 'plein' (défaut) | 'contour' | 'texte' | 'danger'
+    contour       : true = raccourci pour variante='contour' (rétrocompatibilité)
+    taille        : null (40px) | 'petit' (36px) | 'grand' (44px, texte 15px)
+    pleineLargeur : true = occupe toute la largeur du conteneur
+    icone         : 'plus' = icône « + » de la maquette ; tout autre texte est affiché tel quel
+    couleur, rayon: surcharge de la couleur principale et de l'arrondi
+    desactive, type, id, classes : attributs HTML
+  Usage : <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Nouveau client', icone='plus')}"></button>
+-->
 <button th:fragment="bouton"
+        th:with="v=${variante} ?: (${contour} ? 'contour' : 'plein')"
         th:type="${type} ?: 'button'"
         th:id="${id}"
         th:disabled="${desactive}"
-        th:class="'btn' + (${contour} ? ' btn-contour' : '') + (${classes} != null ? ' ' + ${classes} : '')"
+        th:class="|btn btn--${v}|
+                  + (${taille} != null ? ' btn--' + ${taille} : '')
+                  + (${pleineLargeur} ? ' btn--pleine-largeur' : '')
+                  + (${icone} != null ? ' btn--avec-icone' : '')
+                  + (${classes} != null ? ' ' + ${classes} : '')"
         th:style="(${couleur} != null ? '--btn-couleur:' + ${couleur} + ';' : '') + (${rayon} != null ? '--btn-rayon:' + ${rayon} + ';' : '')">
-    <span th:if="${icone}" th:text="${icone}" class="btn-icone"></span>
+    <th:block th:if="${icone}">
+        <svg th:if="${icone == 'plus'}" class="btn__icone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" fill="none"
+             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <path d="M9 3.75V14.25M3.75 9H14.25"/>
+        </svg>
+        <span th:unless="${icone == 'plus'}" class="btn__icone" th:text="${icone}" aria-hidden="true"></span>
+    </th:block>
     <span th:text="${libelle}">Valider</span>
 </button>
 </body>

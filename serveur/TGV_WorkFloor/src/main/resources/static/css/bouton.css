@@ -1,21 +1,130 @@
+/* Bouton : valeurs de la maquette Figma (Interface Atelier) */
 .btn {
-    --btn-couleur: #1e3a5f;
+    --btn-couleur: #1E3A5F;
     --btn-rayon: 999px;
+    box-sizing: border-box;
     display: inline-flex;
     align-items: center;
-    gap: .5rem;
-    padding: .6rem 1.4rem;
-    font: inherit;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 23px;                 /* + 1px de bordure = 24px */
+    font-family: inherit;
+    font-size: 14px;
     font-weight: 500;
-    color: #fff;
+    line-height: 1;
+    white-space: nowrap;
+    color: #FFFFFF;
     background: var(--btn-couleur);
     border: 1px solid var(--btn-couleur);
     border-radius: var(--btn-rayon);
     cursor: pointer;
+    position: relative;
+    overflow: hidden;                /* l'onde reste dans le bouton */
+    isolation: isolate;              /* voile et onde passent sous le texte */
 }
-.btn-contour {
+
+/* ---------- Survol et appui : voile de la couleur du texte ---------- */
+.btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity .15s ease;
+    pointer-events: none;
+}
+
+.btn:hover:not(:disabled)::before {
+    opacity: .08;
+}
+
+.btn:active:not(:disabled)::before {
+    opacity: .12;
+}
+
+/* ---------- Effet au clic : onde qui s'agrandit (voir static/js/bouton.js) ---------- */
+.btn__onde {
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .24;
+    transform: scale(0);
+    animation: btn-onde .5s ease-out forwards;
+    pointer-events: none;
+}
+
+@keyframes btn-onde {
+    to {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn::before {
+        transition: none;
+    }
+
+    .btn__onde {
+        display: none;
+    }
+}
+
+.btn:focus-visible {
+    outline: 2px solid #F28C28;
+    outline-offset: 2px;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* ---------- Variantes ---------- */
+.btn--contour {
+    padding: 0 19px;                 /* + 1px de bordure = 20px */
     color: var(--btn-couleur);
     background: transparent;
     border-color: #79828D;
 }
-.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.btn--texte {
+    padding: 0 15px;                 /* + 1px de bordure = 16px */
+    color: var(--btn-couleur);
+    background: transparent;
+    border-color: transparent;
+}
+
+.btn--danger {
+    --btn-couleur: #B3261E;
+}
+
+/* ---------- Avec icône (« Nouveau client ») ---------- */
+.btn--avec-icone {
+    padding: 0 19px 0 15px;          /* + 1px de bordure = 20px / 16px */
+}
+
+.btn__icone {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+/* ---------- Tailles ---------- */
+.btn--petit {
+    height: 36px;
+    padding: 0 13px;                 /* « OK » du suivi des pièces */
+}
+
+.btn--grand {
+    height: 44px;
+    font-size: 15px;                 /* « Se connecter » */
+}
+
+.btn--pleine-largeur {
+    display: flex;
+    width: 100%;
+}

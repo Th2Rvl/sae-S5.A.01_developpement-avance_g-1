@@ -1,62 +1,43 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
-<section th:fragment="contenu">
-    <style>
-        .story { border: 1px solid #ccc; border-radius: 6px; margin: 1rem 0; }
-        .story-titre { margin: 0; padding: .5rem 1rem; background: #f3f3f3; font-weight: bold; }
-        .story-apercu { padding: 1.5rem 1rem; display: flex; gap: 1rem; flex-wrap: wrap; }
-        .story-code { margin: 0; padding: 1rem; background: #1e1e1e; color: #ddd; overflow-x: auto; }
-    </style>
+<!--
+  Librairie de composants (façon Storybook), servie sur /librairie.
 
-    <h1>Librairie de composants</h1>
+  Ajouter un composant :
+    1. créer feature/librairie/stories/<idComposant>.html avec, pour chaque variante :
+         - un fragment <idVariante>      : l'aperçu (appel(s) du composant)
+         - un fragment <idVariante>Code  : le code à copier (balise <code>)
+    2. le déclarer ci-dessous dans le catalogue (th:with) avec ses variantes.
+  Le volet de gauche et les cadres d'aperçu sont générés à partir du catalogue.
+-->
+<section th:fragment="contenu" class="librairie"
+         th:with="catalogue=${ {
+             {id:'bouton', nom:'Bouton', variantes:{
+                 {id:'plein', nom:'Plein (par défaut)'},
+                 {id:'contour', nom:'Contour'},
+                 {id:'texte', nom:'Texte seul'},
+                 {id:'danger', nom:'Danger'},
+                 {id:'petit', nom:'Petit'},
+                 {id:'grand', nom:'Grand, pleine largeur'},
+                 {id:'personnalise', nom:'Couleur et arrondi personnalisés'},
+                 {id:'desactive', nom:'Désactivé'},
+                 {id:'submit', nom:'Type submit, id et classe'}
+             }}
+         } }">
+    <link rel="stylesheet" th:href="@{/css/librairie.css}">
 
-    <!-- ===== Composant : bouton ===== -->
-    <h2>Bouton</h2>
+    <nav th:replace="~{feature/librairie/librairieMenu :: librairieMenu(${catalogue})}"></nav>
 
-    <div class="story">
-        <p class="story-titre">Plein (par défaut)</p>
-        <div class="story-apercu">
-            <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Nouvelle commande', icone='+')}"></button>
-            <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Valider')}"></button>
-        </div>
-        <pre class="story-code"><code>&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Nouvelle commande', icone='+')}"&gt;&lt;/button&gt;</code></pre>
+    <div class="librairie__stories">
+        <th:block th:each="composant : ${catalogue}">
+            <th:block th:each="variante : ${composant['variantes']}">
+                <article th:replace="~{feature/librairie/librairieStory :: librairieStory(${composant}, ${variante})}"></article>
+            </th:block>
+        </th:block>
     </div>
 
-    <div class="story">
-        <p class="story-titre">Transparent (contour=true)</p>
-        <div class="story-apercu">
-            <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Filtrer', contour=true)}"></button>
-        </div>
-        <pre class="story-code"><code>&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Filtrer', contour=true)}"&gt;&lt;/button&gt;</code></pre>
-    </div>
-
-    <div class="story">
-        <p class="story-titre">Couleur et arrondi personnalisés</p>
-        <div class="story-apercu">
-            <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Supprimer', couleur='#dc2626', rayon='4px')}"></button>
-            <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Annuler', couleur='#dc2626', contour=true)}"></button>
-        </div>
-        <pre class="story-code"><code>&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Supprimer', couleur='#dc2626', rayon='4px')}"&gt;&lt;/button&gt;</code></pre>
-    </div>
-
-    <div class="story">
-        <p class="story-titre">Désactivé</p>
-        <div class="story-apercu">
-            <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Indisponible', desactive=true)}"></button>
-        </div>
-        <pre class="story-code"><code>&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Indisponible', desactive=true)}"&gt;&lt;/button&gt;</code></pre>
-    </div>
-
-    <div class="story">
-        <p class="story-titre">Type submit, avec id et classe supplémentaire</p>
-        <div class="story-apercu">
-            <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Enregistrer', type='submit', id='btn-enregistrer', classes='ma-classe')}"></button>
-        </div>
-        <pre class="story-code"><code>&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Enregistrer', type='submit', id='btn-enregistrer', classes='ma-classe')}"&gt;&lt;/button&gt;</code></pre>
-    </div>
-
-    <!-- Pour un nouveau composant : copier un bloc .story et changer l'appel -->
+    <script th:src="@{/js/librairie.js}" defer></script>
 </section>
 </body>
 </html>
