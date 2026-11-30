@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!--
+      Feuille de style nécessaire au header et à ses sous-composants.
+      Usage (dans le <head> de la page) : <th:block th:replace="~{component/header/header :: styles}"></th:block>
+    -->
+    <th:block th:fragment="styles">
+        <link rel="stylesheet" th:href="@{/css/component/header/header.css}">
+    </th:block>
+</head>
+<body>
+<!--
+  Organisme : barre d'en-tête des pages de l'atelier (fil d'Ariane + date du jour).
+  Paramètre fil : liste ordonnée de maps {libelle:'…', url:'…'} ; le dernier élément est la page courante
+                  (affiché sans lien). url peut être omise.
+  La date vient de l'attribut de modèle ${dateDuJour} (voir EnTeteControllerAdvice).
+  Usage :
+    <th:block th:with="fil=${ {{libelle:'Atelier', url:'/atelier'}, {libelle:'Commandes', url:'/atelier/commandes'}, {libelle:'CMD-0191'}} }">
+        <header th:replace="~{component/header/header :: header(${fil})}"></header>
+    </th:block>
+-->
+<header th:fragment="header(fil)" class="header">
+    <nav th:replace="~{component/header/headerFilAriane :: headerFilAriane(${fil})}"></nav>
+    <span th:replace="~{component/header/headerDate :: headerDate(${dateDuJour})}"></span>
+</header>
+</body>
+</html>

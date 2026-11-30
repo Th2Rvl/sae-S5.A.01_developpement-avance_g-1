@@ -6,11 +6,17 @@
     <title>Tableau de bord · T.G.V Atelier</title>
     <link rel="stylesheet" th:href="@{/css/base.css}">
     <th:block th:replace="~{component/navbar/navbar :: styles}"></th:block>
+    <th:block th:replace="~{component/header/header :: styles}"></th:block>
 </head>
 <body class="page">
     <aside th:replace="~{component/navbar/navbar :: navbar('tableauDeBord', 'Responsable commandes', false)}"></aside>
-    <main class="page__contenu">
-        <!-- Contenu du tableau de bord à venir -->
-    </main>
+    <div class="page__contenu">
+        <th:block th:with="fil=${ {{libelle:'Atelier', url:'/atelier'}} }">
+            <header th:replace="~{component/header/header :: header(${fil})}"></header>
+        </th:block>
+        <main>
+            <!-- Contenu du tableau de bord à venir -->
+        </main>
+    </div>
 </body>
 </html>
