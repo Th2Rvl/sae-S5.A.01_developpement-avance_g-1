@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Champ de saisie sur une ligne (input) de l'interface Atelier.
+  Mode autonome : id, nom, valeur, erreur.
+  Mode lié à un formulaire (dans un <form th:object>) : champ='telephone'
+  (valeur, nom, id et erreurs viennent alors du serveur).
+  Paramètres facultatifs : libelle, type (text par défaut), facultatif, placeholder,
+  obligatoire, desactive, lectureSeule, maxlength, min, max, step, pattern,
+  autocomplete, aide, classes.
+  Le libellé est rendu par component/utils/label/label.html.
+  Usage : <div th:replace="~{component/utils/champ/champ :: champ(id='nom', nom='nom', libelle='Nom')}"></div>
+-->
+<div th:fragment="champ"
+     th:with="identifiant=${champ != null ? champ : (id != null ? id : nom)}"
+     th:class="'champ' + (${classes} != null ? ' ' + ${classes} : '')">
+    <label th:replace="~{component/utils/label/label :: label(libelle=${libelle}, pour=${identifiant}, facultatif=${facultatif})}"></label>
+
+    <!-- Mode lié au formulaire -->
+    <input th:if="${champ}"
+           th:field="*{__${champ}__}"
+           th:type="${type} ?: 'text'"
+           th:placeholder="${placeholder}"
+           th:errorclass="champ-erreur">
+
+    <!-- Mode autonome -->
+    <input th:unless="${champ}"
+           th:id="${identifiant}"
+           th:name="${nom != null ? nom : identifiant}"
+           th:type="${type} ?: 'text'"
+           th:value="${valeur}"
+           th:placeholder="${placeholder}"
+           th:classappend="${erreur} ? 'champ-erreur'"
+           th:aria-invalid="${erreur != null} ? 'true'"
+           th:required="${obligatoire}"
+           th:disabled="${desactive}"
+           th:readonly="${lectureSeule}"
+           th:attr="maxlength=${maxlength},
+                    min=${min},
+                    max=${max},
+                    step=${step},
+                    pattern=${pattern},
+                    autocomplete=${autocomplete}">
+
+    <p th:if="${champ} and ${#fields.hasErrors(champ)}"
+       th:errors="*{__${champ}__}" class="message-erreur"></p>
+    <p th:if="${erreur}" th:text="${erreur}" class="message-erreur"></p>
+
+    <p th:if="${aide}" th:text="${aide}" class="champ-aide"></p>
+</div>
+</body>
+</html>

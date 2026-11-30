@@ -1,0 +1,18 @@
+/* Composant libellé de champ (component/utils/label/label.html) */
+.champ-label {
+    display: block;
+    font-weight: 500;
+}
+
+/* Sous-libellé discret (ex. « Latitude », « Longitude ») */
+.champ-label--secondaire {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* Mention « (facultatif) » */
+.champ-facultatif {
+    font-weight: 400;
+    color: var(--texte-secondaire, #56606B);
+}

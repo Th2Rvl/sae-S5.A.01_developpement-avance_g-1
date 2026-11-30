@@ -1,17 +1,6 @@
-.champ {
-/* Composant textarea (component/utils/textarea/textarea.html) */
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-.champ-label {
-    display: block;
-    font-weight: 500;
-}
-.champ-facultatif {
-    font-weight: 400;
-    color: var(--texte-secondaire, #56606B);
-}
+/* Composant textarea (component/utils/textArea/textarea.html)
+   Le conteneur .champ, .champ-aide et .message-erreur sont définis
+   dans component/utils/champ.css (chargé avec ce composant). */
 .champ textarea {
     box-sizing: border-box;
     width: 100%;
@@ -22,20 +11,21 @@
     border-radius: 4px;
     resize: vertical;
 }
+
+.champ textarea::placeholder {
+    color: var(--texte-secondaire, #56606B);
+}
+
+.champ textarea:focus-visible {
+    outline: 2px solid #F28C28;
+    outline-offset: 2px;
+}
+
 .champ textarea:disabled {
     opacity: .5;
     cursor: not-allowed;
 }
+
 .champ textarea.champ-erreur {
     border: 2px solid var(--erreur, #B3261E);
-}
-.champ-aide {
-    margin: 0;
-    font-size: 12px;
-    color: var(--texte-secondaire, #56606B);
-}
-.message-erreur {
-    margin: 0;
-    font-size: 12px;
-    color: var(--erreur, #B3261E);
 }

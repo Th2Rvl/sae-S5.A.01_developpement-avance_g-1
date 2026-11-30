@@ -1,0 +1,49 @@
+/* Composant champ de saisie (component/utils/champ/champ.html)
+   Contient aussi le conteneur .champ, l'aide et le message d'erreur,
+   partagés avec le composant textarea. */
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.champ input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    font: inherit;
+    background: var(--surface, #fff);
+    border: 1px solid var(--contour, #79828D);
+    border-radius: 4px;
+}
+
+.champ input::placeholder {
+    color: var(--texte-secondaire, #56606B);
+}
+
+.champ input:focus-visible {
+    outline: 2px solid #F28C28;
+    outline-offset: 2px;
+}
+
+.champ input:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.champ input.champ-erreur {
+    border: 2px solid var(--erreur, #B3261E);
+}
+
+.champ-aide {
+    margin: 0;
+    font-size: 12px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.message-erreur {
+    margin: 0;
+    font-size: 12px;
+    color: var(--erreur, #B3261E);
+}

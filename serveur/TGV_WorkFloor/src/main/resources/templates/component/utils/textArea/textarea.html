@@ -10,10 +10,8 @@
   maxlength, obligatoire, desactive, lectureSeule, aide, classes.
 -->
 <div th:fragment="textarea" th:class="'champ' + (${classes} != null ? ' ' + ${classes} : '')">
-    <label th:if="${libelle}" th:for="${champ != null} ? ${champ} : ${id}" class="champ-label">
-        <span th:text="${libelle}">Libellé</span>
-        <span th:if="${facultatif}" class="champ-facultatif">(facultatif)</span>
-    </label>
+    <!-- Libellé rendu par le composant component/utils/label/label.html -->
+    <label th:replace="~{component/utils/label/label :: label(libelle=${libelle}, pour=${champ != null ? champ : id}, facultatif=${facultatif})}"></label>
 
     <!-- Mode lié au formulaire -->
     <textarea th:if="${champ}"
