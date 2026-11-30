@@ -6,7 +6,7 @@
   Mode autonome : id, nom, valeur, erreur.
   Mode lié à un formulaire (dans un <form th:object>) : champ='remarque'
   (valeur, nom, id et erreurs viennent alors du serveur).
-  Paramètres facultatifs : libelle, facultatif, placeholder, lignes (4 par défaut),
+  Paramètres facultatifs : libelle, facultatif, placeholder, lignes (3 par défaut, comme la maquette),
   maxlength, obligatoire, desactive, lectureSeule, aide, classes.
 -->
 <div th:fragment="textarea" th:class="'champ' + (${classes} != null ? ' ' + ${classes} : '')">
@@ -18,7 +18,7 @@
     <!-- Mode lié au formulaire -->
     <textarea th:if="${champ}"
               th:field="*{__${champ}__}"
-              th:rows="${lignes} ?: 4"
+              th:rows="${lignes} ?: 3"
               th:placeholder="${placeholder}"
               th:errorclass="champ-erreur"></textarea>
     <p th:if="${champ} and ${#fields.hasErrors(champ)}"
@@ -28,7 +28,7 @@
     <textarea th:unless="${champ}"
               th:id="${id}"
               th:name="${nom}"
-              th:rows="${lignes} ?: 4"
+              th:rows="${lignes} ?: 3"
               th:placeholder="${placeholder}"
               th:maxlength="${maxlength}"
               th:required="${obligatoire}"

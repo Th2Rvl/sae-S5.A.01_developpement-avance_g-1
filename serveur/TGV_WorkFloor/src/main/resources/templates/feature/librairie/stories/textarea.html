@@ -2,44 +2,44 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
 <!--
-  Stories du composant textarea (component/utils/textarea/textarea.html).
+  Stories du composant textarea (component/utils/textArea/textarea.html).
   Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
 -->
 
 <th:block th:fragment="simple">
     <div style="width: 336px">
-        <div th:replace="~{component/utils/textarea/textarea :: textarea(id='commentaire', nom='commentaire', libelle='Commentaire', placeholder='Saisir un commentaire')}"></div>
+        <div th:replace="~{component/utils/textArea/textarea :: textarea(id='commentaire', nom='commentaire', libelle='Commentaire', placeholder='Saisir un commentaire')}"></div>
     </div>
 </th:block>
-<code th:fragment="simpleCode">&lt;div th:replace="~{component/utils/textarea/textarea :: textarea(id='commentaire', nom='commentaire', libelle='Commentaire', placeholder='Saisir un commentaire')}"&gt;&lt;/div&gt;</code>
+<code th:fragment="simpleCode">&lt;div th:replace="~{component/utils/textArea/textarea :: textarea(id='commentaire', nom='commentaire', libelle='Commentaire', placeholder='Saisir un commentaire')}"&gt;&lt;/div&gt;</code>
 
 <th:block th:fragment="facultatif">
     <div style="width: 336px">
-        <div th:replace="~{component/utils/textarea/textarea :: textarea(id='remarque', nom='remarque', libelle='Remarque', facultatif=true, valeur='Accès chantier par l’arrière du bâtiment.')}"></div>
+        <div th:replace="~{component/utils/textArea/textarea :: textarea(id='remarque', nom='remarque', libelle='Remarque', facultatif=true, valeur='Accès chantier par l’arrière du bâtiment.')}"></div>
     </div>
 </th:block>
-<code th:fragment="facultatifCode">&lt;div th:replace="~{component/utils/textarea/textarea :: textarea(id='remarque', nom='remarque', libelle='Remarque', facultatif=true, valeur='Accès chantier par l’arrière du bâtiment.')}"&gt;&lt;/div&gt;</code>
+<code th:fragment="facultatifCode">&lt;div th:replace="~{component/utils/textArea/textarea :: textarea(id='remarque', nom='remarque', libelle='Remarque', facultatif=true, valeur='Accès chantier par l’arrière du bâtiment.')}"&gt;&lt;/div&gt;</code>
 
 <th:block th:fragment="lignes">
     <div style="width: 336px">
-        <div th:replace="~{component/utils/textarea/textarea :: textarea(id='notes', nom='notes', libelle='Notes', lignes=6, maxlength=200, aide='200 caractères maximum.')}"></div>
+        <div th:replace="~{component/utils/textArea/textarea :: textarea(id='notes', nom='notes', libelle='Notes', lignes=6, maxlength=200, aide='200 caractères maximum.')}"></div>
     </div>
 </th:block>
-<code th:fragment="lignesCode">&lt;div th:replace="~{component/utils/textarea/textarea :: textarea(id='notes', nom='notes', libelle='Notes', lignes=6, maxlength=200, aide='200 caractères maximum.')}"&gt;&lt;/div&gt;</code>
+<code th:fragment="lignesCode">&lt;div th:replace="~{component/utils/textArea/textarea :: textarea(id='notes', nom='notes', libelle='Notes', lignes=6, maxlength=200, aide='200 caractères maximum.')}"&gt;&lt;/div&gt;</code>
 
 <th:block th:fragment="erreur">
     <div style="width: 336px">
-        <div th:replace="~{component/utils/textarea/textarea :: textarea(id='adresse', nom='adresse', libelle='Adresse', obligatoire=true, erreur='Ce champ est obligatoire.')}"></div>
+        <div th:replace="~{component/utils/textArea/textarea :: textarea(id='adresse', nom='adresse', libelle='Adresse', obligatoire=true, erreur='Ce champ est obligatoire.')}"></div>
     </div>
 </th:block>
-<code th:fragment="erreurCode">&lt;div th:replace="~{component/utils/textarea/textarea :: textarea(id='adresse', nom='adresse', libelle='Adresse', obligatoire=true, erreur='Ce champ est obligatoire.')}"&gt;&lt;/div&gt;</code>
+<code th:fragment="erreurCode">&lt;div th:replace="~{component/utils/textArea/textarea :: textarea(id='adresse', nom='adresse', libelle='Adresse', obligatoire=true, erreur='Ce champ est obligatoire.')}"&gt;&lt;/div&gt;</code>
 
 <th:block th:fragment="desactive">
     <div style="width: 336px">
-        <div th:replace="~{component/utils/textarea/textarea :: textarea(id='reference', nom='reference', libelle='Référence', valeur='Non modifiable', desactive=true)}"></div>
+        <div th:replace="~{component/utils/textArea/textarea :: textarea(id='reference', nom='reference', libelle='Référence', valeur='Non modifiable', desactive=true)}"></div>
     </div>
 </th:block>
-<code th:fragment="desactiveCode">&lt;div th:replace="~{component/utils/textarea/textarea :: textarea(id='reference', nom='reference', libelle='Référence', valeur='Non modifiable', desactive=true)}"&gt;&lt;/div&gt;</code>
+<code th:fragment="desactiveCode">&lt;div th:replace="~{component/utils/textArea/textarea :: textarea(id='reference', nom='reference', libelle='Référence', valeur='Non modifiable', desactive=true)}"&gt;&lt;/div&gt;</code>
 
 </body>
 </html>
