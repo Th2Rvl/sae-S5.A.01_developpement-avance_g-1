@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Volet de gauche de la librairie : un groupe dépliable par composant, ses variantes en dessous.
+  Paramètre catalogue : liste de maps {id, nom, variantes:[{id, nom}]} (voir librairie.html)
+-->
+<nav th:fragment="librairieMenu(catalogue)" class="librairie-menu" aria-label="Composants">
+    <p class="librairie-menu__titre">Composants</p>
+    <ul class="librairie-menu__liste">
+        <li th:each="composant : ${catalogue}">
+            <details class="librairie-menu__composant" open>
+                <summary class="librairie-menu__nom" th:text="${composant['nom']}">Bouton</summary>
+                <ul class="librairie-menu__variantes">
+                    <li th:each="variante : ${composant['variantes']}">
+                        <a class="librairie-menu__lien"
+                           th:href="'#' + ${composant['id']} + '--' + ${variante['id']}"
+                           th:text="${variante['nom']}">Plein</a>
+                    </li>
+                </ul>
+            </details>
+        </li>
+    </ul>
+</nav>
+</body>
+</html>
