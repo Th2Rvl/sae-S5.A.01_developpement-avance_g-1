@@ -4,7 +4,7 @@
 <!--
   Atome : icône SVG (tracés exportés de la maquette Figma).
   Usage : <svg th:replace="~{component/utils/icon/icon :: icon('truck')}"></svg>
-  Noms disponibles : truck, layoutGrid, users, clipboard, sun, receipt, route
+  Noms disponibles : truck, layoutGrid, users, clipboard, sun, receipt, route, eye, eyeOff
   Le trait suit `currentColor` : la couleur se règle en CSS (color), la taille via la classe .icon.
 -->
 <th:block th:fragment="icon(name)" th:switch="${name}">
@@ -50,6 +50,17 @@
         <path d="M6.66667 15.8333C6.66667 16.7538 5.92047 17.5 5 17.5C4.07953 17.5 3.33333 16.7538 3.33333 15.8333C3.33333 14.9129 4.07953 14.1667 5 14.1667C5.92047 14.1667 6.66667 14.9129 6.66667 15.8333Z"/>
         <path d="M16.6667 4.16667C16.6667 5.08714 15.9205 5.83333 15 5.83333C14.0795 5.83333 13.3333 5.08714 13.3333 4.16667C13.3333 3.24619 14.0795 2.5 15 2.5C15.9205 2.5 16.6667 3.24619 16.6667 4.16667Z"/>
         <path d="M6.66667 15.8333H13.3333C14.1069 15.8333 14.8487 15.526 15.3957 14.9791C15.9427 14.4321 16.25 13.6902 16.25 12.9167C16.25 12.1431 15.9427 11.4013 15.3957 10.8543C14.8487 10.3073 14.1069 10 13.3333 10H6.66667C5.89312 10 5.15125 9.69271 4.60427 9.14573C4.05729 8.59875 3.75 7.85688 3.75 7.08333C3.75 6.30979 4.05729 5.56792 4.60427 5.02094C5.15125 4.47396 5.89312 4.16667 6.66667 4.16667H13.3333"/>
+    </svg>
+    <svg th:case="'eye'" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
+         stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M2.083 10C2.083 10 5 5 10 5C15 5 17.917 10 17.917 10C17.917 10 15 15 10 15C5 15 2.083 10 2.083 10Z"/>
+        <path d="M12.5 10C12.5 11.381 11.381 12.5 10 12.5C8.619 12.5 7.5 11.381 7.5 10C7.5 8.619 8.619 7.5 10 7.5C11.381 7.5 12.5 8.619 12.5 10Z"/>
+    </svg>
+    <svg th:case="'eyeOff'" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
+         stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M2.083 10C2.083 10 5 5 10 5C15 5 17.917 10 17.917 10C17.917 10 15 15 10 15C5 15 2.083 10 2.083 10Z"/>
+        <path d="M12.5 10C12.5 11.381 11.381 12.5 10 12.5C8.619 12.5 7.5 11.381 7.5 10C7.5 8.619 8.619 7.5 10 7.5C11.381 7.5 12.5 8.619 12.5 10Z"/>
+        <path d="M3.333 3.333L16.667 16.667"/>
     </svg>
 </th:block>
 </body>
