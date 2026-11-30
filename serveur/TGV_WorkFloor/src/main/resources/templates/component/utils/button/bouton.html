@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <body>
-<button th:fragment="bouton(libelle, type, variante, id, desactive, classes)"
+<button th:fragment="bouton"
         th:type="${type} ?: 'button'"
         th:id="${id}"
         th:disabled="${desactive}"
-        th:class="'btn btn-' + (${variante} ?: 'primaire')"
-        th:classappend="${classes}"
-        th:text="${libelle}">Valider</button>
+        th:class="'btn' + (${contour} ? ' btn-contour' : '') + (${classes} != null ? ' ' + ${classes} : '')"
+        th:style="(${couleur} != null ? '--btn-couleur:' + ${couleur} + ';' : '') + (${rayon} != null ? '--btn-rayon:' + ${rayon} + ';' : '')">
+    <span th:if="${icone}" th:text="${icone}" class="btn-icone"></span>
+    <span th:text="${libelle}">Valider</span>
+</button>
 </body>
 </html>
