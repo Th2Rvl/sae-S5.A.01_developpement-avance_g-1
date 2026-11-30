@@ -8,12 +8,13 @@ name: CI base de données
 on:
   pull_request:                       # TOUTE PR vers api-dev ou main (le check est obligatoire)
     branches: [api-dev, main]
-  push:                               # après un merge : seulement si les migrations ont changé
+  push:                               # après un merge : seulement si l'API, la CI ou les scripts de déploiement ont changé
     branches: [api-dev, main]
     paths:
       - 'serveur/TGV_WorkFloor/src/main/resources/db/migration/**'
       - 'serveur/**'
       - '.github/workflows/bdd.yml'
+      - 'deploy/**'                   # scripts de déploiement lancés sur la VM
 
 permissions:
   contents: read                      # le workflow ne fait que lire le dépôt
@@ -185,5 +186,5 @@ jobs:
           VM_HOST: ${{ secrets.VM_HOST }}
           VM_PORT: ${{ secrets.VM_PORT }}
           VM_USER: ${{ secrets.VM_USER }}
-        # Le guichet lance sauvegarde.sh AVANT la migration de prod
+        # Le lanceur fait le git pull puis exécute deploy/sae-deploy.sh (sauvegarde AVANT la migration)
         run: ssh -o BatchMode=yes -o IdentitiesOnly=yes -i ~/.ssh/deploy -p "$VM_PORT" "$VM_USER@$VM_HOST" migrer prod

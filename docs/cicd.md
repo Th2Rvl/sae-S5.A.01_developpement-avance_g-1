@@ -19,19 +19,39 @@ environnement déployé : la **production** (branche `main`).
    `migrer prod`.
 3. La règle sudo `/etc/sudoers.d/sae-deploy` autorise `deploy` à lancer
    `/usr/local/bin/sae-deploy` en tant que `user`, et rien d'autre.
-4. `sae-deploy` fait le `git pull`, lance `scripts/migrationBDD.sh` (`migrate` puis `validate`),
-   puis récupère la nouvelle image de l'API et redémarre son conteneur.
+4. `sae-deploy` (le lanceur fixe) vérifie les arguments, fait `git pull --ff-only` de `main`
+   dans `depot-prod`, puis exécute `deploy/sae-deploy.sh` tel qu'il vient d'être récupéré.
+5. `deploy/sae-deploy.sh` lance `deploy/migrationBDD.sh` (sauvegarde, `migrate`, puis `validate`),
+   récupère la nouvelle image de l'API et redémarre son conteneur.
 
 ## Scripts de la VM
 
-Les sources sont dans [`deploy/`](../deploy/) et doivent être recopiées sur la VM après chaque
-modification.
+Les scripts sont dans [`deploy/`](../deploy/) et s'exécutent **directement depuis le clone**
+`~/Documents/sae-s5/depot-prod` : une modification mergée dans `main` est appliquée au
+déploiement suivant, sans rien recopier.
 
-| Script | Installé sur la VM | Rôle |
+| Script | Emplacement sur la VM | Rôle |
 |---|---|---|
-| `sae-deploy.sh` | `/usr/local/bin/sae-deploy` | Point d'entrée unique du compte `deploy` : actions `info` et `migrer`, cible `prod` uniquement. |
-| `migrationBDD.sh` | `scripts/migrationBDD.sh` | Lance Flyway (`info`, `migrate`, `validate`) dans un conteneur jetable. `clean` est refusé. |
-| `sauvegarde.sh` | `scripts/sauvegarde.sh` | Dump compressé de la base de prod, en gardant les 10 plus récents. |
+| `lanceur-sae-deploy.sh` | copié dans `/usr/local/bin/sae-deploy` (root) | Point d'entrée du compte `deploy` : vérifie `info`/`migrer` et `prod`, fait le `git pull` de `main`, puis lance `deploy/sae-deploy.sh`. |
+| `sae-deploy.sh` | dans le clone | Logique du déploiement : migrations puis mise à jour de l'API. |
+| `migrationBDD.sh` | dans le clone | Lance Flyway (`info`, `migrate`, `validate`) dans un conteneur jetable. `clean` est refusé. Sauvegarde automatique avant `migrate`. |
+| `sauvegarde.sh` | dans le clone | Dump compressé de la base de prod dans `backups/`, en gardant les 10 plus récents. |
+
+Le `git pull` est fait par le lanceur, **avant** de lancer le script du dépôt : bash lit un
+script au fur et à mesure, il ne faut pas le réécrire pendant son exécution.
+
+Seul le lanceur est à réinstaller à la main s'il change :
+
+```bash
+sudo install -o root -g root -m 0755 deploy/lanceur-sae-deploy.sh /usr/local/bin/sae-deploy
+```
+
+### Sécurité
+
+Tout ce qui est mergé dans `main` sous `deploy/` s'exécute sur la VM avec le compte `user`.
+Garde-fous : protection de la branche `main` (PR + revue obligatoires),
+[`CODEOWNERS`](../.github/CODEOWNERS) sur `deploy/` et les workflows, et approbation manuelle
+de l'environnement `production`.
 
 ## Secrets GitHub (environnement `production`)
 

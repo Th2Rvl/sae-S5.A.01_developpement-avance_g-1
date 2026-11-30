@@ -7,8 +7,13 @@ set -euo pipefail                       # arrêt immédiat à la moindre erreur
 
 ENV_CIBLE="${1:-}"
 COMMANDE="${2:-info}"
-DOSSIER="$HOME/sae-s5"
-FLYWAY_IMAGE="flyway/flyway:13.9.0"     # même version qu'en local et en CI
+
+# Chemins déduits de l'emplacement du script (deploy/ dans le clone depot-prod),
+# pour ne pas dépendre de $HOME ni du dossier depuis lequel on l'appelle
+ICI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DEPOT="$(dirname "$ICI")"               # .../sae-s5/depot-prod
+DOSSIER="$(dirname "$DEPOT")"           # .../sae-s5 (contient .env et docker-compose.yml)
+FLYWAY_IMAGE="flyway/flyway:12.4.0"     # même version qu'en CI (bdd.yml)
 RESEAU="sae-s5_default"                 # réseau Docker créé par le compose du projet
 
 # Seules ces commandes sont autorisées (pas de "clean", qui viderait la base)
@@ -17,21 +22,23 @@ case "$COMMANDE" in
   *) echo "Commande refusée : $COMMANDE (autorisées : info, migrate, validate)"; exit 1 ;;
 esac
 
-# Lecture des identifiants dans le .env
-set -a; source "$DOSSIER/.env"; set +a
-
 case "$ENV_CIBLE" in
-  prod)
-    BASE="$MYSQL_DATABASE"; UTILISATEUR="$MYSQL_USER"; MDP="$MYSQL_PASSWORD"
-    MIGRATIONS="$DOSSIER/depot-prod/bdd/migrations" ;;
-  *)
-    echo "Usage : $0 prod <info|migrate|validate>"; exit 1 ;;
+  prod) ;;
+  *) echo "Usage : $0 prod <info|migrate|validate>"; exit 1 ;;
 esac
 
-# Garde-fou : confirmation manuelle avant toute migration de la prod
-if [[ "$ENV_CIBLE" == "prod" && "$COMMANDE" == "migrate" ]]; then
-  read -r -p "Migrer la PRODUCTION ($BASE) ? La sauvegarde est-elle faite ? (oui/non) " REPONSE
-  [[ "$REPONSE" == "oui" ]] || { echo "Annulé."; exit 1; }
+# Lecture des identifiants dans le .env (jamais affichés)
+set -a; source "$DOSSIER/.env"; set +a
+BASE="$MYSQL_DATABASE"; UTILISATEUR="$MYSQL_USER"; MDP="$MYSQL_PASSWORD"
+
+MIGRATIONS="$DEPOT/serveur/TGV_WorkFloor/src/main/resources/db/migration"
+[[ -d "$MIGRATIONS" ]] || { echo "Dossier de migrations introuvable : $MIGRATIONS"; exit 1; }
+
+# Garde-fou : sauvegarde automatique avant toute migration de la prod
+# (pas de question interactive : le script tourne en SSH non interactif depuis la CI ;
+#  si la sauvegarde échoue, set -e arrête tout et la migration n'a pas lieu)
+if [[ "$COMMANDE" == "migrate" ]]; then
+  "$ICI/sauvegarde.sh"
 fi
 
 echo ">>> Flyway $COMMANDE sur $BASE (migrations : $MIGRATIONS)"

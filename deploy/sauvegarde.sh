@@ -5,7 +5,8 @@
 # =============================================================================
 set -euo pipefail                         # pipefail : un échec de mysqldump fait échouer le script
 
-DOSSIER="$HOME/Documents/sae-s5"
+# Dossier du projet déduit de l'emplacement du script (sae-s5/depot-prod/deploy/)
+DOSSIER="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 SAUVEGARDES="$DOSSIER/backups"
 CONTENEUR="tgv-bdd"
 A_CONSERVER=10
