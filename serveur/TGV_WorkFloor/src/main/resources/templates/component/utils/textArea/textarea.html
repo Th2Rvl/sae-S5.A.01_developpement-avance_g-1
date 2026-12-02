@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Zone de texte multiligne.
+  Mode autonome : id, nom, valeur, erreur.
+  Mode lié à un formulaire (dans un <form th:object>) : champ='remarque'
+  (valeur, nom, id et erreurs viennent alors du serveur).
+  Paramètres facultatifs : libelle, facultatif, placeholder, lignes (3 par défaut, comme la maquette),
+  maxlength, obligatoire, desactive, lectureSeule, aide, classes.
+-->
+<div th:fragment="textarea" th:class="'champ' + (${classes} != null ? ' ' + ${classes} : '')">
+    <!-- Libellé rendu par le composant component/utils/label/label.html -->
+    <label th:replace="~{component/utils/label/label :: label(libelle=${libelle}, pour=${champ != null ? champ : id}, facultatif=${facultatif})}"></label>
+
+    <!-- Mode lié au formulaire -->
+    <textarea th:if="${champ}"
+              th:field="*{__${champ}__}"
+              th:rows="${lignes} ?: 3"
+              th:placeholder="${placeholder}"
+              th:errorclass="champ-erreur"></textarea>
+    <p th:if="${champ} and ${#fields.hasErrors(champ)}"
+       th:errors="*{__${champ}__}" class="message-erreur"></p>
+
+    <!-- Mode autonome -->
+    <textarea th:unless="${champ}"
+              th:id="${id}"
+              th:name="${nom}"
+              th:rows="${lignes} ?: 3"
+              th:placeholder="${placeholder}"
+              th:maxlength="${maxlength}"
+              th:required="${obligatoire}"
+              th:disabled="${desactive}"
+              th:readonly="${lectureSeule}"
+              th:classappend="${erreur} ? 'champ-erreur'"
+              th:aria-invalid="${erreur != null} ? 'true'"
+              th:text="${valeur}"></textarea>
+    <p th:if="${erreur}" th:text="${erreur}" class="message-erreur"></p>
+
+    <p th:if="${aide}" th:text="${aide}" class="champ-aide"></p>
+</div>
+</body>
+</html>

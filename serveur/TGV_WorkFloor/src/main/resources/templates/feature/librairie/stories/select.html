@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant liste déroulante (component/utils/select/select.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+  Les options sont des maps {valeur, libelle}, telles qu'un contrôleur les fournit
+  au modèle (List<Map<String, Object>>).
+-->
+
+<th:block th:fragment="simple">
+    <div style="width: 336px" th:with="clients=${ { {valeur:'1', libelle:'Scierie Marty'}, {valeur:'2', libelle:'Menuiserie Delmas'}, {valeur:'3', libelle:'Charpente Aurillac'} } }">
+        <div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', vide='Sélectionner un client', options=${clients})}"></div>
+    </div>
+</th:block>
+<code th:fragment="simpleCode">&lt;div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', vide='Sélectionner un client', options=${clients})}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="valeur">
+    <div style="width: 336px" th:with="clients=${ { {valeur:'1', libelle:'Scierie Marty'}, {valeur:'2', libelle:'Menuiserie Delmas'}, {valeur:'3', libelle:'Charpente Aurillac'} } }">
+        <div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', vide='Sélectionner un client', valeur='2', options=${clients})}"></div>
+    </div>
+</th:block>
+<code th:fragment="valeurCode">&lt;div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', vide='Sélectionner un client', valeur='2', options=${clients})}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="facultatif">
+    <div style="width: 336px" th:with="tournees=${ { {valeur:'matin', libelle:'Tournée du matin'}, {valeur:'apresmidi', libelle:'Tournée de l’après-midi'} } }">
+        <div th:replace="~{component/utils/select/select :: select(id='tournee', nom='tournee', libelle='Tournée', facultatif=true, vide='Aucune', options=${tournees})}"></div>
+    </div>
+</th:block>
+<code th:fragment="facultatifCode">&lt;div th:replace="~{component/utils/select/select :: select(id='tournee', nom='tournee', libelle='Tournée', facultatif=true, vide='Aucune', options=${tournees})}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="aide">
+    <div style="width: 336px" th:with="clients=${ { {valeur:'1', libelle:'Scierie Marty'}, {valeur:'2', libelle:'Menuiserie Delmas'}, {valeur:'3', libelle:'Charpente Aurillac'} } }">
+        <div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', vide='Sélectionner un client', options=${clients}, aide='Le client qui passe la commande.')}"></div>
+    </div>
+</th:block>
+<code th:fragment="aideCode">&lt;div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', vide='Sélectionner un client', options=${clients}, aide='Le client qui passe la commande.')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="erreur">
+    <div style="width: 336px" th:with="clients=${ { {valeur:'1', libelle:'Scierie Marty'}, {valeur:'2', libelle:'Menuiserie Delmas'}, {valeur:'3', libelle:'Charpente Aurillac'} } }">
+        <div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', obligatoire=true, vide='Sélectionner un client', options=${clients}, erreur='Sélectionnez un client.')}"></div>
+    </div>
+</th:block>
+<code th:fragment="erreurCode">&lt;div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', obligatoire=true, vide='Sélectionner un client', options=${clients}, erreur='Sélectionnez un client.')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="desactive">
+    <div style="width: 336px" th:with="clients=${ { {valeur:'1', libelle:'Scierie Marty'}, {valeur:'2', libelle:'Menuiserie Delmas'}, {valeur:'3', libelle:'Charpente Aurillac'} } }">
+        <div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', valeur='1', desactive=true, options=${clients})}"></div>
+    </div>
+</th:block>
+<code th:fragment="desactiveCode">&lt;div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', valeur='1', desactive=true, options=${clients})}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="compact">
+    <div style="width: 240px" th:with="clients=${ { {valeur:'1', libelle:'Scierie Marty'}, {valeur:'2', libelle:'Menuiserie Delmas'}, {valeur:'3', libelle:'Charpente Aurillac'} } }">
+        <div th:replace="~{component/utils/select/select :: select(id='filtreClient', nom='client', libelle='Client', vide='Tous les clients', options=${clients}, taille='compact')}"></div>
+    </div>
+    <div style="width: 200px" th:with="etats=${ { {valeur:'A_FAIRE', libelle:'À faire'}, {valeur:'EN_FABRICATION', libelle:'En fabrication'}, {valeur:'FABRIQUEE', libelle:'Fabriquée'} } }">
+        <div th:replace="~{component/utils/select/select :: select(id='filtreEtat', nom='etat', libelle='État', vide='Tous les états', options=${etats}, taille='compact')}"></div>
+    </div>
+</th:block>
+<code th:fragment="compactCode">&lt;!-- barre de filtres : 40px, texte 14px, libellé 13px gris --&gt;
+&lt;div th:replace="~{component/utils/select/select :: select(id='filtreClient', nom='client', libelle='Client', vide='Tous les clients', options=${clients}, taille='compact')}"&gt;&lt;/div&gt;</code>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* Composant bandeau d'interruption (component/utils/bandeauInterruption/bandeauInterruption.html)
+   Bandeau pleine largeur, sans bordure : le type se lit à la couleur de fond,
+   le texte reprend la même teinte en plus foncé.
+   Le vert de succès n'existe pas encore dans la maquette, il est défini ici. */
+
+.bandeau {
+    /* Valeurs par défaut = type information, si le type est absent ou inconnu */
+    --bandeau-fond: #EBF1F8;
+    --bandeau-texte: #16304F;
+
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    background: var(--bandeau-fond);
+    color: var(--bandeau-texte);
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.bandeau__contenu {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.bandeau__titre,
+.bandeau__message {
+    margin: 0;
+}
+
+/* ---------- Types : fond clair, texte de la même teinte en plus foncé ---------- */
+.bandeau--succes {
+    --bandeau-fond: #EAF5EE;
+    --bandeau-texte: #14532D;
+}
+
+.bandeau--erreur {
+    --bandeau-fond: #FBEAE9;
+    --bandeau-texte: #8C1D18;
+}
+
+.bandeau--avertissement {
+    --bandeau-fond: #FCF2E6;
+    --bandeau-texte: #7A3306;
+}
+
+.bandeau--information {
+    --bandeau-fond: #EBF1F8;
+    --bandeau-texte: #16304F;
+}

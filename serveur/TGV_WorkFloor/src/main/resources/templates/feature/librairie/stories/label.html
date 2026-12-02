@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant libellé (component/utils/label/label.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="simple">
+    <div style="width: 336px">
+        <label th:replace="~{component/utils/label/label :: label(libelle='Nom ou raison sociale', pour='nom')}"></label>
+    </div>
+</th:block>
+<code th:fragment="simpleCode">&lt;label th:replace="~{component/utils/label/label :: label(libelle='Nom ou raison sociale', pour='nom')}"&gt;&lt;/label&gt;</code>
+
+<th:block th:fragment="facultatif">
+    <div style="width: 336px">
+        <label th:replace="~{component/utils/label/label :: label(libelle='E-mail', pour='email', facultatif=true)}"></label>
+    </div>
+</th:block>
+<code th:fragment="facultatifCode">&lt;label th:replace="~{component/utils/label/label :: label(libelle='E-mail', pour='email', facultatif=true)}"&gt;&lt;/label&gt;</code>
+
+<th:block th:fragment="secondaire">
+    <div style="width: 336px">
+        <label th:replace="~{component/utils/label/label :: label(libelle='Latitude', pour='latitude', secondaire=true)}"></label>
+    </div>
+</th:block>
+<code th:fragment="secondaireCode">&lt;label th:replace="~{component/utils/label/label :: label(libelle='Latitude', pour='latitude', secondaire=true)}"&gt;&lt;/label&gt;</code>
+
+<th:block th:fragment="groupe">
+    <div style="width: 336px">
+        <span th:replace="~{component/utils/label/label :: label(libelle='Position GPS')}"></span>
+    </div>
+</th:block>
+<code th:fragment="groupeCode">&lt;!-- sans « pour » : rendu en &lt;span&gt;, pour un titre de groupe --&gt;
+&lt;span th:replace="~{component/utils/label/label :: label(libelle='Position GPS')}"&gt;&lt;/span&gt;</code>
+
+<th:block th:fragment="filtre">
+    <div style="width: 336px">
+        <label th:replace="~{component/utils/label/label :: label(libelle='Client', pour='filtreClient', filtre=true)}"></label>
+    </div>
+</th:block>
+<code th:fragment="filtreCode">&lt;label th:replace="~{component/utils/label/label :: label(libelle='Client', pour='filtreClient', filtre=true)}"&gt;&lt;/label&gt;
+&lt;!-- inutile dans un champ ou un select taille='compact' : leur libellé prend déjà ce format --&gt;</code>
+
+</body>
+</html>

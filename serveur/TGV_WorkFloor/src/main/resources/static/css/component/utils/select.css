@@ -1,0 +1,45 @@
+/* Composant liste déroulante (component/utils/select/select.html) : valeurs de la maquette Figma.
+   Conteneur, aide, erreur et format compact : voir champ.css. */
+
+.champ select {
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    padding: 0 36px 0 11px;          /* à gauche : + 1px de bordure = 12px ; à droite : place du chevron */
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.2;
+    color: var(--texte, #1A1F24);
+    background-color: var(--surface, #FFFFFF);
+    /* Chevron exporté de la maquette (carré de 12px, à 14px du bord) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%231A1F24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 12px 12px;
+    border: 1px solid var(--contour, #79828D);
+    border-radius: 4px;
+    -webkit-appearance: none;        /* supprime la flèche native */
+    appearance: none;
+    cursor: pointer;
+}
+
+.champ select option {
+    color: var(--texte, #1A1F24);
+    background: var(--surface, #FFFFFF);
+}
+
+.champ select:focus-visible {
+    outline: 2px solid var(--tgv-orange-vif, #F28C28);
+    outline-offset: 2px;
+}
+
+.champ select:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* Erreur : contour rouge 2px ; le padding baisse d'1px pour que le texte ne bouge pas */
+.champ select.champ-erreur {
+    padding: 0 35px 0 10px;
+    border: 2px solid var(--erreur, #B3261E);
+}

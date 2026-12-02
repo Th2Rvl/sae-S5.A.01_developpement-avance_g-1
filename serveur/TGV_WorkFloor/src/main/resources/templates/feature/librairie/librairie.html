@@ -13,6 +13,13 @@
 -->
 <section th:fragment="contenu" class="librairie"
          th:with="catalogue=${ {
+             {id:'bandeauInterruption', nom:'Bandeau d’interruption', variantes:{
+                 {id:'succes', nom:'Succès'},
+                 {id:'erreur', nom:'Erreur'},
+                 {id:'avertissement', nom:'Avertissement'},
+                 {id:'information', nom:'Information (par défaut)'},
+                 {id:'titre', nom:'Avec titre'}
+             }},
              {id:'bouton', nom:'Bouton', variantes:{
                  {id:'plein', nom:'Plein (par défaut)'},
                  {id:'contour', nom:'Contour'},
@@ -23,6 +30,45 @@
                  {id:'personnalise', nom:'Couleur et arrondi personnalisés'},
                  {id:'desactive', nom:'Désactivé'},
                  {id:'submit', nom:'Type submit, id et classe'}
+             }},
+             {id:'champ', nom:'Champ', variantes:{
+                 {id:'simple', nom:'Libellé et placeholder'},
+                 {id:'types', nom:'Types tel, email, number'},
+                 {id:'facultatif', nom:'Facultatif, avec valeur'},
+                 {id:'aide', nom:'Limite et texte d’aide'},
+                 {id:'erreur', nom:'Erreur'},
+                 {id:'desactive', nom:'Désactivé'},
+                 {id:'compact', nom:'Compact (barre de filtres)'}
+             }},
+             {id:'label', nom:'Label', variantes:{
+                 {id:'simple', nom:'Libellé de champ'},
+                 {id:'facultatif', nom:'Facultatif'},
+                 {id:'secondaire', nom:'Sous-libellé discret'},
+                 {id:'groupe', nom:'Libellé de groupe'},
+                 {id:'filtre', nom:'Libellé de filtre'}
+             }},
+             {id:'select', nom:'Liste déroulante', variantes:{
+                 {id:'simple', nom:'Libellé et option vide'},
+                 {id:'valeur', nom:'Valeur sélectionnée'},
+                 {id:'facultatif', nom:'Facultatif'},
+                 {id:'aide', nom:'Texte d’aide'},
+                 {id:'erreur', nom:'Erreur'},
+                 {id:'desactive', nom:'Désactivé'},
+                 {id:'compact', nom:'Compact (barre de filtres)'}
+             }},
+             {id:'textarea', nom:'Textarea', variantes:{
+                 {id:'simple', nom:'Libellé et placeholder'},
+                 {id:'facultatif', nom:'Facultatif, avec valeur'},
+                 {id:'lignes', nom:'Hauteur, limite et aide'},
+                 {id:'erreur', nom:'Erreur'},
+                 {id:'desactive', nom:'Désactivé'}
+             }},
+             {id:'titre', nom:'Titre', variantes:{
+                 {id:'page', nom:'Titre de page et sous-titre'},
+                 {id:'section', nom:'Titre de section'},
+                 {id:'carte', nom:'Titre de carte'},
+                 {id:'petit', nom:'Petit titre'},
+                 {id:'sansSousTitre', nom:'Sans sous-titre'}
              }}
          } }">
     <link rel="stylesheet" th:href="@{/css/librairie.css}">

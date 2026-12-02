@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant titre (component/utils/titre/titre.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="page">
+    <div style="width: 560px">
+        <div th:replace="~{component/utils/titre/titre :: titre(texte='Tableau de bord', sousTitre='Tournées du jeudi 3 décembre 2026')}"></div>
+    </div>
+</th:block>
+<code th:fragment="pageCode">&lt;div th:replace="~{component/utils/titre/titre :: titre(texte='Tableau de bord', sousTitre='Tournées du jeudi 3 décembre 2026')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="section">
+    <div style="width: 560px">
+        <div th:replace="~{component/utils/titre/titre :: titre(texte='Commandes de la semaine', niveau=2)}"></div>
+    </div>
+</th:block>
+<code th:fragment="sectionCode">&lt;div th:replace="~{component/utils/titre/titre :: titre(texte='Commandes de la semaine', niveau=2)}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="carte">
+    <div style="width: 560px">
+        <div th:replace="~{component/utils/titre/titre :: titre(texte='Scierie Marty', niveau=3, sousTitre='Aurillac · 3 commandes en cours')}"></div>
+    </div>
+</th:block>
+<code th:fragment="carteCode">&lt;div th:replace="~{component/utils/titre/titre :: titre(texte='Scierie Marty', niveau=3, sousTitre='Aurillac · 3 commandes en cours')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="petit">
+    <div style="width: 560px">
+        <div th:replace="~{component/utils/titre/titre :: titre(texte='Pièces à charger', niveau=4)}"></div>
+    </div>
+</th:block>
+<code th:fragment="petitCode">&lt;div th:replace="~{component/utils/titre/titre :: titre(texte='Pièces à charger', niveau=4)}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="sansSousTitre">
+    <div style="width: 560px">
+        <div th:replace="~{component/utils/titre/titre :: titre(texte='Clients')}"></div>
+    </div>
+</th:block>
+<code th:fragment="sansSousTitreCode">&lt;div th:replace="~{component/utils/titre/titre :: titre(texte='Clients')}"&gt;&lt;/div&gt;</code>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* Composant libellé de champ (component/utils/label/label.html) : valeurs de la maquette Figma */
+
+/* ---------- Libellé « Remarque (facultatif) » ---------- */
+.champ-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--texte, #1A1F24);
+}
+
+/* Mention « (facultatif) » */
+.champ-facultatif {
+    font-weight: 400;
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* Sous-libellé discret (ex. « Latitude », « Longitude ») */
+.champ-label--secondaire {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* Libellé de barre de filtres (ex. « Client », « État », « Tournée ») */
+.champ-label--filtre {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texte-secondaire, #56606B);
+}

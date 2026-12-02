@@ -1,0 +1,83 @@
+/* Composant champ de saisie (component/utils/champ/champ.html) : valeurs de la maquette Figma.
+   Contient aussi les règles communes à tous les champs (.champ, aide, message d'erreur,
+   format compact), partagées avec les composants select et textarea. */
+
+/* ---------- Conteneur commun aux champs ---------- */
+.champ {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: inherit;
+}
+
+/* ---------- Zone de saisie : format formulaire (Modifier le client, Connexion) ---------- */
+.champ input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 44px;
+    padding: 0 11px 0 13px;          /* + 1px de bordure = texte à 14px du bord */
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.2;
+    color: var(--texte, #1A1F24);
+    background: var(--surface, #FFFFFF);
+    border: 1px solid var(--contour, #79828D);
+    border-radius: 4px;
+}
+
+.champ input::placeholder {
+    color: #757575;
+}
+
+.champ input:focus-visible {
+    outline: 2px solid var(--tgv-orange-vif, #F28C28);
+    outline-offset: 2px;
+}
+
+.champ input:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* Erreur : contour rouge 2px ; le padding baisse d'1px pour que le texte ne bouge pas */
+.champ input.champ-erreur {
+    padding: 0 10px 0 12px;
+    border: 2px solid var(--erreur, #B3261E);
+}
+
+/* ---------- Format compact : barres de filtres et de recherche ---------- */
+.champ.champ--compact input,
+.champ.champ--compact select {
+    height: 40px;
+    font-size: 14px;
+}
+
+.champ.champ--compact input {
+    padding: 0 11px;
+}
+
+.champ.champ--compact input.champ-erreur {
+    padding: 0 10px;
+}
+
+/* Dans une barre de filtres, le libellé passe au format filtre (voir label.css) */
+.champ.champ--compact .champ-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* ---------- Textes sous le champ ---------- */
+.champ-aide,
+.message-erreur {
+    margin: 0;
+    font-size: 13px;
+}
+
+.champ-aide {
+    color: var(--texte-secondaire, #56606B);
+}
+
+.message-erreur {
+    color: var(--erreur, #B3261E);
+}
