@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Liste déroulante (select) de l'interface Atelier.
+  Mode autonome : id, nom, valeur, options, vide, erreur.
+  Mode lié à un formulaire (dans un <form th:object>) : champ='client'
+  (valeur, nom, id et erreurs viennent alors du serveur).
+
+  Paramètres :
+    options     : liste des choix ; chaque choix expose 'valeur' et 'libelle'
+                  (une List<Map> convient, ou une liste d'objets ayant ces deux
+                  propriétés). La liste est fournie par le contrôleur.
+    vide        : libellé de l'option vide placée en tête
+                  (ex. « Sélectionner un client »)
+    obligatoire : true = l'option vide n'est pas sélectionnable, le navigateur
+                  refuse l'envoi d'un formulaire vide
+  Autres paramètres facultatifs : libelle, facultatif, desactive, aide, classes.
+
+  Le libellé est rendu par component/utils/label/label.html.
+  Usage : <div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', vide='Sélectionner un client', options=${clients})}"></div>
+-->
+<div th:fragment="select"
+     th:with="identifiant=${champ != null ? champ : (id != null ? id : nom)}"
+     th:class="'champ' + (${classes} != null ? ' ' + ${classes} : '')">
+    <label th:replace="~{component/utils/label/label :: label(libelle=${libelle}, pour=${identifiant}, facultatif=${facultatif})}"></label>
+
+    <!-- Mode lié au formulaire -->
+    <select th:if="${champ}"
+            th:field="*{__${champ}__}"
+            th:required="${obligatoire}"
+            th:disabled="${desactive}"
+            th:errorclass="champ-erreur">
+        <option th:if="${vide}" value="" th:text="${vide}" th:disabled="${obligatoire}"></option>
+        <option th:each="option : ${options}"
+                th:value="${option.valeur}"
+                th:text="${option.libelle}"></option>
+    </select>
+
+    <!-- Mode autonome -->
+    <select th:unless="${champ}"
+            th:id="${identifiant}"
+            th:name="${nom != null ? nom : identifiant}"
+            th:classappend="${erreur} ? 'champ-erreur'"
+            th:aria-invalid="${erreur != null} ? 'true'"
+            th:required="${obligatoire}"
+            th:disabled="${desactive}">
+        <option th:if="${vide}" value="" th:text="${vide}"
+                th:disabled="${obligatoire}"
+                th:selected="${valeur == null}"></option>
+        <option th:each="option : ${options}"
+                th:value="${option.valeur}"
+                th:text="${option.libelle}"
+                th:selected="${valeur != null and #strings.equals(#strings.toString(option.valeur), #strings.toString(valeur))}"></option>
+    </select>
+
+    <p th:if="${champ} and ${#fields.hasErrors(champ)}"
+       th:errors="*{__${champ}__}" class="message-erreur"></p>
+    <p th:if="${erreur}" th:text="${erreur}" class="message-erreur"></p>
+
+    <p th:if="${aide}" th:text="${aide}" class="champ-aide"></p>
+</div>
+</body>
+</html>
