@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant référence (component/utils/reference/reference.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="lien">
+    <a th:replace="~{component/utils/reference/reference :: reference(texte='CMD-0191', url='/atelier/commandes/191')}"></a>
+</th:block>
+<code th:fragment="lienCode">&lt;a th:replace="~{component/utils/reference/reference :: reference(texte='CMD-0191', url='/atelier/commandes/191')}"&gt;&lt;/a&gt;</code>
+
+<th:block th:fragment="texte">
+    <span th:replace="~{component/utils/reference/reference :: reference(texte='BL-…-03')}"></span>
+</th:block>
+<code th:fragment="texteCode">&lt;!-- sans url : simple texte, quand toute la ligne est déjà un lien --&gt;
+&lt;span th:replace="~{component/utils/reference/reference :: reference(texte='BL-…-03')}"&gt;&lt;/span&gt;</code>
+
+</body>
+</html>

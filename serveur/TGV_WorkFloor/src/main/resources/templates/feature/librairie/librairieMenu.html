@@ -2,20 +2,32 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
 <!--
-  Volet de gauche de la librairie : un groupe dépliable par composant, ses variantes en dessous.
-  Paramètre catalogue : liste de maps {id, nom, variantes:[{id, nom}]} (voir librairie.html)
+  Volet de gauche de la librairie : un groupe par répertoire (Utils, puis une feature par groupe),
+  un sous-groupe dépliable par composant, ses variantes en dessous.
+  Paramètre catalogue : liste de maps {id, nom, chemin, composants:[{id, nom, variantes:[{id, nom}]}]}
+  (voir librairie.html)
 -->
 <nav th:fragment="librairieMenu(catalogue)" class="librairie-menu" aria-label="Composants">
     <p class="librairie-menu__titre">Composants</p>
     <ul class="librairie-menu__liste">
-        <li th:each="composant : ${catalogue}">
-            <details class="librairie-menu__composant" open>
-                <summary class="librairie-menu__nom" th:text="${composant['nom']}">Bouton</summary>
-                <ul class="librairie-menu__variantes">
-                    <li th:each="variante : ${composant['variantes']}">
-                        <a class="librairie-menu__lien"
-                           th:href="'#' + ${composant['id']} + '--' + ${variante['id']}"
-                           th:text="${variante['nom']}">Plein</a>
+        <li th:each="groupe : ${catalogue}" class="librairie-menu__groupe">
+            <details open>
+                <summary class="librairie-menu__groupe-nom">
+                    <span th:text="${groupe['nom']}">Utils</span>
+                    <span class="librairie-menu__chemin" th:text="${groupe['chemin']}">component/utils</span>
+                </summary>
+                <ul class="librairie-menu__liste">
+                    <li th:each="composant : ${groupe['composants']}">
+                        <details class="librairie-menu__composant">
+                            <summary class="librairie-menu__nom" th:text="${composant['nom']}">Bouton</summary>
+                            <ul class="librairie-menu__variantes">
+                                <li th:each="variante : ${composant['variantes']}">
+                                    <a class="librairie-menu__lien"
+                                       th:href="'#' + ${groupe['id']} + '--' + ${composant['id']} + '--' + ${variante['id']}"
+                                       th:text="${variante['nom']}">Plein</a>
+                                </li>
+                            </ul>
+                        </details>
                     </li>
                 </ul>
             </details>

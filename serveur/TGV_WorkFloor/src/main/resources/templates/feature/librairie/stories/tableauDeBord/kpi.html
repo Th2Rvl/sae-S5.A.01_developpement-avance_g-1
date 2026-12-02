@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant KPI (feature/tableauDeBord/kpi.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+  Les données sont des maps qui imitent les records de TableauDeBordVue (mêmes noms de champs).
+-->
+
+<th:block th:fragment="simple">
+    <div style="width: 272px" th:with="indicateur=${ {libelle:'Tournée du jour', valeur:'3 / 7', detail:'arrêts livrés · 72,1 km', url:'/atelier/bons'} }">
+        <a th:replace="~{feature/tableauDeBord/kpi :: kpi(${indicateur})}"></a>
+    </div>
+</th:block>
+<code th:fragment="simpleCode">&lt;!-- indicateur : TableauDeBordVue.Indicateur (libelle, valeur, detail, url) --&gt;
+&lt;a th:replace="~{feature/tableauDeBord/kpi :: kpi(${indicateur})}"&gt;&lt;/a&gt;</code>
+
+<th:block th:fragment="rangee">
+    <div class="tableau-de-bord__kpis" style="width: 100%" th:with="indicateurs=${ { {libelle:'Tournée du jour', valeur:'3 / 7', detail:'arrêts livrés · 72,1 km', url:'/atelier/bons'}, {libelle:'Pièces à faire', valeur:'6', detail:'dont 4 pour le 08/10', url:'/atelier/pieces'}, {libelle:'En fabrication', valeur:'8', detail:'sur 4 commandes', url:'/atelier/pieces'}, {libelle:'Fabriquées, à livrer', valeur:'5', detail:'prêtes pour le 08/10', url:'/atelier/pieces'} } }">
+        <th:block th:each="indicateur : ${indicateurs}">
+            <a th:replace="~{feature/tableauDeBord/kpi :: kpi(${indicateur})}"></a>
+        </th:block>
+    </div>
+</th:block>
+<code th:fragment="rangeeCode">&lt;div class="tableau-de-bord__kpis"&gt;
+    &lt;th:block th:each="indicateur : ${tableauDeBord.indicateurs}"&gt;
+        &lt;a th:replace="~{feature/tableauDeBord/kpi :: kpi(${indicateur})}"&gt;&lt;/a&gt;
+    &lt;/th:block&gt;
+&lt;/div&gt;</code>
+
+</body>
+</html>

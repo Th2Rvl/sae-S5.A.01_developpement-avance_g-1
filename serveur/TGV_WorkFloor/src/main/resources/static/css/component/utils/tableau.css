@@ -1,0 +1,30 @@
+/* Tableau de données (listes de commandes, clients, bons…) : valeurs de la maquette Figma.
+   Usage : <table class="tableau"> avec <thead> et <tbody> ; souvent placé dans une .carte. */
+.tableau {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    color: var(--texte, #1A1F24);
+}
+
+.tableau th {
+    height: 35px;
+    padding: 0 20px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    color: var(--texte-secondaire, #56606B);
+    background: var(--fond, #F2F4F7);
+}
+
+.tableau td {
+    height: 57px;
+    padding: 0 20px;
+    border-top: 1px solid var(--separateur, #DCE1E8);
+    vertical-align: middle;
+}
+
+.tableau__vide {
+    color: var(--texte-secondaire, #56606B);
+    text-align: center;
+}
