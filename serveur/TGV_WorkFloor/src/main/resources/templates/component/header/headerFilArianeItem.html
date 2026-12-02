@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Atome : élément du fil d'Ariane. Le séparateur « › » est ajouté en CSS devant chaque élément sauf le premier.
+  Paramètres :
+    libelle : texte affiché
+    url     : cible du lien (chemin, ex. '/atelier/commandes') ; null = pas de lien
+    courant : true pour la page courante (affichée sans lien)
+  Usage : <li th:replace="~{component/header/headerFilArianeItem :: headerFilArianeItem('Commandes', '/atelier/commandes', false)}"></li>
+-->
+<li th:fragment="headerFilArianeItem(libelle, url, courant)" class="fil-ariane__element">
+    <a th:if="${!courant and url != null}" th:href="@{${url}}" class="fil-ariane__lien" th:text="${libelle}">Atelier</a>
+    <span th:unless="${!courant and url != null}" th:attr="aria-current=${courant} ? 'page' : null" th:text="${libelle}">Atelier</span>
+</li>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Atome : champ de saisie avec son libellé.
+  Paramètres :
+    id           : identifiant HTML (relie le libellé au champ)
+    name         : nom envoyé avec le formulaire
+    label        : libellé affiché au-dessus du champ
+    type         : type HTML (text, email, number…)
+    placeholder  : texte d'exemple, ou null
+    autocomplete : valeur d'autocomplétion du navigateur (ex. 'username'), ou null
+  Styles : /css/component/utils/input.css
+  Usage : <div th:replace="~{component/utils/input/textInput :: textInput('identifiant', 'username', 'Identifiant', 'text', 'ex. j.fabre', 'username')}"></div>
+-->
+<div th:fragment="textInput(id, name, label, type, placeholder, autocomplete)" class="input">
+    <label class="input__label" th:for="${id}" th:text="${label}">Libellé</label>
+    <input class="input__champ"
+           th:id="${id}" th:name="${name}" th:type="${type}"
+           th:placeholder="${placeholder}" th:autocomplete="${autocomplete}"
+           required>
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Atome : bouton d'action principale (fond bleu T.G.V, pleine largeur de son conteneur).
+  Paramètres :
+    label : texte du bouton
+    type  : 'submit' pour envoyer un formulaire, 'button' sinon
+  Styles : /css/component/utils/primaryButton.css
+  Usage : <button th:replace="~{component/utils/button/primaryButton :: primaryButton('Se connecter', 'submit')}"></button>
+-->
+<button th:fragment="primaryButton(label, type)" class="primary-button" th:type="${type}" th:text="${label}">Valider</button>
+</body>
+</html>

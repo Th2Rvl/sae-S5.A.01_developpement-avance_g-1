@@ -1,0 +1,49 @@
+/* ---------- header (organisme) ---------- */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 65px;
+    padding: 0 32px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--separateur);
+    font-size: 14px;
+    color: var(--texte-secondaire);
+}
+
+/* ---------- headerFilAriane ---------- */
+.fil-ariane__liste {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ---------- headerFilArianeItem ---------- */
+.fil-ariane__element + .fil-ariane__element::before {
+    content: "›";
+    margin: 0 3px;
+}
+
+.fil-ariane__lien {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.fil-ariane__lien:hover {
+    color: var(--texte);
+}
+
+.fil-ariane__lien:focus-visible {
+    outline: 2px solid var(--tgv-orange-vif);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* ---------- headerDate ---------- */
+.header-date {
+    white-space: nowrap;
+}

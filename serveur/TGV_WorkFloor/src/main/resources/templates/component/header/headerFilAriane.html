@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Molécule : fil d'Ariane.
+  Paramètre fil : liste de maps {libelle:'…', url:'…'} ; le dernier élément est la page courante.
+  Usage : <nav th:replace="~{component/header/headerFilAriane :: headerFilAriane(${fil})}"></nav>
+-->
+<nav th:fragment="headerFilAriane(fil)" class="fil-ariane" aria-label="Fil d'Ariane">
+    <ol class="fil-ariane__liste">
+        <th:block th:each="element, etat : ${fil}">
+            <li th:replace="~{component/header/headerFilArianeItem :: headerFilArianeItem(${element['libelle']}, ${element['url']}, ${etat.last})}"></li>
+        </th:block>
+    </ol>
+</nav>
+</body>
+</html>
