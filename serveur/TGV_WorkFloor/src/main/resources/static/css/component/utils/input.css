@@ -1,0 +1,80 @@
+/* ---------- textInput / passwordInput (atome, molécule) ---------- */
+.input {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input__label {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--texte);
+}
+
+.input__groupe {
+    position: relative;
+}
+
+.input__champ {
+    width: 100%;
+    height: 44px;
+    padding: 0 15px;
+    border: 1px solid var(--contour);
+    border-radius: 4px;
+    background: var(--surface);
+    font: inherit;
+    font-size: 16px;
+    color: var(--texte);
+}
+
+.input__champ::placeholder {
+    color: var(--contour);
+}
+
+.input__champ:focus {
+    outline: none;
+    border-color: var(--tgv-bleu);
+    box-shadow: 0 0 0 1px var(--tgv-bleu);
+}
+
+/* Laisse la place au bouton afficher / masquer */
+.input__champ--avec-bouton {
+    padding-right: 48px;
+}
+
+.input__bouton {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 16px;
+    background: none;
+    color: var(--texte-secondaire);
+    cursor: pointer;
+    transform: translateY(-50%);
+}
+
+.input__bouton[hidden] {
+    display: none;
+}
+
+.input__bouton:hover {
+    background: var(--fond);
+}
+
+.input__bouton:focus-visible {
+    outline: 2px solid var(--tgv-bleu);
+}
+
+/* Une seule des deux icônes est visible selon l'état du bouton */
+.input__bouton[aria-pressed="false"] .input__icone--masquer,
+.input__bouton[aria-pressed="true"] .input__icone--afficher {
+    display: none;
+}

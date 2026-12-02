@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Atome : case à cocher avec son libellé (tout le libellé est cliquable).
+  Paramètres :
+    id    : identifiant HTML
+    name  : nom envoyé avec le formulaire (la valeur envoyée est "on" si cochée)
+    label : libellé affiché à droite de la case
+  Styles : /css/component/utils/checkbox.css
+  Usage : <label th:replace="~{component/utils/checkbox/checkbox :: checkbox('resterConnecte', 'remember-me', 'Rester connecté sur ce poste')}"></label>
+-->
+<label th:fragment="checkbox(id, name, label)" class="checkbox" th:for="${id}">
+    <input class="checkbox__case" type="checkbox" th:id="${id}" th:name="${name}">
+    <span class="checkbox__label" th:text="${label}">Libellé</span>
+</label>
+</body>
+</html>

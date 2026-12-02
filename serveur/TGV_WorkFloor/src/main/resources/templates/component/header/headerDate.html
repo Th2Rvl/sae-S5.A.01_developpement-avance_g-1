@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Atome : date affichée à droite du header.
+  Paramètre date : texte déjà formaté (ex. « Jeudi 1 octobre 2026 »)
+  Usage : <span th:replace="~{component/header/headerDate :: headerDate(${dateDuJour})}"></span>
+-->
+<span th:fragment="headerDate(date)" class="header-date" th:text="${date}">Jeudi 1 octobre 2026</span>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Page de connexion (maquette A0). Page complète, sans le layout app.html : elle s'affiche
+     avant l'authentification. Le formulaire est traité par Spring Security (POST /connexion). -->
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion · T.G.V Atelier</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <th:block th:replace="~{component/navbar/navbar :: styles}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/component/utils/input.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/checkbox.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/primaryButton.css}">
+    <link rel="stylesheet" th:href="@{/css/connexion.css}">
+    <script th:src="@{/js/component/utils/passwordInput.js}" defer></script>
+</head>
+<body class="page">
+    <aside th:replace="~{component/navbar/navbar :: navbar(null, null, true)}"></aside>
+
+    <main class="page__contenu connexion">
+        <section class="connexion__carte" aria-labelledby="connexion-titre">
+            <header class="connexion__entete">
+                <h1 id="connexion-titre" class="connexion__titre">Connexion</h1>
+                <p class="connexion__sous-titre">Identifiez-vous pour accéder à l'atelier.</p>
+            </header>
+
+            <p th:if="${param.error}" class="connexion__message connexion__message--erreur" role="alert">
+                Identifiant ou mot de passe incorrect.
+            </p>
+            <p th:if="${param.logout}" class="connexion__message connexion__message--info" role="status">
+                Vous avez été déconnecté.
+            </p>
+
+            <!-- th:action ajoute automatiquement le jeton CSRF exigé par Spring Security -->
+            <form class="connexion__formulaire" th:action="@{/connexion}" method="post">
+                <div th:replace="~{component/utils/input/textInput :: textInput('identifiant', 'username', 'Identifiant', 'text', 'ex. j.fabre', 'username')}"></div>
+                <div th:replace="~{component/utils/input/passwordInput :: passwordInput('motDePasse', 'password', 'Mot de passe', 'current-password')}"></div>
+                <label th:replace="~{component/utils/checkbox/checkbox :: checkbox('resterConnecte', 'remember-me', 'Rester connecté sur ce poste')}"></label>
+                <button th:replace="~{component/utils/button/primaryButton :: primaryButton('Se connecter', 'submit')}"></button>
+            </form>
+
+            <p class="connexion__aide">
+                Mot de passe oublié ? Contactez le responsable de l'atelier pour le réinitialiser.
+            </p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Les scripts de déploiement s'exécutent sur la VM de production :
+# toute modification doit être approuvée par le responsable du déploiement.
+/deploy/                    @Th2Rvl
+/.github/workflows/         @Th2Rvl
+/.github/CODEOWNERS         @Th2Rvl
