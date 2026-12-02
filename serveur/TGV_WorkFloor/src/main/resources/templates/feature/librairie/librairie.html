@@ -13,6 +13,13 @@
 -->
 <section th:fragment="contenu" class="librairie"
          th:with="catalogue=${ {
+             {id:'bandeauInterruption', nom:'Bandeau d’interruption', variantes:{
+                 {id:'succes', nom:'Succès'},
+                 {id:'erreur', nom:'Erreur'},
+                 {id:'avertissement', nom:'Avertissement'},
+                 {id:'information', nom:'Information (par défaut)'},
+                 {id:'titre', nom:'Avec titre'}
+             }},
              {id:'bouton', nom:'Bouton', variantes:{
                  {id:'plein', nom:'Plein (par défaut)'},
                  {id:'contour', nom:'Contour'},
