@@ -1,6 +1,8 @@
 package com.tgv.tgv_delivery;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -21,4 +23,13 @@ public class LoginActivity extends AppCompatActivity {
             return insets;
         });
     }
+
+    public void clicConnecter(View btton) {
+        //TODO Verrifcation API
+        Intent intention =
+                new Intent(LoginActivity.this, TourneeActivity.class);
+        // lancement de l'activité secondaire via l'intention préalablement créée
+        startActivity(intention);
+    }
+
 }

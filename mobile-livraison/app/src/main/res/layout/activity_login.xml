@@ -2,10 +2,13 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="@color/fond">
+    android:background="@color/fond"
+    tools:context=".LoginActivity">
 
     <!-- En-tête bleu nuit -->
     <LinearLayout
@@ -68,6 +71,7 @@
             app:boxStrokeColor="@color/bleu_nuit">
 
             <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_identifiant"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="chauffeur01" />
@@ -83,6 +87,7 @@
             app:boxStrokeColor="@color/bleu_nuit">
 
             <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_mot_de_passe"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textPassword"
@@ -90,6 +95,7 @@
         </com.google.android.material.textfield.TextInputLayout>
 
         <CheckBox
+            android:id="@+id/cb_memoriser"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
@@ -103,9 +109,11 @@
             android:layout_weight="1" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_se_connecter"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:text="@string/btn_se_connecter"
+            android:onClick="clicConnecter"
             app:backgroundTint="@color/bleu_nuit"
             app:cornerRadius="28dp" />
     </LinearLayout>

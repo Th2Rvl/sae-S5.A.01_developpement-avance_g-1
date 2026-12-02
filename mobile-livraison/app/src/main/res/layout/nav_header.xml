@@ -5,6 +5,7 @@
     android:layout_height="120dp"
     android:orientation="horizontal"
     android:padding="16dp"
+    android:id="@+id/main"
     android:gravity="center_vertical">
 
     <ImageView

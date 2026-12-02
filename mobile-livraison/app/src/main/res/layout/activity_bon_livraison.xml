@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fond">
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:background="@color/fond"
     tools:context=".BonLivraisonActivity">
 
 
@@ -61,11 +59,12 @@
                     <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E0E0E0" android:layout_marginBottom="8dp"/>
 
                     <RadioGroup
+                        android:id="@+id/rg_etat_livraison"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
-                        <RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/etat_conforme" android:checked="true"/>
-                        <RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/etat_reserves" />
-                        <RadioButton android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/etat_refuse" />
+                        <RadioButton android:id="@+id/rb_conforme" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/etat_conforme" android:checked="true"/>
+                        <RadioButton android:id="@+id/rb_reserves" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/etat_reserves" />
+                        <RadioButton android:id="@+id/rb_refuse" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/etat_refuse" />
                     </RadioGroup>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -79,6 +78,7 @@
                 android:hint="@string/hint_reserves">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_reserves"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:lines="3"
@@ -95,6 +95,7 @@
                 android:hint="@string/hint_receptionnaire">
 
                 <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_receptionnaire"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content" />
             </com.google.android.material.textfield.TextInputLayout>
@@ -120,6 +121,7 @@
         app:layout_constraintBottom_toBottomOf="parent">
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_valider_bon"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:text="@string/btn_valider_bon"

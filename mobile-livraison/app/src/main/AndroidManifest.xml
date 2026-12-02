@@ -24,7 +24,6 @@
         <!-- Écran 01 · Connexion (Activité de lancement) -->
         <activity
             android:name=".LoginActivity"
-            android:name=".TourneeActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -33,17 +32,11 @@
             </intent-filter>
         </activity>
 
-
-        <!-- Activité principale générique (si conservée) -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="false" />
-
-        <activity
-            android:name=".LoginActivity"
-            android:exported="false" />
         <activity
             android:name=".BonLivraisonActivity"
+            android:exported="false" />
+        <activity
+            android:name=".TourneeActivity"
             android:exported="false" />
         <activity
             android:name=".CarteLivraisonActivity"

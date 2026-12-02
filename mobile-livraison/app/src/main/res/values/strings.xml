@@ -3,7 +3,6 @@
     <string name="onglet_colis"><b>Colis</b></string>
     <string name="onglet_carte"><b>Carte</b></string>
     <string name="onglet_boucle"><b>Boucle</b></string>
-    <string name="app_name">Livraison</string>
     <!-- Écran 01 - Connexion -->
     <string name="app_acronyme">T.G.V</string>
     <string name="app_nom_complet">Tournée Générale Véloce · Livraison</string>

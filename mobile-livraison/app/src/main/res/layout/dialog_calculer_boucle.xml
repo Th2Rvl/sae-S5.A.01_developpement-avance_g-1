@@ -5,6 +5,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:padding="24dp"
+    android:id="@+id/main"
     android:background="@drawable/bg_dialog_rounded">
 
     <TextView
