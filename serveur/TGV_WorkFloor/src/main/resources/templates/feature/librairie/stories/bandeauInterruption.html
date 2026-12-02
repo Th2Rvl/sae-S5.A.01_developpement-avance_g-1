@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant bandeau d'interruption
+  (component/utils/bandeauInterruption/bandeauInterruption.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+  Le bandeau occupe toute la largeur disponible.
+-->
+
+<th:block th:fragment="succes">
+    <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type='succes', message='Client Scierie Marty enregistré.')}"></div>
+</th:block>
+<code th:fragment="succesCode">&lt;div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type='succes', message='Client Scierie Marty enregistré.')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="erreur">
+    <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type='erreur', message='Le formulaire contient 1 erreur.')}"></div>
+</th:block>
+<code th:fragment="erreurCode">&lt;div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type='erreur', message='Le formulaire contient 1 erreur.')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="avertissement">
+    <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type='avertissement', message='3 pièces dépassent la masse autorisée par le camion.')}"></div>
+</th:block>
+<code th:fragment="avertissementCode">&lt;div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type='avertissement', message='3 pièces dépassent la masse autorisée par le camion.')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="information">
+    <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(message='Le calcul de la boucle est en cours.')}"></div>
+</th:block>
+<code th:fragment="informationCode">&lt;!-- sans type : information par défaut --&gt;
+&lt;div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(message='Le calcul de la boucle est en cours.')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="titre">
+    <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type='succes', titre='Enregistrement effectué', message='La pièce P-0017 a été ajoutée au catalogue.')}"></div>
+</th:block>
+<code th:fragment="titreCode">&lt;div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type='succes', titre='Enregistrement effectué', message='La pièce P-0017 a été ajoutée au catalogue.')}"&gt;&lt;/div&gt;</code>
+
+</body>
+</html>

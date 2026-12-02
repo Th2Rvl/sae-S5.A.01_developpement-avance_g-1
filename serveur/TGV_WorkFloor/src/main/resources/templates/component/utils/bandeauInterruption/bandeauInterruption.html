@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Bandeau d'interruption : message de retour affiché en haut d'une page
+  (enregistrement réussi, formulaire en erreur, information…).
+
+  Paramètres :
+    message    : texte du bandeau (obligatoire)
+    type       : 'succes' | 'erreur' | 'avertissement' | 'information'
+                 ('information' par défaut)
+    titre      : ligne de titre en gras au-dessus du message (facultative)
+    classes    : classes HTML supplémentaires
+
+  Le bandeau porte role="alert" pour une erreur (lecture immédiate) et
+  role="status" sinon. Il n'est pas fermable : il disparaît au rechargement
+  suivant, ce qui suffit après une redirection.
+
+  Usage : <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(message='Client Scierie Marty enregistré.')}"></div>
+-->
+<div th:fragment="bandeauInterruption"
+     th:with="typeBandeau=${type} ?: 'information'"
+     th:class="'bandeau bandeau--' + ${typeBandeau} + (${classes} != null ? ' ' + ${classes} : '')"
+     th:role="${typeBandeau == 'erreur' ? 'alert' : 'status'}">
+
+    <div class="bandeau__contenu">
+        <p th:if="${titre}" class="bandeau__titre" th:text="${titre}">Titre</p>
+        <p th:if="${message}" class="bandeau__message" th:text="${message}">Message</p>
+    </div>
+</div>
+</body>
+</html>
