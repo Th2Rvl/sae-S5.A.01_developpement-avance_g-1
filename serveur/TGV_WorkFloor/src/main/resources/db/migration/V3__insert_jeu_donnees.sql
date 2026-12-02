@@ -10,6 +10,9 @@ TRUNCATE TABLE ATELIER;
 TRUNCATE TABLE CAMION;
 SET FOREIGN_KEY_CHECKS = 1;
 
+INSERT INTO UTILISATEUR (login, mot_de_passe, nom, prenom, role) VALUES
+    ('jbompa_livreur',      '$2a$10$2CEaoGN.iJPEuN/4JruE.egRupEYt02gPMo8Kkr3frCaqlfjSAhEy', 'Bompa',       'Julien',    'LIVREUR');
+
 INSERT INTO CAMION (id_camion, immatriculation, capacite_max_poids, capacite_max_nb_colis) VALUES
     (1, 'GH-418-TV', 500.00, 8),
     (2, 'FK-207-LR', 400.00, 8);
