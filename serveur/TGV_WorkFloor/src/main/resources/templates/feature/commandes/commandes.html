@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Liste des commandes (GET /atelier/commandes), insérée par app.html sous le header, à droite de la navbar.
+  Données : ${commandes} (CommandesVue), fournies par CommandeController.
+  Composants propres à la page, dans ce dossier :
+    filtresCommandes.html -> barre de filtres (client, état, livraison prévue)
+    tableauCommandes.html -> carte « liste des commandes » (tableau + pied)
+    ligneCommande.html    -> une ligne du tableau
+    piedTableau.html      -> pied du tableau (nombre de résultats, pagination)
+-->
+<section th:fragment="contenu" class="commandes">
+    <link rel="stylesheet" th:href="@{/css/feature/commandes.css}">
+
+    <div class="commandes__entete">
+        <div th:replace="~{component/utils/titre/titre :: titre(texte='Commandes')}"></div>
+        <a th:replace="~{component/utils/button/bouton :: bouton(libelle='Nouvelle commande', icone='plus', url='/atelier/commandes/nouvelle')}"></a>
+    </div>
+
+    <form th:replace="~{feature/commandes/filtresCommandes :: filtresCommandes(${commandes.filtres}, ${commandes.clients}, ${commandes.etats})}"></form>
+
+    <section th:replace="~{feature/commandes/tableauCommandes :: tableauCommandes(${commandes.commandes}, ${commandes.pagination})}"></section>
+</section>
+</body>
+</html>

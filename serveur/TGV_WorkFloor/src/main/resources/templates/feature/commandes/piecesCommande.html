@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Carte « Pièces (n) » : poids total, poids total et tableau des pièces de la commande.
+  Paramètre pieces : CommandeVue.Pieces
+-->
+<section th:fragment="piecesCommande(pieces)" class="carte pieces-commande">
+    <header class="carte-entete pieces-commande__entete">
+        <div th:replace="~{component/utils/titre/titre :: titre(texte=|Pièces (${#lists.size(pieces.lignes)})|, niveau=3)}"></div>
+        <p class="pieces-commande__poids">
+            Poids total : <strong th:text="${pieces.poidsTotal}">210 kg</strong>
+        </p>
+    </header>
+
+    <table class="tableau">
+        <thead>
+            <tr>
+                <th scope="col">N°</th>
+                <th scope="col">Désignation</th>
+                <th scope="col">Poids</th>
+                <th scope="col">État</th>
+                <th scope="col">Colis</th>
+                <th scope="col"><span class="visuellement-cache">Actions</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            <th:block th:each="piece : ${pieces.lignes}">
+                <tr th:replace="~{feature/commandes/lignePiece :: lignePiece(${piece})}"></tr>
+            </th:block>
+            <tr th:if="${#lists.isEmpty(pieces.lignes)}">
+                <td colspan="6" class="tableau__vide">Aucune pièce dans cette commande.</td>
+            </tr>
+        </tbody>
+    </table>
+
+</section>
+</body>
+</html>

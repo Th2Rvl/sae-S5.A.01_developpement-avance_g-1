@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Ligne du tableau des pièces d'une commande : référence, désignation, poids, état, colis, action.
+  Paramètre piece : CommandeVue.LignePiece (colis est null si la pièce n'est pas encore dans un colis)
+-->
+<tr th:fragment="lignePiece(piece)">
+    <td>
+        <span th:replace="~{component/utils/reference/reference :: reference(texte=${piece.reference})}"></span>
+    </td>
+    <td th:text="${piece.designation}">Poutre IPN 200 — 3 m</td>
+    <td th:text="${piece.poids}">96 kg</td>
+    <td>
+        <span th:replace="~{component/utils/badge/badge :: badge(libelle=${piece.etat}, ton=${piece.etatTon})}"></span>
+    </td>
+    <td>
+        <th:block th:if="${piece.colis != null}">
+            <span th:replace="~{component/utils/reference/reference :: reference(texte=${piece.colis})}"></span>
+        </th:block>
+        <span th:if="${piece.colis == null}" class="piece__sans-colis" aria-label="Pas encore de colis">—</span>
+    </td>
+    <td>
+        <a th:replace="~{component/utils/lien/lien :: lien(libelle='Modifier', url=${piece.urlModification})}"></a>
+    </td>
+</tr>
+</body>
+</html>
