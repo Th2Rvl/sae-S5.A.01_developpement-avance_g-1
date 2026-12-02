@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Carte « Livraison du jeudi … » : commandes de la prochaine livraison et avancement de leurs pièces.
+  Paramètre livraison : TableauDeBordVue.Livraison (titre, commandes)
+-->
+<section th:fragment="livraisonCommandes(livraison)" class="carte livraison-commandes">
+    <header th:replace="~{component/utils/carte/carteEntete :: carteEntete(titre=${livraison.titre}, lienLibelle='Toutes les commandes', lienUrl='/atelier/commandes')}"></header>
+
+    <table class="tableau">
+        <thead>
+            <tr>
+                <th scope="col">Commande</th>
+                <th scope="col">Client</th>
+                <th scope="col">Pièces fabriquées</th>
+                <th scope="col">État</th>
+            </tr>
+        </thead>
+        <tbody>
+            <th:block th:each="commande : ${livraison.commandes}">
+                <tr th:replace="~{feature/tableauDeBord/ligneCommande :: ligneCommande(${commande})}"></tr>
+            </th:block>
+            <tr th:if="${#lists.isEmpty(livraison.commandes)}">
+                <td colspan="4" class="tableau__vide">Aucune commande pour cette livraison.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

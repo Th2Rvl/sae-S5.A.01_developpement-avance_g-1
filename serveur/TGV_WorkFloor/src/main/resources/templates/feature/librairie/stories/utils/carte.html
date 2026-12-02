@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant carte et en-tête de carte (component/utils/carte/carteEntete.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="lien">
+    <section class="carte" style="width: 667px">
+        <header th:replace="~{component/utils/carte/carteEntete :: carteEntete(titre='Livraison du jeudi 8 octobre', lienLibelle='Toutes les commandes', lienUrl='/atelier/commandes')}"></header>
+    </section>
+</th:block>
+<code th:fragment="lienCode">&lt;section class="carte"&gt;
+    &lt;header th:replace="~{component/utils/carte/carteEntete :: carteEntete(titre='Livraison du jeudi 8 octobre', lienLibelle='Toutes les commandes', lienUrl='/atelier/commandes')}"&gt;&lt;/header&gt;
+    …
+&lt;/section&gt;</code>
+
+<th:block th:fragment="badge">
+    <section class="carte" style="width: 445px">
+        <header th:replace="~{component/utils/carte/carteEntete :: carteEntete(titre='Tournée en cours', sousTitre='Arrêt 3 sur 7 · Hydro Aveyron, Rodez', badgeLibelle='En cours', badgeTon='attention')}"></header>
+    </section>
+</th:block>
+<code th:fragment="badgeCode">&lt;section class="carte"&gt;
+    &lt;header th:replace="~{component/utils/carte/carteEntete :: carteEntete(titre='Tournée en cours', sousTitre='Arrêt 3 sur 7 · Hydro Aveyron, Rodez', badgeLibelle='En cours', badgeTon='attention')}"&gt;&lt;/header&gt;
+    …
+&lt;/section&gt;</code>
+
+<th:block th:fragment="tableau">
+    <section class="carte" style="width: 667px">
+        <header th:replace="~{component/utils/carte/carteEntete :: carteEntete(titre='Livraison du jeudi 8 octobre')}"></header>
+        <table class="tableau">
+            <thead><tr><th scope="col">Commande</th><th scope="col">Client</th><th scope="col">État</th></tr></thead>
+            <tbody>
+                <tr><td>CMD-0191</td><td>Bâti-Rouergue</td><td>En préparation</td></tr>
+                <tr><td>CMD-0193</td><td>SARL Vabre Agri</td><td>Prête</td></tr>
+            </tbody>
+        </table>
+    </section>
+</th:block>
+<code th:fragment="tableauCode">&lt;!-- tableau : simple classe CSS (static/css/component/utils/tableau.css) --&gt;
+&lt;section class="carte"&gt;
+    &lt;header th:replace="~{component/utils/carte/carteEntete :: carteEntete(titre='Livraison du jeudi 8 octobre')}"&gt;&lt;/header&gt;
+    &lt;table class="tableau"&gt;
+        &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Commande&lt;/th&gt;…&lt;/tr&gt;&lt;/thead&gt;
+        &lt;tbody&gt;&lt;tr&gt;&lt;td&gt;CMD-0191&lt;/td&gt;…&lt;/tr&gt;&lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/section&gt;</code>
+
+</body>
+</html>

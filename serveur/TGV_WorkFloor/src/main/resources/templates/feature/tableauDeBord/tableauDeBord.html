@@ -1,22 +1,33 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Tableau de bord · T.G.V Atelier</title>
-    <link rel="stylesheet" th:href="@{/css/base.css}">
-    <th:block th:replace="~{component/navbar/navbar :: styles}"></th:block>
-    <th:block th:replace="~{component/header/header :: styles}"></th:block>
-</head>
-<body class="page">
-    <aside th:replace="~{component/navbar/navbar :: navbar('tableauDeBord', 'Responsable commandes', false)}"></aside>
-    <div class="page__contenu">
-        <th:block th:with="fil=${ {{libelle:'Atelier', url:'/atelier'}} }">
-            <header th:replace="~{component/header/header :: header(${fil})}"></header>
+<body>
+<!--
+  Feature Tableau de bord (GET /atelier), insérée par app.html sous le header, à droite de la navbar.
+  Données : ${tableauDeBord} (TableauDeBordVue), fournies par TableauDeBordController.
+  Composants propres à la page, dans ce dossier :
+    kpi.html                → carte indicateur (« Tournée du jour », « Pièces à faire »…)
+    livraisonCommandes.html → carte « Livraison du jeudi … » (tableau des commandes)
+    ligneCommande.html      → une ligne de ce tableau
+    tourneeEnCours.html     → carte « Tournée en cours »
+    bonRecu.html            → un bon de livraison reçu dans cette carte
+-->
+<section th:fragment="contenu" class="tableau-de-bord">
+    <link rel="stylesheet" th:href="@{/css/feature/tableauDeBord.css}">
+
+    <div th:replace="~{component/utils/titre/titre :: titre(texte='Tableau de bord')}"></div>
+
+    <div class="tableau-de-bord__kpis">
+        <th:block th:each="indicateur : ${tableauDeBord.indicateurs}">
+            <a th:replace="~{feature/tableauDeBord/kpi :: kpi(${indicateur})}"></a>
         </th:block>
-        <main>
-            <!-- Contenu du tableau de bord à venir -->
-        </main>
     </div>
+
+    <div class="tableau-de-bord__sections">
+        <section th:replace="~{feature/tableauDeBord/livraisonCommandes :: livraisonCommandes(${tableauDeBord.livraison})}"></section>
+        <th:block th:if="${tableauDeBord.tournee != null}">
+            <section th:replace="~{feature/tableauDeBord/tourneeEnCours :: tourneeEnCours(${tableauDeBord.tournee})}"></section>
+        </th:block>
+    </div>
+</section>
 </body>
 </html>

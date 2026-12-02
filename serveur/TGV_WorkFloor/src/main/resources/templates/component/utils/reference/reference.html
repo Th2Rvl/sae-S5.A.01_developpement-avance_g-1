@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Référence en police à chasse fixe (ex. « CMD-0191 », « BL-…-03 »).
+  Paramètres nommés :
+    texte   : référence affichée
+    url     : si fourni, la référence est un lien (ex. vers la commande) ; sinon un simple texte
+              (à utiliser quand la ligne entière est déjà un lien)
+    classes : classes HTML supplémentaires
+  Usage : <a th:replace="~{component/utils/reference/reference :: reference(texte='CMD-0191', url='/atelier/commandes/191')}"></a>
+-->
+<th:block th:fragment="reference">
+    <a th:if="${url != null}" th:href="@{${url}}"
+       th:class="'reference reference--lien' + (${classes} != null ? ' ' + ${classes} : '')"
+       th:text="${texte}">CMD-0191</a>
+    <span th:if="${url == null}"
+          th:class="'reference' + (${classes} != null ? ' ' + ${classes} : '')"
+          th:text="${texte}">CMD-0191</span>
+</th:block>
+</body>
+</html>

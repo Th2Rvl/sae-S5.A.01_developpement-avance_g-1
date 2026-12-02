@@ -1,19 +1,51 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Layout de l'interface Atelier : navbar à gauche, header en haut, feature dans <main>.
+  Seule la feature change d'une page à l'autre ; le contrôleur fournit au modèle :
+    feature            : template de la feature, qui définit un fragment « contenu »
+                         (constante du contrôleur, jamais une donnée de l'URL)
+    pageActive         : entrée de navbar surlignée ('tableauDeBord', 'clients', 'commandes',
+                         'pieces', 'bonDeLivraison', 'bouclesDeLivraison')
+    filAriane          : fil d'Ariane du header, liste de maps {libelle, url} ;
+                         le dernier élément est la page courante (url facultative)
+    masquerNavigation  : true = pas de navbar ni de header (ex. /librairie) ; absent = affichés
+  La date du header (${dateDuJour}) est fournie à toutes les pages par EnTeteControllerAdvice.
+  La page de connexion n'utilise pas ce layout : elle s'affiche avant l'authentification.
+-->
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>T.G.V Atelier</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <th:block th:replace="~{component/navbar/navbar :: styles}"></th:block>
+    <th:block th:replace="~{component/header/header :: styles}"></th:block>
     <link rel="stylesheet" th:href="@{/css/bouton.css}">
     <link rel="stylesheet" th:href="@{/css/component/utils/champ.css}">
     <link rel="stylesheet" th:href="@{/css/component/utils/label.css}">
     <link rel="stylesheet" th:href="@{/css/component/utils/select.css}">
     <link rel="stylesheet" th:href="@{/css/component/utils/titre.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/badge.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/jauge.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/lien.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/reference.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/carte.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/tableau.css}">
     <link rel="stylesheet" th:href="@{/css/textarea.css}">
     <script th:src="@{/js/bouton.js}" defer></script>
 </head>
-<body>
-<main>
-    <th:block th:replace="~{${feature} :: contenu}"></th:block>
-</main>
+<body th:with="navigation=${masquerNavigation == null or !masquerNavigation}"
+      th:class="${navigation} ? 'page'">
+    <th:block th:if="${navigation}">
+        <aside th:replace="~{component/navbar/navbar :: navbar(${pageActive}, 'Responsable commandes', false)}"></aside>
+    </th:block>
+    <div th:class="${navigation} ? 'page__contenu'">
+        <th:block th:if="${navigation}">
+            <header th:replace="~{component/header/header :: header(${filAriane})}"></header>
+        </th:block>
+        <main>
+            <th:block th:replace="~{${feature} :: contenu}"></th:block>
+        </main>
+    </div>
 </body>
 </html>

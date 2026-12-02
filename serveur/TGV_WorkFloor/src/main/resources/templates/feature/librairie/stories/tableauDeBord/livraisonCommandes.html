@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant livraison (commandes) (feature/tableauDeBord/livraisonCommandes.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+  Les données sont des maps qui imitent les records de TableauDeBordVue (mêmes noms de champs).
+-->
+
+<th:block th:fragment="simple">
+    <div style="width: 667px" th:with="livraison=${ {titre:'Livraison du jeudi 8 octobre', commandes:{ {reference:'CMD-0191', url:'/atelier/commandes/191', client:'Bâti-Rouergue', piecesFabriquees:1, piecesTotal:3, etat:'En préparation', etatTon:'neutre'}, {reference:'CMD-0192', url:'/atelier/commandes/192', client:'Chaudronnerie Puech', piecesFabriquees:0, piecesTotal:2, etat:'En préparation', etatTon:'neutre'}, {reference:'CMD-0193', url:'/atelier/commandes/193', client:'SARL Vabre Agri', piecesFabriquees:2, piecesTotal:2, etat:'Prête', etatTon:'info'}, {reference:'CMD-0194', url:'/atelier/commandes/194', client:'Ateliers du Lévézou', piecesFabriquees:2, piecesTotal:4, etat:'En préparation', etatTon:'neutre'} }} }">
+        <section th:replace="~{feature/tableauDeBord/livraisonCommandes :: livraisonCommandes(${livraison})}"></section>
+    </div>
+</th:block>
+<code th:fragment="simpleCode">&lt;!-- livraison : TableauDeBordVue.Livraison (titre, commandes) --&gt;
+&lt;section th:replace="~{feature/tableauDeBord/livraisonCommandes :: livraisonCommandes(${tableauDeBord.livraison})}"&gt;&lt;/section&gt;</code>
+
+<th:block th:fragment="vide">
+    <div style="width: 667px" th:with="livraison=${ {titre:'Livraison du jeudi 15 octobre', commandes:{}} }">
+        <section th:replace="~{feature/tableauDeBord/livraisonCommandes :: livraisonCommandes(${livraison})}"></section>
+    </div>
+</th:block>
+<code th:fragment="videCode">&lt;!-- livraison : TableauDeBordVue.Livraison (titre, commandes) --&gt;
+&lt;section th:replace="~{feature/tableauDeBord/livraisonCommandes :: livraisonCommandes(${tableauDeBord.livraison})}"&gt;&lt;/section&gt;</code>
+
+</body>
+</html>

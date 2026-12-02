@@ -1,0 +1,22 @@
+/* Composant référence (component/utils/reference/reference.html) : valeurs de la maquette Figma */
+.reference {
+    font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--tgv-bleu, #1E3A5F);
+    white-space: nowrap;
+}
+
+.reference--lien {
+    text-decoration: none;
+}
+
+.reference--lien:hover {
+    text-decoration: underline;
+}
+
+.reference--lien:focus-visible {
+    outline: 2px solid var(--tgv-orange-vif, #F28C28);
+    outline-offset: 2px;
+    border-radius: 2px;
+}

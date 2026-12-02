@@ -3,15 +3,17 @@
 <body>
 <!--
   Cadre d'une variante : titre, aperçu rendu par Thymeleaf et code à copier.
-  Va chercher dans feature/librairie/stories/<composant.id>.html les fragments
+  Va chercher dans feature/librairie/stories/<groupe.id>/<composant.id>.html les fragments
   <variante.id> (aperçu) et <variante.id>Code (code).
 -->
-<article th:fragment="librairieStory(composant, variante)"
-         th:with="fichier=${'feature/librairie/stories/' + composant['id']}"
-         th:id="${composant['id'] + '--' + variante['id']}"
+<article th:fragment="librairieStory(groupe, composant, variante)"
+         th:with="fichier=${'feature/librairie/stories/' + groupe['id'] + '/' + composant['id']}"
+         th:id="${groupe['id'] + '--' + composant['id'] + '--' + variante['id']}"
          class="story">
     <header class="story__entete">
-        <p class="story__composant" th:text="${composant['nom']}">Bouton</p>
+        <p class="story__composant">
+            <span th:text="${groupe['nom']}">Utils</span> › <span th:text="${composant['nom']}">Bouton</span>
+        </p>
         <h2 class="story__titre" th:text="${variante['nom']}">Plein</h2>
     </header>
     <div class="story__apercu">

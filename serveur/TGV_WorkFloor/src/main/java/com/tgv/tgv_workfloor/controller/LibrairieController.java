@@ -14,6 +14,8 @@ public class LibrairieController {
     @GetMapping("/librairie")
     public String afficher(Model model) {
         model.addAttribute("feature", FEATURE);
+        // La librairie a son propre volet de navigation : pas de navbar ni de header
+        model.addAttribute("masquerNavigation", true);
         return "app";
     }
 }

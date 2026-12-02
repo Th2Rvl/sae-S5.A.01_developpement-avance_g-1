@@ -4,74 +4,133 @@
 <!--
   Librairie de composants (façon Storybook), servie sur /librairie.
 
+  Le catalogue est rangé par répertoire, comme les templates :
+    - groupe 'utils'          → composants génériques de templates/component/utils/
+    - un groupe par feature   → composants propres à une page (templates/feature/<feature>/)
+  Dans chaque groupe, les composants sont triés par ordre alphabétique de leur nom ;
+  dans un groupe de feature, la story « Feature complète » (la page entière) vient en premier.
+
   Ajouter un composant :
-    1. créer feature/librairie/stories/<idComposant>.html avec, pour chaque variante :
+    1. créer feature/librairie/stories/<idGroupe>/<idComposant>.html avec, pour chaque variante :
          - un fragment <idVariante>      : l'aperçu (appel(s) du composant)
          - un fragment <idVariante>Code  : le code à copier (balise <code>)
-    2. le déclarer ci-dessous dans le catalogue (th:with) avec ses variantes.
+    2. le déclarer ci-dessous dans son groupe (en respectant l'ordre alphabétique),
+       avec ses variantes. Pour une nouvelle feature, ajouter un groupe.
   Le volet de gauche et les cadres d'aperçu sont générés à partir du catalogue.
 -->
 <section th:fragment="contenu" class="librairie"
          th:with="catalogue=${ {
-             {id:'bouton', nom:'Bouton', variantes:{
-                 {id:'plein', nom:'Plein (par défaut)'},
-                 {id:'contour', nom:'Contour'},
-                 {id:'texte', nom:'Texte seul'},
-                 {id:'danger', nom:'Danger'},
-                 {id:'petit', nom:'Petit'},
-                 {id:'grand', nom:'Grand, pleine largeur'},
-                 {id:'personnalise', nom:'Couleur et arrondi personnalisés'},
-                 {id:'desactive', nom:'Désactivé'},
-                 {id:'submit', nom:'Type submit, id et classe'}
+             {id:'utils', nom:'Utils', chemin:'component/utils', composants:{
+                 {id:'badge', nom:'Badge', variantes:{
+                     {id:'tons', nom:'Tons'}
+                 }},
+                 {id:'bouton', nom:'Bouton', variantes:{
+                     {id:'plein', nom:'Plein (par défaut)'},
+                     {id:'contour', nom:'Contour'},
+                     {id:'texte', nom:'Texte seul'},
+                     {id:'danger', nom:'Danger'},
+                     {id:'petit', nom:'Petit'},
+                     {id:'grand', nom:'Grand, pleine largeur'},
+                     {id:'personnalise', nom:'Couleur et arrondi personnalisés'},
+                     {id:'desactive', nom:'Désactivé'},
+                     {id:'submit', nom:'Type submit, id et classe'},
+                     {id:'lien', nom:'Lien avec apparence de bouton'}
+                 }},
+                 {id:'carte', nom:'Carte', variantes:{
+                     {id:'lien', nom:'En-tête avec lien'},
+                     {id:'badge', nom:'En-tête avec badge et sous-titre'},
+                     {id:'tableau', nom:'Avec tableau'}
+                 }},
+                 {id:'champ', nom:'Champ', variantes:{
+                     {id:'simple', nom:'Libellé et placeholder'},
+                     {id:'types', nom:'Types tel, email, number'},
+                     {id:'facultatif', nom:'Facultatif, avec valeur'},
+                     {id:'aide', nom:'Limite et texte d’aide'},
+                     {id:'erreur', nom:'Erreur'},
+                     {id:'desactive', nom:'Désactivé'},
+                     {id:'compact', nom:'Compact (barre de filtres)'}
+                 }},
+                 {id:'jauge', nom:'Jauge', variantes:{
+                     {id:'valeurs', nom:'Valeurs'},
+                     {id:'pleineLargeur', nom:'Pleine largeur'}
+                 }},
+                 {id:'label', nom:'Label', variantes:{
+                     {id:'simple', nom:'Libellé de champ'},
+                     {id:'facultatif', nom:'Facultatif'},
+                     {id:'secondaire', nom:'Sous-libellé discret'},
+                     {id:'groupe', nom:'Libellé de groupe'},
+                     {id:'filtre', nom:'Libellé de filtre'}
+                 }},
+                 {id:'lien', nom:'Lien', variantes:{
+                     {id:'simple', nom:'Lien simple'}
+                 }},
+                 {id:'select', nom:'Liste déroulante', variantes:{
+                     {id:'simple', nom:'Libellé et option vide'},
+                     {id:'valeur', nom:'Valeur sélectionnée'},
+                     {id:'facultatif', nom:'Facultatif'},
+                     {id:'aide', nom:'Texte d’aide'},
+                     {id:'erreur', nom:'Erreur'},
+                     {id:'desactive', nom:'Désactivé'},
+                     {id:'compact', nom:'Compact (barre de filtres)'}
+                 }},
+                 {id:'reference', nom:'Référence', variantes:{
+                     {id:'lien', nom:'Avec lien'},
+                     {id:'texte', nom:'Texte seul'}
+                 }},
+                 {id:'textarea', nom:'Textarea', variantes:{
+                     {id:'simple', nom:'Libellé et placeholder'},
+                     {id:'facultatif', nom:'Facultatif, avec valeur'},
+                     {id:'lignes', nom:'Hauteur, limite et aide'},
+                     {id:'erreur', nom:'Erreur'},
+                     {id:'desactive', nom:'Désactivé'}
+                 }},
+                 {id:'titre', nom:'Titre', variantes:{
+                     {id:'page', nom:'Titre de page et sous-titre'},
+                     {id:'section', nom:'Titre de section'},
+                     {id:'carte', nom:'Titre de carte'},
+                     {id:'petit', nom:'Petit titre'},
+                     {id:'sansSousTitre', nom:'Sans sous-titre'}
+                 }}
              }},
-             {id:'champ', nom:'Champ', variantes:{
-                 {id:'simple', nom:'Libellé et placeholder'},
-                 {id:'types', nom:'Types tel, email, number'},
-                 {id:'facultatif', nom:'Facultatif, avec valeur'},
-                 {id:'aide', nom:'Limite et texte d’aide'},
-                 {id:'erreur', nom:'Erreur'},
-                 {id:'desactive', nom:'Désactivé'},
-                 {id:'compact', nom:'Compact (barre de filtres)'}
-             }},
-             {id:'label', nom:'Label', variantes:{
-                 {id:'simple', nom:'Libellé de champ'},
-                 {id:'facultatif', nom:'Facultatif'},
-                 {id:'secondaire', nom:'Sous-libellé discret'},
-                 {id:'groupe', nom:'Libellé de groupe'},
-                 {id:'filtre', nom:'Libellé de filtre'}
-             }},
-             {id:'select', nom:'Liste déroulante', variantes:{
-                 {id:'simple', nom:'Libellé et option vide'},
-                 {id:'valeur', nom:'Valeur sélectionnée'},
-                 {id:'facultatif', nom:'Facultatif'},
-                 {id:'aide', nom:'Texte d’aide'},
-                 {id:'erreur', nom:'Erreur'},
-                 {id:'desactive', nom:'Désactivé'},
-                 {id:'compact', nom:'Compact (barre de filtres)'}
-             }},
-             {id:'textarea', nom:'Textarea', variantes:{
-                 {id:'simple', nom:'Libellé et placeholder'},
-                 {id:'facultatif', nom:'Facultatif, avec valeur'},
-                 {id:'lignes', nom:'Hauteur, limite et aide'},
-                 {id:'erreur', nom:'Erreur'},
-                 {id:'desactive', nom:'Désactivé'}
-             }},
-             {id:'titre', nom:'Titre', variantes:{
-                 {id:'page', nom:'Titre de page et sous-titre'},
-                 {id:'section', nom:'Titre de section'},
-                 {id:'carte', nom:'Titre de carte'},
-                 {id:'petit', nom:'Petit titre'},
-                 {id:'sansSousTitre', nom:'Sans sous-titre'}
+             {id:'tableauDeBord', nom:'Tableau de bord', chemin:'feature/tableauDeBord', composants:{
+                 {id:'feature', nom:'Feature complète', variantes:{
+                     {id:'complete', nom:'Page avec données'},
+                     {id:'sansTournee', nom:'Sans tournée en cours'}
+                 }},
+                 {id:'bonRecu', nom:'Bon reçu', variantes:{
+                     {id:'conforme', nom:'Conforme'},
+                     {id:'reserves', nom:'Avec réserves'}
+                 }},
+                 {id:'kpi', nom:'KPI', variantes:{
+                     {id:'simple', nom:'Indicateur'},
+                     {id:'rangee', nom:'Rangée de 4 indicateurs'}
+                 }},
+                 {id:'ligneCommande', nom:'Ligne de commande', variantes:{
+                     {id:'enPreparation', nom:'En préparation'},
+                     {id:'prete', nom:'Prête'}
+                 }},
+                 {id:'livraisonCommandes', nom:'Livraison (commandes)', variantes:{
+                     {id:'simple', nom:'Avec commandes'},
+                     {id:'vide', nom:'Sans commande'}
+                 }},
+                 {id:'tourneeEnCours', nom:'Tournée en cours', variantes:{
+                     {id:'simple', nom:'Avec bons reçus'},
+                     {id:'sansBon', nom:'Sans bon reçu'}
+                 }}
              }}
          } }">
     <link rel="stylesheet" th:href="@{/css/librairie.css}">
+    <!-- Feuilles des features présentées (les composants utils sont chargés par app.html) -->
+    <link rel="stylesheet" th:href="@{/css/feature/tableauDeBord.css}">
 
     <nav th:replace="~{feature/librairie/librairieMenu :: librairieMenu(${catalogue})}"></nav>
 
     <div class="librairie__stories">
-        <th:block th:each="composant : ${catalogue}">
-            <th:block th:each="variante : ${composant['variantes']}">
-                <article th:replace="~{feature/librairie/librairieStory :: librairieStory(${composant}, ${variante})}"></article>
+        <th:block th:each="groupe : ${catalogue}">
+            <th:block th:each="composant : ${groupe['composants']}">
+                <th:block th:each="variante : ${composant['variantes']}">
+                    <article th:replace="~{feature/librairie/librairieStory :: librairieStory(${groupe}, ${composant}, ${variante})}"></article>
+                </th:block>
             </th:block>
         </th:block>
     </div>

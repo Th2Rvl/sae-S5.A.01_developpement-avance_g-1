@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  En-tête de carte : titre (composant titre, niveau 3), sous-titre facultatif,
+  et à droite un lien ou un badge.
+  À placer en premier dans un conteneur de classe « carte » (voir static/css/component/utils/carte.css).
+  Paramètres nommés :
+    titre        : titre de la carte (obligatoire)
+    sousTitre    : ligne secondaire sous le titre (ex. « Arrêt 3 sur 7 · Hydro Aveyron, Rodez »)
+    lienLibelle, lienUrl  : lien affiché à droite (ex. « Toutes les commandes »)
+    badgeLibelle, badgeTon: badge affiché à droite (ex. « En cours », 'attention')
+  Usage :
+    <section class="carte">
+        <header th:replace="~{component/utils/carte/carteEntete :: carteEntete(titre='Livraison du jeudi 8 octobre', lienLibelle='Toutes les commandes', lienUrl='/atelier/commandes')}"></header>
+        …
+    </section>
+-->
+<header th:fragment="carteEntete" class="carte-entete">
+    <div th:replace="~{component/utils/titre/titre :: titre(texte=${titre}, niveau=3, sousTitre=${sousTitre})}"></div>
+    <th:block th:if="${lienLibelle != null}">
+        <a th:replace="~{component/utils/lien/lien :: lien(libelle=${lienLibelle}, url=${lienUrl})}"></a>
+    </th:block>
+    <th:block th:if="${badgeLibelle != null}">
+        <span th:replace="~{component/utils/badge/badge :: badge(libelle=${badgeLibelle}, ton=${badgeTon})}"></span>
+    </th:block>
+</header>
+</body>
+</html>

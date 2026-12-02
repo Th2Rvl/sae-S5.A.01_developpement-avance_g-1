@@ -1,0 +1,22 @@
+/* Carte (fond blanc, ombre de la maquette) et son en-tête (component/utils/carte/carteEntete.html) */
+.carte {
+    background: var(--surface, #FFFFFF);
+    border-radius: 12px;
+    box-shadow: 0 1px 1.5px rgb(16 24 40 / .08), 0 1px 1px rgb(16 24 40 / .14);
+    overflow: hidden;
+}
+
+.carte-entete {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 20px 8px;
+}
+
+/* Lien ou badge à droite : centré sur la première ligne du titre (26px) */
+.carte-entete > .lien,
+.carte-entete > .badge {
+    flex-shrink: 0;
+    margin-top: 4px;
+}

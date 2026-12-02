@@ -79,6 +79,38 @@ body:has(.librairie) {
     font-weight: 500;
 }
 
+/* Groupes du volet : Utils, puis une feature par groupe */
+.librairie-menu__groupe + .librairie-menu__groupe {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #DCE1E8;
+}
+
+.librairie-menu__groupe-nom {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.librairie-menu__groupe-nom:hover {
+    background: #F2F4F7;
+}
+
+.librairie-menu__chemin {
+    font-family: "Roboto Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 400;
+    color: #56606B;
+}
+
+.librairie-menu__groupe > details > .librairie-menu__liste {
+    margin-left: 8px;
+}
+
 /* ---------- Zone d'aperçu : une variante à la fois ---------- */
 .librairie__stories {
     padding: 32px;
@@ -132,4 +164,11 @@ body:has(.librairie) {
     font-size: 13px;
     line-height: 1.6;
     overflow-x: auto;
+}
+
+/* Story d'une feature entière : occupe toute la largeur, sur le fond des pages */
+.librairie__feature {
+    width: 100%;
+    background: #F2F4F7;
+    border-radius: 8px;
 }

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Bon de livraison reçu, dans la carte « Tournée en cours » ; toute la ligne mène au bon.
+  Paramètre bon : TableauDeBordVue.BonRecu (reference, url, client, statut, statutTon)
+-->
+<li th:fragment="bonRecu(bon)" class="bon-recu">
+    <a class="bon-recu__lien" th:href="@{${bon.url}}">
+        <span th:replace="~{component/utils/reference/reference :: reference(texte=${bon.reference})}"></span>
+        <span class="bon-recu__client" th:text="${bon.client}">Hydro Aveyron</span>
+        <span th:replace="~{component/utils/badge/badge :: badge(libelle=${bon.statut}, ton=${bon.statutTon})}"></span>
+    </a>
+</li>
+</body>
+</html>

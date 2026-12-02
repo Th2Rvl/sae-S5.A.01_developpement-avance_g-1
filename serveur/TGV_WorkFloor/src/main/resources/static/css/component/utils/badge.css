@@ -1,0 +1,31 @@
+/* Composant badge (component/utils/badge/badge.html) : valeurs de la maquette Figma (.chip) */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 14.5px;
+    white-space: nowrap;
+}
+
+.badge--neutre {
+    background: #ECEFF3;
+    color: #3C4650;
+}
+
+.badge--info {
+    background: #E3EDF9;
+    color: #1E5AA8;
+}
+
+.badge--attention {
+    background: #FCEBDD;
+    color: #9A4508;
+}
+
+.badge--succes {
+    background: #E1F2E7;
+    color: #1B6E3F;
+}
