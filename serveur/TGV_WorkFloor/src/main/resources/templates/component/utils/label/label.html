@@ -9,6 +9,7 @@
                  (titre de groupe, ex. « Position GPS »)
     facultatif : true = ajoute la mention « (facultatif) »
     secondaire : true = sous-libellé discret (ex. « Latitude », « Longitude »)
+    filtre     : true = libellé de barre de filtres (ex. « Client », « État », « Tournée »)
     classes    : classes HTML supplémentaires
   Rappel de la maquette : les champs obligatoires ne portent aucune marque,
   seuls les champs facultatifs sont annotés.
@@ -19,6 +20,7 @@
            th:for="${pour}"
            th:class="'champ-label'
                      + (${secondaire} ? ' champ-label--secondaire' : '')
+                     + (${filtre} ? ' champ-label--filtre' : '')
                      + (${classes} != null ? ' ' + ${classes} : '')">
         <span th:text="${libelle}">Libellé</span><span th:if="${facultatif}" class="champ-facultatif"> (facultatif)</span>
     </label>
@@ -26,6 +28,7 @@
     <span th:if="${!#strings.isEmpty(libelle) and #strings.isEmpty(pour)}"
           th:class="'champ-label'
                     + (${secondaire} ? ' champ-label--secondaire' : '')
+                    + (${filtre} ? ' champ-label--filtre' : '')
                     + (${classes} != null ? ' ' + ${classes} : '')">
         <span th:text="${libelle}">Libellé</span><span th:if="${facultatif}" class="champ-facultatif"> (facultatif)</span>
     </span>

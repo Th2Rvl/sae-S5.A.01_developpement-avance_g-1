@@ -1,27 +1,21 @@
-/* Composant liste déroulante (component/utils/select/select.html) : valeurs de la maquette Figma */
+/* Composant liste déroulante (component/utils/select/select.html) : valeurs de la maquette Figma.
+   Conteneur, aide, erreur et format compact : voir champ.css. */
 
-/* ---------- Conteneur commun aux champs ---------- */
-.champ {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-family: inherit;
-}
-
-/* ---------- Liste déroulante ---------- */
 .champ select {
     box-sizing: border-box;
     width: 100%;
-    height: 40px;
-    padding: 0 36px 0 11px;          /* à droite : place pour le chevron */
+    height: 44px;
+    padding: 0 36px 0 11px;          /* à gauche : + 1px de bordure = 12px ; à droite : place du chevron */
     font-family: inherit;
     font-size: 16px;
     line-height: 1.2;
     color: var(--texte, #1A1F24);
     background-color: var(--surface, #FFFFFF);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2356606B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    /* Chevron exporté de la maquette (carré de 12px, à 14px du bord) */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M3 4.5L6 7.5L9 4.5' stroke='%231A1F24' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: right 12px center;
+    background-position: right 14px center;
+    background-size: 12px 12px;
     border: 1px solid var(--contour, #79828D);
     border-radius: 4px;
     -webkit-appearance: none;        /* supprime la flèche native */
@@ -48,19 +42,4 @@
 .champ select.champ-erreur {
     padding: 0 35px 0 10px;
     border: 2px solid var(--erreur, #B3261E);
-}
-
-/* ---------- Textes sous le champ ---------- */
-.champ-aide,
-.message-erreur {
-    margin: 0;
-    font-size: 13px;
-}
-
-.champ-aide {
-    color: var(--texte-secondaire, #56606B);
-}
-
-.message-erreur {
-    color: var(--erreur, #B3261E);
 }

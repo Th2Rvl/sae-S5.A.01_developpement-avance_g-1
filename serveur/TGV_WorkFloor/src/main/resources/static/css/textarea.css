@@ -1,25 +1,6 @@
-/* Composant textarea (component/utils/textArea/textarea.html) : valeurs de la maquette Figma */
-.champ {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    font-family: inherit;
-}
+/* Composant textarea (component/utils/textArea/textarea.html) : valeurs de la maquette Figma.
+   Conteneur, aide et erreur : voir component/utils/champ.css ; libellé : voir label.css. */
 
-/* ---------- Libellé « Remarque (facultatif) » ---------- */
-.champ-label {
-    display: block;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--texte, #1A1F24);
-}
-
-.champ-facultatif {
-    font-weight: 400;
-    color: var(--texte-secondaire, #56606B);
-}
-
-/* ---------- Zone de saisie ---------- */
 .champ textarea {
     box-sizing: border-box;
     width: 100%;
@@ -53,19 +34,4 @@
 .champ textarea.champ-erreur {
     padding: 9px 10px;
     border: 2px solid var(--erreur, #B3261E);
-}
-
-/* ---------- Textes sous le champ ---------- */
-.champ-aide,
-.message-erreur {
-    margin: 0;
-    font-size: 13px;
-}
-
-.champ-aide {
-    color: var(--texte-secondaire, #56606B);
-}
-
-.message-erreur {
-    color: var(--erreur, #B3261E);
 }

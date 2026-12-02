@@ -16,13 +16,14 @@
     obligatoire : true = l'option vide n'est pas sélectionnable, le navigateur
                   refuse l'envoi d'un formulaire vide
   Autres paramètres facultatifs : libelle, facultatif, desactive, aide, classes.
+    taille      : null (formulaire : 44px, texte 16px) | 'compact' (barre de filtres : 40px, texte 14px)
 
   Le libellé est rendu par component/utils/label/label.html.
   Usage : <div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', vide='Sélectionner un client', options=${clients})}"></div>
 -->
 <div th:fragment="select"
      th:with="identifiant=${champ != null ? champ : (id != null ? id : nom)}"
-     th:class="'champ' + (${classes} != null ? ' ' + ${classes} : '')">
+     th:class="'champ' + (${taille} == 'compact' ? ' champ--compact' : '') + (${classes} != null ? ' ' + ${classes} : '')">
     <label th:replace="~{component/utils/label/label :: label(libelle=${libelle}, pour=${identifiant}, facultatif=${facultatif})}"></label>
 
     <!-- Mode lié au formulaire -->

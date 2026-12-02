@@ -20,3 +20,10 @@
     font-weight: 400;
     color: var(--texte-secondaire, #56606B);
 }
+
+/* Libellé de barre de filtres (ex. « Client », « État », « Tournée ») */
+.champ-label--filtre {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texte-secondaire, #56606B);
+}

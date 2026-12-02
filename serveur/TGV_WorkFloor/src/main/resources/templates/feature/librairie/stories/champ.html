@@ -56,5 +56,17 @@
 </th:block>
 <code th:fragment="desactiveCode">&lt;div th:replace="~{component/utils/champ/champ :: champ(id='reference', nom='reference', libelle='Référence', valeur='CLI-0017', desactive=true)}"&gt;&lt;/div&gt;</code>
 
+<th:block th:fragment="compact">
+    <div style="width: 360px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='recherche', nom='q', type='search', placeholder='Rechercher par nom ou ville', taille='compact')}"></div>
+    </div>
+    <div style="width: 200px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='depuis', nom='depuis', type='date', libelle='Livraison prévue à partir du', valeur='2026-10-01', taille='compact')}"></div>
+    </div>
+</th:block>
+<code th:fragment="compactCode">&lt;!-- barre de filtres et de recherche : 40px, texte 14px, libellé 13px gris --&gt;
+&lt;div th:replace="~{component/utils/champ/champ :: champ(id='recherche', nom='q', type='search', placeholder='Rechercher par nom ou ville', taille='compact')}"&gt;&lt;/div&gt;
+&lt;div th:replace="~{component/utils/champ/champ :: champ(id='depuis', nom='depuis', type='date', libelle='Livraison prévue à partir du', valeur='2026-10-01', taille='compact')}"&gt;&lt;/div&gt;</code>
+
 </body>
 </html>

@@ -50,5 +50,16 @@
 </th:block>
 <code th:fragment="desactiveCode">&lt;div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', valeur='1', desactive=true, options=${clients})}"&gt;&lt;/div&gt;</code>
 
+<th:block th:fragment="compact">
+    <div style="width: 240px" th:with="clients=${ { {valeur:'1', libelle:'Scierie Marty'}, {valeur:'2', libelle:'Menuiserie Delmas'}, {valeur:'3', libelle:'Charpente Aurillac'} } }">
+        <div th:replace="~{component/utils/select/select :: select(id='filtreClient', nom='client', libelle='Client', vide='Tous les clients', options=${clients}, taille='compact')}"></div>
+    </div>
+    <div style="width: 200px" th:with="etats=${ { {valeur:'A_FAIRE', libelle:'À faire'}, {valeur:'EN_FABRICATION', libelle:'En fabrication'}, {valeur:'FABRIQUEE', libelle:'Fabriquée'} } }">
+        <div th:replace="~{component/utils/select/select :: select(id='filtreEtat', nom='etat', libelle='État', vide='Tous les états', options=${etats}, taille='compact')}"></div>
+    </div>
+</th:block>
+<code th:fragment="compactCode">&lt;!-- barre de filtres : 40px, texte 14px, libellé 13px gris --&gt;
+&lt;div th:replace="~{component/utils/select/select :: select(id='filtreClient', nom='client', libelle='Client', vide='Tous les clients', options=${clients}, taille='compact')}"&gt;&lt;/div&gt;</code>
+
 </body>
 </html>
