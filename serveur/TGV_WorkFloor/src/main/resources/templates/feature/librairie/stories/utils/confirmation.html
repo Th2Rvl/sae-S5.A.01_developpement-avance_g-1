@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant confirmation (component/utils/confirmation/confirmation.html).
+  Dans la librairie, le formulaire pointe vers /librairie : le bouton rouge ne supprime rien.
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="suppression">
+    <div style="width: 100%">
+        <section th:replace="~{component/utils/confirmation/confirmation :: confirmation(titre='Supprimer « Menuiserie Andrieu » ?', message='Le client et son adresse de livraison seront supprimés. Les bons de livraison déjà établis restent dans l’historique. Cette action est définitive.', urlAction='/librairie', urlAnnuler='/librairie')}"></section>
+    </div>
+</th:block>
+<code th:fragment="suppressionCode">&lt;section th:replace="~{component/utils/confirmation/confirmation :: confirmation(titre='Supprimer « Menuiserie Andrieu » ?', message='…', urlAction='/atelier/clients/12/supprimer', urlAnnuler='/atelier/clients')}"&gt;&lt;/section&gt;</code>
+
+</body>
+</html>

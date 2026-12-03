@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant en-tête de page (component/utils/entetePage/entetePage.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="bouton">
+    <div style="width: 100%">
+        <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Clients', boutonLibelle='Nouveau client', boutonUrl='/atelier/clients/nouveau', boutonIcone='plus')}"></div>
+    </div>
+</th:block>
+<code th:fragment="boutonCode">&lt;div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Clients', boutonLibelle='Nouveau client', boutonUrl='/atelier/clients/nouveau', boutonIcone='plus')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="titreSeul">
+    <div style="width: 100%">
+        <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Modifier le client')}"></div>
+    </div>
+</th:block>
+<code th:fragment="titreSeulCode">&lt;div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Modifier le client')}"&gt;&lt;/div&gt;</code>
+
+</body>
+</html>

@@ -33,13 +33,27 @@ body {
     color: var(--texte);
 }
 
-/* Mise en page : navbar à gauche, contenu à droite */
+/* Mise en page : navbar à gauche, contenu à droite.
+   La page tient exactement dans l'écran et ne défile jamais : la navbar et le header restent fixes,
+   seule la feature change. Une liste trop longue se découpe en pages (ex. Clients). */
 .page {
     display: grid;
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
     grid-template-columns: var(--menu-largeur) 1fr;
 }
 
 .page__contenu {
+    display: flex;
+    flex-direction: column;
     min-width: 0;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Zone de la feature, sous le header (layout app.html) */
+.page__contenu > main {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
 }

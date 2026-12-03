@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant pagination (component/utils/pagination/pagination.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="unePage">
+    <section class="carte" style="width: 100%">
+        <div th:replace="~{component/utils/pagination/pagination :: pagination(total='9 clients', page=1, pages=1)}"></div>
+    </section>
+</th:block>
+<code th:fragment="unePageCode">&lt;div th:replace="~{component/utils/pagination/pagination :: pagination(total='9 clients', page=1, pages=1)}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="plusieursPages">
+    <section class="carte" style="width: 100%">
+        <div th:replace="~{component/utils/pagination/pagination :: pagination(total='45 clients', page=2, pages=3, urlPrecedente='/atelier/clients?page=1', urlSuivante='/atelier/clients?page=3')}"></div>
+    </section>
+</th:block>
+<code th:fragment="plusieursPagesCode">&lt;!-- chemins avec paramètres ; le composant lien applique @{...} --&gt;
+&lt;div th:replace="~{component/utils/pagination/pagination :: pagination(total='45 clients', page=2, pages=3, urlPrecedente='/atelier/clients?page=1', urlSuivante='/atelier/clients?page=3')}"&gt;&lt;/div&gt;</code>
+
+</body>
+</html>

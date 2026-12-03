@@ -1,0 +1,22 @@
+/* Composant pagination (component/utils/pagination/pagination.html) : pied des listes de la maquette */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 40px;
+    padding: 0 20px;
+    border-top: 1px solid var(--separateur, #DCE1E8);
+    font-size: 13px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.pagination__pages {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.pagination .lien {
+    font-size: 13px;
+}

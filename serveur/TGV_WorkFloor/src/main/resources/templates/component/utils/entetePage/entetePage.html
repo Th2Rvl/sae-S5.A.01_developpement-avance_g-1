@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  En-tête de page : titre de la page (composant titre, niveau 1) et, à droite, un bouton d'action
+  (ex. « Clients » + « Nouveau client », « Commandes » + « Nouvelle commande »).
+  Paramètres nommés :
+    titre        : titre de la page (obligatoire)
+    boutonLibelle, boutonUrl : bouton à droite (lien) ; absent = pas de bouton
+    boutonIcone  : icône du bouton (ex. 'plus')
+  Usage : <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Clients', boutonLibelle='Nouveau client', boutonUrl='/atelier/clients/nouveau', boutonIcone='plus')}"></div>
+-->
+<div th:fragment="entetePage" class="entete-page">
+    <div th:replace="~{component/utils/titre/titre :: titre(texte=${titre})}"></div>
+    <th:block th:if="${boutonLibelle != null}">
+        <a th:replace="~{component/utils/button/bouton :: bouton(libelle=${boutonLibelle}, url=${boutonUrl}, icone=${boutonIcone})}"></a>
+    </th:block>
+</div>
+</body>
+</html>

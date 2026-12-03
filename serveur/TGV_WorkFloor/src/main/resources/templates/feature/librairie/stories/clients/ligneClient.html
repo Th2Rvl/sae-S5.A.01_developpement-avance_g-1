@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant ligne de client (feature/clients/ligneClient.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="simple">
+    <section class="carte" style="width: 100%">
+        <table class="tableau tableau-clients" th:with="ligne=${ {id:8, nom:'Scierie Marty', adresse:'Lieu-dit La Roque', ville:'12510 Druelle', telephone:'05 65 XX XX XX', commandes:1} }">
+            <tbody>
+                <tr th:replace="~{feature/clients/ligneClient :: ligneClient(${ligne})}"></tr>
+            </tbody>
+        </table>
+    </section>
+</th:block>
+<code th:fragment="simpleCode">&lt;!-- client : ListeClientsVue.Ligne, dans le &lt;tbody&gt; d'un &lt;table class="tableau tableau-clients"&gt; --&gt;
+&lt;tr th:replace="~{feature/clients/ligneClient :: ligneClient(${client})}"&gt;&lt;/tr&gt;</code>
+
+<th:block th:fragment="sansCommande">
+    <section class="carte" style="width: 100%">
+        <table class="tableau tableau-clients" th:with="ligne=${ {id:6, nom:'Menuiserie Andrieu', adresse:'4 avenue du Ségala', ville:'12160 Baraqueville', telephone:'05 65 XX XX XX', commandes:0} }">
+            <tbody>
+                <tr th:replace="~{feature/clients/ligneClient :: ligneClient(${ligne})}"></tr>
+            </tbody>
+        </table>
+    </section>
+</th:block>
+<code th:fragment="sansCommandeCode">&lt;!-- client : ListeClientsVue.Ligne, dans le &lt;tbody&gt; d'un &lt;table class="tableau tableau-clients"&gt; --&gt;
+&lt;tr th:replace="~{feature/clients/ligneClient :: ligneClient(${client})}"&gt;&lt;/tr&gt;</code>
+
+</body>
+</html>
