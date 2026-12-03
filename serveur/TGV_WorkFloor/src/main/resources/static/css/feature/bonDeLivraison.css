@@ -124,3 +124,125 @@
 .bon-ligne__heure--vide {
     color: var(--texte-secondaire, #56606B);
 }
+
+/* ---------- Détail d'un bon (detailBon.html) ---------- */
+.detail-bon {
+    padding: 20px;
+}
+
+.detail-bon__entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* Référence en tête de panneau : même échelle que le nom du client */
+.detail-bon__reference {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+/* Le composant titre garde la sémantique <h3>, la taille suit la densité du panneau */
+.detail-bon__client .titre__texte {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.detail-bon__client .titre__sous-titre {
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.detail-bon__separateur {
+    margin: 16px 0;
+    border: 0;
+    border-top: 1px solid var(--separateur, #DCE1E8);
+}
+
+/* Traçabilité : trois colonnes « Reçu par / Validé à / Chauffeur » */
+.detail-bon__infos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.detail-bon__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.detail-bon__valeur {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--texte, #1A1F24);
+}
+
+/* Intertitres « Réserves » et « Colis remis (n) » : composant label resserré */
+.detail-bon__intertitre {
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+/* Bandeau d'avertissement posé dans la carte : mêmes teintes, angles arrondis */
+.detail-bon__reserve {
+    border-radius: 8px;
+}
+
+/* Le titre des colis respire après le bloc des réserves */
+.detail-bon__reserve + .detail-bon__intertitre {
+    margin-top: 20px;
+}
+
+.detail-bon__colis {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.detail-bon__colis-item + .detail-bon__colis-item {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--separateur, #DCE1E8);
+}
+
+.detail-bon__colis-entete {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0;
+}
+
+.detail-bon__colis-reference {
+    font-size: 13px;
+}
+
+.detail-bon__colis-masse {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    color: var(--texte, #1A1F24);
+}
+
+.detail-bon__colis-pieces {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.detail-bon__vide {
+    margin: 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.detail-bon__pied {
+    margin-top: 20px;
+}

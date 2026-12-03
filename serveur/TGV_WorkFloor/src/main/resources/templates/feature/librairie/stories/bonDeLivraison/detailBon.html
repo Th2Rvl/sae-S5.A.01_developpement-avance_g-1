@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant détail d'un bon (feature/bonDeLivraison/detailBon.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+  Les données sont des maps qui imitent BonDeLivraisonDetailVue (mêmes noms de champs).
+  Toutes les clés lues par detailBon doivent être présentes : reserves et colis aussi.
+-->
+
+<th:block th:fragment="avecReserves">
+    <div style="width: 543px"
+         th:with="colis=${ {
+                     {reference:'C-0412', masse:'62 kg', pieces:{'P-2031, P-2032 Platine acier 600 × 400','P-2035 Lot de visserie M16'}},
+                     {reference:'C-0413', masse:'70 kg', pieces:{'P-2036 Bride acier Ø 400'}}
+                 } },
+                 bon=${ {
+                     reference:'BL-20261001-02', etat:'Avec réserves', etatTon:'attention',
+                     client:'Métallerie Cause', adresse:'12 rue des Forges, 12850 Onet-le-Château',
+                     recuPar:'M. Causse', valideA:'09:41', chauffeur:'chauffeur01',
+                     reserves:'Angle du colis C-0413 enfoncé, pièce intacte.',
+                     colis:colis
+                 } }">
+        <section th:replace="~{feature/bonDeLivraison/detailBon :: detailBon(${bon})}"></section>
+    </div>
+</th:block>
+<code th:fragment="avecReservesCode">&lt;!-- bon : BonDeLivraisonDetailVue --&gt;
+&lt;section th:replace="~{feature/bonDeLivraison/detailBon :: detailBon(${bon})}"&gt;&lt;/section&gt;</code>
+
+<th:block th:fragment="conforme">
+    <div style="width: 543px"
+         th:with="colis=${ {
+                     {reference:'C-0408', masse:'48 kg', pieces:{'P-2024 Carter de réducteur Ø 320'}}
+                 } },
+                 bon=${ {
+                     reference:'BL-20261001-01', etat:'Conforme', etatTon:'succes',
+                     client:'Garage Fabre PL', adresse:'3 avenue de la Gineste, 12000 Rodez',
+                     recuPar:'M. Fabre', valideA:'09:12', chauffeur:'chauffeur01',
+                     reserves:null,
+                     colis:colis
+                 } }">
+        <section th:replace="~{feature/bonDeLivraison/detailBon :: detailBon(${bon})}"></section>
+    </div>
+</th:block>
+<code th:fragment="conformeCode">&lt;!-- sans réserve : le bloc « Réserves » n'est pas rendu --&gt;
+&lt;section th:replace="~{feature/bonDeLivraison/detailBon :: detailBon(${bon})}"&gt;&lt;/section&gt;</code>
+
+<th:block th:fragment="sansColis">
+    <div style="width: 543px"
+         th:with="bon=${ {
+             reference:'BL-20261001-04', etat:'À livrer', etatTon:'info',
+             client:'Bâti-Rouergue', adresse:'ZA de Bel-Air, 12200 Villefranche-de-Rouergue',
+             recuPar:'—', valideA:'—', chauffeur:'chauffeur01',
+             reserves:null,
+             colis:{}
+         } }">
+        <section th:replace="~{feature/bonDeLivraison/detailBon :: detailBon(${bon})}"></section>
+    </div>
+</th:block>
+<code th:fragment="sansColisCode">&lt;!-- colis vide : la mention « Aucun colis remis. » est affichée, le titre indique (0) --&gt;
+&lt;section th:replace="~{feature/bonDeLivraison/detailBon :: detailBon(${bon})}"&gt;&lt;/section&gt;</code>
+
+</body>
+</html>
