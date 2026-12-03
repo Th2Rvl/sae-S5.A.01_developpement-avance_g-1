@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Commande et ses pièces (GET /atelier/commandes/{id}), insérée par app.html sous le header.
+  Données : ${commande} (CommandeVue), fournies par CommandeController.
+  Le titre « Commande CMD-0191 » + badge d'état est composé ici avec les composants communs
+  (titre, reference, badge), dans le même bandeau .commandes__entete que la liste.
+  Composants propres à la page, dans ce dossier :
+    formulaireCommande.html → carte « Informations » (client, livraison prévue, remarque)
+    piecesCommande.html     → carte « Pièces (n) » (tableau des pièces)
+    lignePiece.html         → une ligne du tableau des pièces
+-->
+<section th:fragment="contenu" class="commande">
+    <link rel="stylesheet" th:href="@{/css/feature/commandes.css}">
+
+    <div class="commandes__entete">
+        <div th:replace="~{component/utils/titre/titre :: titre(texte='Commande')}"></div>
+        <th:block th:if="${commande.reference != null}">
+            <span th:replace="~{component/utils/reference/reference :: reference(texte=${commande.reference}, classes='commandes__reference')}"></span>
+            <span th:replace="~{component/utils/badge/badge :: badge(libelle=${commande.etat}, ton=${commande.etatTon})}"></span>
+        </th:block>
+    </div>
+
+    <div class="commande__corps">
+        <form th:replace="~{feature/commandes/formulaireCommande :: formulaireCommande(${commande.formulaire})}"></form>
+        <section th:replace="~{feature/commandes/piecesCommande :: piecesCommande(${commande.pieces})}"></section>
+    </div>
+</section>
+</body>
+</html>
