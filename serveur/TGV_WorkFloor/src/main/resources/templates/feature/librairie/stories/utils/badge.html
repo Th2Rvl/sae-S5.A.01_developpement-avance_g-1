@@ -18,5 +18,11 @@
 &lt;span th:replace="~{component/utils/badge/badge :: badge(libelle='En cours', ton='attention')}"&gt;&lt;/span&gt;
 &lt;span th:replace="~{component/utils/badge/badge :: badge(libelle='Conforme', ton='succes')}"&gt;&lt;/span&gt;</code>
 
+<th:block th:fragment="icone">
+    <span th:replace="~{component/utils/badge/badge :: badge(libelle='Verrouillée', ton='neutre', icone='lock')}"></span>
+    <span th:replace="~{component/utils/badge/badge :: badge(libelle='Modifiable', ton='succes')}"></span>
+</th:block>
+<code th:fragment="iconeCode">&lt;span th:replace="~{component/utils/badge/badge :: badge(libelle='Verrouillée', ton='neutre', icone='lock')}"&gt;&lt;/span&gt;</code>
+
 </body>
 </html>

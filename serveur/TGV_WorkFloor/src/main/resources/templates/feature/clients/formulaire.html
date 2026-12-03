@@ -6,7 +6,7 @@
   insérée par app.html. Données : ${client} (ClientFormulaire) et ses erreurs de validation.
   Composant propre à la page : formulaireClient.html.
 -->
-<section th:fragment="contenu" class="clients">
+<section th:fragment="contenu" class="contenu-feature">
     <link rel="stylesheet" th:href="@{/css/feature/clients.css}">
 
     <div th:replace="~{component/utils/titre/titre :: titre(texte=${client.id == null ? 'Nouveau client' : 'Modifier le client'})}"></div>

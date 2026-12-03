@@ -9,34 +9,30 @@
   Les résultats proches de Rodez (data-adresse-lat / lon) passent en premier.
   Les erreurs de validation du serveur s'affichent dans le bandeau du haut et sous chaque champ
   (contour rouge 2px), comme dans la maquette A3.
+  Mise en page et bandeau d'erreurs / actions : composant utils formulaire.
 -->
-<form th:fragment="formulaireClient" class="carte formulaire-client"
+<form th:fragment="formulaireClient" class="carte formulaire"
       th:action="@{/atelier/clients}" th:object="${client}" method="post" novalidate
       data-adresse-champ="adresseNumeroVoie" data-adresse-code-postal="codePostal" data-adresse-ville="ville"
       data-adresse-lat="44.35" data-adresse-lon="2.575">
     <input type="hidden" th:field="*{id}">
 
-    <th:block th:if="${#fields.hasErrors('*')}" th:with="nbErreurs=${#fields.errors('*').size()}">
-        <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type='erreur', message=${nbErreurs == 1 ? 'Le formulaire contient 1 erreur.' : 'Le formulaire contient ' + nbErreurs + ' erreurs.'})}"></div>
-    </th:block>
+    <th:block th:replace="~{component/utils/formulaire/formulaire :: formulaireErreurs}"></th:block>
 
     <div th:replace="~{component/utils/champ/champ :: champ(champ='nom', libelle='Nom ou raison sociale')}"></div>
     <div th:replace="~{component/utils/champ/champ :: champ(champ='adresseNumeroVoie', libelle='Adresse de livraison', placeholder='Commencez à taper : ex. 12 rue des Forges', aide='Numéro et voie (ou lieu-dit). Choisissez une adresse proposée pour remplir le code postal et la ville : l’adresse précise sert à placer le client sur la carte et à calculer les distances de la boucle.')}"></div>
 
-    <div class="formulaire-client__ligne formulaire-client__ligne--code-postal">
+    <div class="formulaire__ligne formulaire-client__code-postal">
         <div th:replace="~{component/utils/champ/champ :: champ(champ='codePostal', libelle='Code postal')}"></div>
         <div th:replace="~{component/utils/champ/champ :: champ(champ='ville', libelle='Ville')}"></div>
     </div>
 
-    <div class="formulaire-client__ligne">
+    <div class="formulaire__ligne">
         <div th:replace="~{component/utils/champ/champ :: champ(champ='telephone', libelle='Téléphone', type='tel')}"></div>
         <div th:replace="~{component/utils/champ/champ :: champ(champ='email', libelle='E-mail', type='email', facultatif=true, placeholder='contact@exemple.fr')}"></div>
     </div>
 
-    <div class="formulaire-client__actions">
-        <a th:replace="~{component/utils/button/bouton :: bouton(libelle='Annuler', variante='texte', url='/atelier/clients')}"></a>
-        <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Enregistrer', type='submit')}"></button>
-    </div>
+    <div th:replace="~{component/utils/formulaire/formulaire :: formulaireActions(urlAnnuler='/atelier/clients')}"></div>
 </form>
 </body>
 </html>

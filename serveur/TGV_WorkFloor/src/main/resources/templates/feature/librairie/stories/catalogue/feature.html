@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories des pages entières de la feature Catalogue des pièces (fragment « contenu » de chaque template),
+  telles qu'app.html les affiche entre la navbar et le header.
+  Données d'exemple fournies par LibrairieController (CatalogueService) : catalogueExemple (ListeCatalogueVue),
+  piece (PieceFormulaire avec une erreur), pieceExemple (ListeCatalogueVue.Ligne).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="liste">
+    <div class="librairie__feature" th:with="liste=${catalogueExemple}, message='Pièce « Équerre renforcée 200 mm » ajoutée au catalogue.', typeMessage='succes'">
+        <th:block th:replace="~{feature/catalogue/liste :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="listeCode">&lt;!-- app.html l'insère sous le header quand CatalogueController renvoie "app"
+     avec feature = "feature/catalogue/liste" et liste = ListeCatalogueVue --&gt;
+&lt;th:block th:replace="~{feature/catalogue/liste :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+<th:block th:fragment="formulaire">
+    <div class="librairie__feature">
+        <th:block th:replace="~{feature/catalogue/formulaire :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="formulaireCode">&lt;!-- feature = "feature/catalogue/formulaire", piece = PieceFormulaire (+ ses erreurs de validation) --&gt;
+&lt;th:block th:replace="~{feature/catalogue/formulaire :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+<th:block th:fragment="suppression">
+    <div class="librairie__feature" th:with="piece=${pieceExemple}">
+        <th:block th:replace="~{feature/catalogue/supprimer :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="suppressionCode">&lt;!-- feature = "feature/catalogue/supprimer", piece = ListeCatalogueVue.Ligne --&gt;
+&lt;th:block th:replace="~{feature/catalogue/supprimer :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+</body>
+</html>

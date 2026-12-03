@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant actions d'une ligne (component/utils/actionsLigne/actionsLigne.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="actives">
+    <span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier='/librairie', urlSupprimer='/librairie')}"></span>
+</th:block>
+<code th:fragment="activesCode">&lt;td class="tableau__actions"&gt;
+    &lt;span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier=${'/atelier/clients/' + client.id}, urlSupprimer=${'/atelier/clients/' + client.id + '/supprimer'})}"&gt;&lt;/span&gt;
+&lt;/td&gt;</code>
+
+<th:block th:fragment="verrouillees">
+    <span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier='/librairie', urlSupprimer='/librairie', verrouille=true, raisonVerrou='Sur la commande CMD-0191, pas encore livrée')}"></span>
+</th:block>
+<code th:fragment="verrouilleesCode">&lt;span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier=…, urlSupprimer=…, verrouille=true, raisonVerrou='Sur la commande CMD-0191, pas encore livrée')}"&gt;&lt;/span&gt;</code>
+
+</body>
+</html>

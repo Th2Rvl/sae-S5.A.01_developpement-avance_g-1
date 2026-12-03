@@ -6,12 +6,13 @@
   (ex. « Clients » + « Nouveau client », « Commandes » + « Nouvelle commande »).
   Paramètres nommés :
     titre        : titre de la page (obligatoire)
+    sousTitre    : phrase sous le titre (facultative), ex. le rôle de la page (maquette A10)
     boutonLibelle, boutonUrl : bouton à droite (lien) ; absent = pas de bouton
     boutonIcone  : icône du bouton (ex. 'plus')
   Usage : <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Clients', boutonLibelle='Nouveau client', boutonUrl='/atelier/clients/nouveau', boutonIcone='plus')}"></div>
 -->
 <div th:fragment="entetePage" class="entete-page">
-    <div th:replace="~{component/utils/titre/titre :: titre(texte=${titre})}"></div>
+    <div th:replace="~{component/utils/titre/titre :: titre(texte=${titre}, sousTitre=${sousTitre})}"></div>
     <th:block th:if="${boutonLibelle != null}">
         <a th:replace="~{component/utils/button/bouton :: bouton(libelle=${boutonLibelle}, url=${boutonUrl}, icone=${boutonIcone})}"></a>
     </th:block>
