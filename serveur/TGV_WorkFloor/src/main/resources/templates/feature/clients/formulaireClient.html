@@ -4,11 +4,16 @@
 <!--
   Formulaire client (POST /atelier/clients), lié à ${client} (ClientFormulaire).
   Pas de saisie GPS : la position sera calculée à partir de l'adresse précise.
+  Le champ adresse propose des adresses de la Base Adresse Nationale (API de l'IGN) : choisir une suggestion
+  remplit aussi le code postal et la ville (static/js/component/utils/adresseAutocompletion.js).
+  Les résultats proches de Rodez (data-adresse-lat / lon) passent en premier.
   Les erreurs de validation du serveur s'affichent dans le bandeau du haut et sous chaque champ
   (contour rouge 2px), comme dans la maquette A3.
 -->
 <form th:fragment="formulaireClient" class="carte formulaire-client"
-      th:action="@{/atelier/clients}" th:object="${client}" method="post" novalidate>
+      th:action="@{/atelier/clients}" th:object="${client}" method="post" novalidate
+      data-adresse-champ="adresseNumeroVoie" data-adresse-code-postal="codePostal" data-adresse-ville="ville"
+      data-adresse-lat="44.35" data-adresse-lon="2.575">
     <input type="hidden" th:field="*{id}">
 
     <th:block th:if="${#fields.hasErrors('*')}" th:with="nbErreurs=${#fields.errors('*').size()}">
@@ -16,7 +21,7 @@
     </th:block>
 
     <div th:replace="~{component/utils/champ/champ :: champ(champ='nom', libelle='Nom ou raison sociale')}"></div>
-    <div th:replace="~{component/utils/champ/champ :: champ(champ='adresseLivraison', libelle='Adresse de livraison', placeholder='ex. 12 rue des Forges', aide='Numéro et voie (ou lieu-dit) : l’adresse précise sert à placer le client sur la carte et à calculer les distances de la boucle.')}"></div>
+    <div th:replace="~{component/utils/champ/champ :: champ(champ='adresseNumeroVoie', libelle='Adresse de livraison', placeholder='Commencez à taper : ex. 12 rue des Forges', aide='Numéro et voie (ou lieu-dit). Choisissez une adresse proposée pour remplir le code postal et la ville : l’adresse précise sert à placer le client sur la carte et à calculer les distances de la boucle.')}"></div>
 
     <div class="formulaire-client__ligne formulaire-client__ligne--code-postal">
         <div th:replace="~{component/utils/champ/champ :: champ(champ='codePostal', libelle='Code postal')}"></div>

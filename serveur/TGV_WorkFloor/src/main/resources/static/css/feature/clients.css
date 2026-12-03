@@ -123,6 +123,7 @@
     gap: 20px;
     max-width: 742px;
     padding: 24px;
+    overflow: visible;               /* la liste des suggestions d'adresse peut dépasser de la carte */
 }
 
 .formulaire-client__ligne {

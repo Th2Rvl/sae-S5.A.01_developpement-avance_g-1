@@ -8,8 +8,9 @@ import jakarta.validation.constraints.Size;
 /**
  * Données du formulaire « Nouveau client » / « Modifier le client » (feature/clients/formulaire.html).
  * Les messages d'erreur sont ceux affichés sous les champs.
- * La position GPS n'est pas saisie : elle sera calculée à partir de l'adresse précise
- * (adresse de livraison, code postal, ville).
+ * Champs alignés sur la table CLIENT (migration V3) : nom_client, telephone, email,
+ * adresse_numero_voie, adresse_code_postal, adresse_ville.
+ * La position GPS (latitude, longitude) n'est pas saisie : elle sera calculée à partir de l'adresse.
  */
 public class ClientFormulaire {
 
@@ -20,10 +21,10 @@ public class ClientFormulaire {
     @Size(max = 150, message = "150 caractères maximum.")
     private String nom;
 
-    /** Adresse précise (numéro et voie, ou lieu-dit) : sert à placer le client sur la carte. */
+    /** Adresse précise (numéro et voie, ou lieu-dit), colonne adresse_numero_voie : sert à placer le client sur la carte. */
     @NotBlank(message = "L'adresse de livraison est obligatoire.")
     @Size(max = 255, message = "255 caractères maximum.")
-    private String adresseLivraison;
+    private String adresseNumeroVoie;
 
     @NotBlank(message = "Le code postal est obligatoire.")
     @Pattern(regexp = "\\d{5}", message = "Code postal invalide : 5 chiffres attendus.")
@@ -58,12 +59,12 @@ public class ClientFormulaire {
         this.nom = nom;
     }
 
-    public String getAdresseLivraison() {
-        return adresseLivraison;
+    public String getAdresseNumeroVoie() {
+        return adresseNumeroVoie;
     }
 
-    public void setAdresseLivraison(String adresseLivraison) {
-        this.adresseLivraison = adresseLivraison;
+    public void setAdresseNumeroVoie(String adresseNumeroVoie) {
+        this.adresseNumeroVoie = adresseNumeroVoie;
     }
 
     public String getCodePostal() {

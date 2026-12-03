@@ -31,7 +31,7 @@ public class LibrairieController {
         ClientFormulaire client = new ClientFormulaire();
         client.setId(8);
         client.setNom("Scierie Marty");
-        client.setAdresseLivraison("Lieu-dit La Roque");
+        client.setAdresseNumeroVoie("Lieu-dit La Roque");
         client.setCodePostal("12510");
         client.setVille("Druelle");
         client.setTelephone("05 65 42");
