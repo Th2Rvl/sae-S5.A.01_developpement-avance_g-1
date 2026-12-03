@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant ligne de bon (feature/bonDeLivraison/ligneBon.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+  Les données sont des maps qui imitent les records de BonDeLivraisonVue (mêmes noms de champs).
+  Toutes les clés lues par ligneBon doivent être présentes : url et miseEnAvant aussi.
+-->
+
+<th:block th:fragment="conforme">
+    <div style="width: 556px"
+         th:with="bon=${ {arret:1, client:'Garage Fabre PL', reference:'BL-20261001-01', heure:'09:12', etat:'Conforme', etatTon:'succes', url:null, miseEnAvant:false} }">
+        <section class="carte">
+            <table class="tableau tableau-bons">
+                <tbody>
+                    <tr th:replace="~{feature/bonDeLivraison/ligneBon :: ligneBon(${bon}, 1)}"></tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</th:block>
+<code th:fragment="conformeCode">&lt;!-- bon : BonDeLivraisonVue ; numero : rang de l'arrêt --&gt;
+&lt;tr th:replace="~{feature/bonDeLivraison/ligneBon :: ligneBon(${bon}, 1)}"&gt;&lt;/tr&gt;</code>
+
+<th:block th:fragment="reserves">
+    <div style="width: 556px"
+         th:with="bon=${ {arret:2, client:'Métallerie Causse', reference:'BL-20261001-02', heure:'09:41', etat:'Avec réserves', etatTon:'attention', url:null, miseEnAvant:true} }">
+        <section class="carte">
+            <table class="tableau tableau-bons">
+                <tbody>
+                    <tr th:replace="~{feature/bonDeLivraison/ligneBon :: ligneBon(${bon}, 2)}"></tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</th:block>
+<code th:fragment="reservesCode">&lt;!-- miseEnAvant: true colore la ligne (arrêt en cours) --&gt;
+&lt;tr th:replace="~{feature/bonDeLivraison/ligneBon :: ligneBon(${bon}, 2)}"&gt;&lt;/tr&gt;</code>
+
+<th:block th:fragment="aLivrer">
+    <div style="width: 556px"
+         th:with="bon=${ {arret:4, client:'Bâti-Rouergue', reference:'Pas encore établi', heure:null, etat:'À livrer', etatTon:'info', url:null, miseEnAvant:false} }">
+        <section class="carte">
+            <table class="tableau tableau-bons">
+                <tbody>
+                    <tr th:replace="~{feature/bonDeLivraison/ligneBon :: ligneBon(${bon}, 4)}"></tr>
+                </tbody>
+            </table>
+        </section>
+    </div>
+</th:block>
+<code th:fragment="aLivrerCode">&lt;!-- heure absente : un tiret cadratin est affiché --&gt;
+&lt;tr th:replace="~{feature/bonDeLivraison/ligneBon :: ligneBon(${bon}, 4)}"&gt;&lt;/tr&gt;</code>
+
+</body>
+</html>

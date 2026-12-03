@@ -1,0 +1,126 @@
+/* Feature Bon de livraison (templates/feature/bonDeLivraison/) : mise en page et composants propres à la page */
+
+/* ---------- Liste des bons (listeBons.html, ligneBon.html) ---------- */
+.liste-bons {
+    width: 100%;
+}
+
+.tableau-bons {
+    table-layout: fixed;
+}
+
+.tableau-bons th {
+    height: 39px;
+    padding: 0 20px;
+}
+
+.tableau-bons td {
+    height: 61px;
+    padding: 0 20px;
+}
+
+/* Colonne « Arrêt » : 20px de marge + pastille de 28px, puis la colonne « Client » */
+.tableau-bons th:first-child,
+.tableau-bons td:first-child {
+    width: 74px;
+    padding-right: 0;
+}
+
+.tableau-bons th:nth-child(2),
+.tableau-bons td:nth-child(2) {
+    padding-left: 0;
+}
+
+/* Colonne « Heure » : alignée sur le début de la colonne, sans marge interne */
+.tableau-bons th:nth-child(3),
+.tableau-bons td:nth-child(3) {
+    width: 68px;
+    padding-left: 0;
+}
+
+/* Colonne « État » : le badge commence au même x que l'en-tête */
+.tableau-bons th:nth-child(4),
+.tableau-bons td:nth-child(4) {
+    width: 140px;
+    padding-left: 0;
+}
+
+.liste-bons__vide {
+    height: 120px;
+}
+
+.bon-ligne {
+    transition: background-color .15s ease;
+}
+
+.bon-ligne:hover,
+.bon-ligne--miseEnAvant {
+    background: #E3EDF9;
+}
+
+/* ---------- Pastille du numéro d'arrêt ---------- */
+.bon-ligne__numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--tgv-bleu, #1E3A5F);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* ---------- Client et référence ---------- */
+.bon-ligne__client {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.bon-ligne__nom {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--texte, #1A1F24);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bon-ligne__lien {
+    text-decoration: none;
+}
+
+.bon-ligne__lien:hover {
+    text-decoration: underline;
+}
+
+.bon-ligne__lien:focus-visible {
+    outline: 2px solid var(--tgv-orange-vif, #F28C28);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Référence du bon : composant « reference », réduit à la densité du tableau */
+.bon-ligne__reference {
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    color: var(--texte-secondaire, #56606B);
+    text-overflow: ellipsis;
+}
+
+/* ---------- Heure ---------- */
+.bon-ligne__heure {
+    color: var(--texte, #1A1F24);
+    font-variant-numeric: tabular-nums;
+}
+
+.bon-ligne__heure--vide {
+    color: var(--texte-secondaire, #56606B);
+}

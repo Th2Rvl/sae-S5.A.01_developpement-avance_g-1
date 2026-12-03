@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Liste des bons de livraison (carte du tableau de la maquette).
+  Paramètre :
+    bons : liste de BonDeLivraisonVue (arret, client, reference, heure, etat, etatTon, url, miseEnAvant)
+  Chaque ligne est rendue par feature/bonDeLivraison/ligneBon.html.
+  Usage :
+    <section th:replace="~{feature/bonDeLivraison/listeBons :: listeBons(${bons})}"></section>
+-->
+<section th:fragment="listeBons(bons)" class="carte liste-bons">
+    <table class="tableau tableau-bons" aria-label="Bons de livraison">
+        <thead>
+            <tr>
+                <th scope="col">Arrêt</th>
+                <th scope="col">Client</th>
+                <th scope="col">Heure</th>
+                <th scope="col">État</th>
+            </tr>
+        </thead>
+        <tbody>
+            <th:block th:each="bon, stat : ${bons}">
+                <tr th:replace="~{feature/bonDeLivraison/ligneBon :: ligneBon(${bon}, ${stat.index + 1})}"></tr>
+            </th:block>
+            <tr th:if="${#lists.isEmpty(bons)}">
+                <td colspan="4" class="tableau__vide liste-bons__vide">Aucun bon de livraison.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

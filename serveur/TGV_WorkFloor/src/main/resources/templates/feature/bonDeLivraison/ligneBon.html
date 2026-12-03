@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Une ligne de la liste des bons de livraison (feature/bonDeLivraison/listeBons.html).
+  Paramètres :
+    bon    : BonDeLivraisonVue (arret, client, reference, heure, etat, etatTon, url, miseEnAvant)
+    numero : rang de l'arrêt, utilisé si bon.arret est absent
+  La ligne est mise en avant quand bon.miseEnAvant est vrai (arrêt en cours) ;
+  au survol, elle prend le même fond.
+  Usage : <tr th:replace="~{feature/bonDeLivraison/ligneBon :: ligneBon(${bon}, 1)}"></tr>
+-->
+<tr th:fragment="ligneBon(bon, numero)"
+    class="bon-ligne"
+    th:classappend="${bon.miseEnAvant == true} ? 'bon-ligne--miseEnAvant' : ''">
+    <td>
+        <span class="bon-ligne__numero" th:text="${bon.arret ?: numero}">1</span>
+    </td>
+    <td>
+        <div class="bon-ligne__client">
+            <a th:if="${bon.url != null}"
+               class="bon-ligne__nom bon-ligne__lien"
+               th:href="@{${bon.url}}"
+               th:text="${bon.client}">Garage Fabre PL</a>
+            <span th:if="${bon.url == null}"
+                  class="bon-ligne__nom"
+                  th:text="${bon.client}">Garage Fabre PL</span>
+            <span th:if="${bon.reference != null}"
+                  th:replace="~{component/utils/reference/reference :: reference(texte=${bon.reference}, classes='bon-ligne__reference')}"></span>
+        </div>
+    </td>
+    <td class="bon-ligne__heure"
+        th:classappend="${#strings.isEmpty(bon.heure) ? 'bon-ligne__heure--vide' : ''}"
+        th:text="${#strings.isEmpty(bon.heure) ? '—' : bon.heure}">09:12</td>
+    <td>
+        <span th:replace="~{component/utils/badge/badge :: badge(libelle=${bon.etat}, ton=${bon.etatTon})}"></span>
+    </td>
+</tr>
+</body>
+</html>
