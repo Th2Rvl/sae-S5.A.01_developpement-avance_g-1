@@ -4,7 +4,7 @@
 <!--
   Atome : icône SVG (tracés exportés de la maquette Figma).
   Usage : <svg th:replace="~{component/utils/icon/icon :: icon('truck')}"></svg>
-  Noms disponibles : truck, layoutGrid, users, clipboard, sun, receipt, route, eye, eyeOff
+  Noms disponibles : truck, layoutGrid, users, clipboard, sun, receipt, route, eye, eyeOff, trash
   Le trait suit `currentColor` : la couleur se règle en CSS (color), la taille via la classe .icon.
 -->
 <th:block th:fragment="icon(name)" th:switch="${name}">
@@ -61,6 +61,12 @@
         <path d="M2.083 10C2.083 10 5 5 10 5C15 5 17.917 10 17.917 10C17.917 10 15 15 10 15C5 15 2.083 10 2.083 10Z"/>
         <path d="M12.5 10C12.5 11.381 11.381 12.5 10 12.5C8.619 12.5 7.5 11.381 7.5 10C7.5 8.619 8.619 7.5 10 7.5C11.381 7.5 12.5 8.619 12.5 10Z"/>
         <path d="M3.333 3.333L16.667 16.667"/>
+    </svg>
+    <svg th:case="'trash'" class="icon icon--24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M4 7H20"/>
+        <path d="M9 7V4H15V7"/>
+        <path d="M6 7L7 20H17L18 7"/>
     </svg>
 </th:block>
 </body>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Carte de confirmation d'une suppression (maquette A4) : page à part, pas de fenêtre modale.
+  Le bouton de confirmation envoie un formulaire POST (jeton CSRF ajouté par th:action).
+  Paramètres nommés :
+    titre            : question, ex. 'Supprimer « Menuiserie Andrieu » ?'
+    message          : conséquences de l'action
+    urlAction        : URL du POST de suppression, ex. '/atelier/clients/12/supprimer'
+    urlAnnuler       : page de retour du bouton « Annuler »
+    libelleConfirmer : texte du bouton rouge ('Supprimer définitivement' par défaut)
+  Usage : <section th:replace="~{component/utils/confirmation/confirmation :: confirmation(titre='Supprimer « X » ?', message='…', urlAction='/atelier/clients/12/supprimer', urlAnnuler='/atelier/clients')}"></section>
+-->
+<section th:fragment="confirmation" class="confirmation" aria-labelledby="confirmation-titre">
+    <span class="confirmation__icone">
+        <svg th:replace="~{component/utils/icon/icon :: icon('trash')}"></svg>
+    </span>
+    <h1 id="confirmation-titre" class="confirmation__titre" th:text="${titre}">Supprimer « Menuiserie Andrieu » ?</h1>
+    <p class="confirmation__message" th:text="${message}">Cette action est définitive.</p>
+    <form class="confirmation__actions" th:action="@{${urlAction}}" method="post">
+        <a th:replace="~{component/utils/button/bouton :: bouton(libelle='Annuler', variante='texte', url=${urlAnnuler})}"></a>
+        <button th:replace="~{component/utils/button/bouton :: bouton(libelle=${libelleConfirmer} ?: 'Supprimer définitivement', variante='danger', type='submit')}"></button>
+    </form>
+</section>
+</body>
+</html>

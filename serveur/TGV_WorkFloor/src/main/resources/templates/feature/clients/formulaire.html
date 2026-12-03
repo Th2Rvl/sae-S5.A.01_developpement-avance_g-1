@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Clients : nouveau / modifier (maquette A3, GET /atelier/clients/nouveau et /atelier/clients/{id}),
+  insérée par app.html. Données : ${client} (ClientFormulaire) et ses erreurs de validation.
+  Composant propre à la page : formulaireClient.html.
+-->
+<section th:fragment="contenu" class="clients">
+    <link rel="stylesheet" th:href="@{/css/feature/clients.css}">
+
+    <div th:replace="~{component/utils/titre/titre :: titre(texte=${client.id == null ? 'Nouveau client' : 'Modifier le client'})}"></div>
+
+    <form th:replace="~{feature/clients/formulaireClient :: formulaireClient}"></form>
+</section>
+</body>
+</html>

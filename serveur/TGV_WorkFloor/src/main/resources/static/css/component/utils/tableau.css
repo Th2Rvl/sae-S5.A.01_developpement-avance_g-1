@@ -14,7 +14,14 @@
     font-weight: 500;
     text-align: left;
     color: var(--texte-secondaire, #56606B);
-    background: var(--fond, #F2F4F7);
+    /* Fond plus foncé que celui de la page (--fond #F2F4F7) pour détacher l'en-tête,
+       et trait de 1px en bas, plus foncé que les séparateurs de lignes.
+       Le trait est un fond (et non une bordure) : il reste visible quand l'en-tête est collé
+       en haut d'une liste qui défile, et il est dessiné exactement comme celui qui le prolonge
+       sous la barre de défilement (voir .clients__defilement). */
+    background:
+        linear-gradient(#A3ACB8, #A3ACB8) bottom / 100% 1px no-repeat,
+        #E6EAF0;
 }
 
 .tableau td {
@@ -24,7 +31,22 @@
     vertical-align: middle;
 }
 
+/* La première ligne touche le trait de l'en-tête : pas de second trait */
+.tableau thead + tbody tr:first-child td {
+    border-top: 0;
+}
+
 .tableau__vide {
     color: var(--texte-secondaire, #56606B);
     text-align: center;
+}
+
+/* Colonnes alignées à droite : nombres (ex. « Commandes ») et actions (« Modifier », « Supprimer ») */
+.tableau .tableau__nombre,
+.tableau .tableau__actions {
+    text-align: right;
+}
+
+.tableau .tableau__actions {
+    white-space: nowrap;
 }

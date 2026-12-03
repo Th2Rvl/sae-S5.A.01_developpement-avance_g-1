@@ -1,0 +1,70 @@
+/* Suggestions d'adresse de l'API BAN (static/js/component/utils/adresseAutocompletion.js) */
+.adresse-autocompletion {
+    position: relative;
+}
+
+.adresse-suggestions {
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    max-height: 260px;
+    margin: 0;
+    padding: 4px 0;
+    overflow-y: auto;
+    list-style: none;
+    background: var(--surface, #FFFFFF);
+    border: 1px solid var(--contour, #79828D);
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgb(16 24 40 / .12);
+}
+
+.adresse-suggestions__element {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.adresse-suggestions__element:hover,
+.adresse-suggestions__element[aria-selected="true"] {
+    background: #E3EDF9;
+}
+
+.adresse-suggestions__voie {
+    font-size: 15px;
+    color: var(--texte, #1A1F24);
+}
+
+.adresse-suggestions__commune {
+    font-size: 13px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* Barre de défilement de la liste : poignée arrondie, comme la liste des clients */
+.adresse-suggestions::-webkit-scrollbar {
+    width: 10px;
+}
+
+.adresse-suggestions::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.adresse-suggestions::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: #C5CCD6;
+    background-clip: padding-box;
+}
+
+.adresse-suggestions::-webkit-scrollbar-button {
+    display: none;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .adresse-suggestions {
+        scrollbar-width: thin;
+        scrollbar-color: #C5CCD6 transparent;
+    }
+}
