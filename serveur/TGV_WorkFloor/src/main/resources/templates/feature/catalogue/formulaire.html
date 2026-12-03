@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Catalogue des pièces : nouvelle pièce / modifier (GET /atelier/catalogue/nouveau et /atelier/catalogue/{id}),
+  sur le modèle du formulaire client (A3), insérée par app.html.
+  Données : ${piece} (PieceFormulaire) et ses erreurs de validation.
+  Composant propre à la page : formulairePiece.html.
+-->
+<section th:fragment="contenu" class="contenu-feature">
+    <link rel="stylesheet" th:href="@{/css/feature/catalogue.css}">
+
+    <div th:replace="~{component/utils/titre/titre :: titre(texte=${piece.id == null ? 'Nouvelle pièce' : 'Modifier la pièce'})}"></div>
+
+    <form th:replace="~{feature/catalogue/formulairePiece :: formulairePiece}"></form>
+</section>
+</body>
+</html>

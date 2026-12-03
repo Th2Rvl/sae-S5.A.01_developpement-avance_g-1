@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Note d'information sous un contenu (maquette A10 : règles du catalogue), avec l'icône « i ».
+  Paramètre nommé : texteNote
+  Usage : <p th:replace="~{component/utils/noteInfo/noteInfo :: noteInfo(texteNote='Poids maximum d’une pièce : 50 kg.')}"></p>
+-->
+<p th:fragment="noteInfo" class="note-info">
+    <svg th:replace="~{component/utils/icon/icon :: icon('info')}"></svg>
+    <span th:text="${texteNote}">Information.</span>
+</p>
+</body>
+</html>

@@ -20,5 +20,12 @@
 </th:block>
 <code th:fragment="titreSeulCode">&lt;div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Modifier le client')}"&gt;&lt;/div&gt;</code>
 
+<th:block th:fragment="sousTitre">
+    <div style="width: 100%">
+        <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Catalogue des pièces', sousTitre='Pièces que l’atelier est en mesure de fabriquer, utilisables dans la saisie des commandes.', boutonLibelle='Nouvelle pièce', boutonUrl='/atelier/catalogue/nouveau', boutonIcone='plus')}"></div>
+    </div>
+</th:block>
+<code th:fragment="sousTitreCode">&lt;div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Catalogue des pièces', sousTitre='Pièces que l’atelier est en mesure de fabriquer…', boutonLibelle='Nouvelle pièce', boutonUrl='/atelier/catalogue/nouveau', boutonIcone='plus')}"&gt;&lt;/div&gt;</code>
+
 </body>
 </html>

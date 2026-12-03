@@ -1,0 +1,24 @@
+/* Mise en page des formulaires de saisie (component/utils/formulaire/formulaire.html) : maquette A3 */
+.formulaire {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 742px;
+    padding: 24px;
+    overflow: visible;               /* une liste de suggestions (ex. adresse) peut dépasser de la carte */
+}
+
+/* Deux champs côte à côte */
+.formulaire__ligne {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.formulaire__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--separateur, #DCE1E8);
+}

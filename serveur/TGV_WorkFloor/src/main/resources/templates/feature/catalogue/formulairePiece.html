@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Formulaire pièce du catalogue (POST /atelier/catalogue), lié à ${piece} (PieceFormulaire).
+  Composants utils : formulaire (mise en page, bandeau d'erreurs, actions), champ.
+  Les erreurs de validation du serveur s'affichent dans le bandeau du haut et sous chaque champ.
+-->
+<form th:fragment="formulairePiece" class="carte formulaire"
+      th:action="@{/atelier/catalogue}" th:object="${piece}" method="post" novalidate>
+    <input type="hidden" th:field="*{id}">
+
+    <th:block th:replace="~{component/utils/formulaire/formulaire :: formulaireErreurs}"></th:block>
+
+    <div class="formulaire__ligne formulaire-piece__reference">
+        <div th:replace="~{component/utils/champ/champ :: champ(champ='reference', libelle='Référence', placeholder='CAT-110', classes='champ--mono')}"></div>
+        <div th:replace="~{component/utils/champ/champ :: champ(champ='designation', libelle='Désignation', placeholder='ex. Équerre renforcée 200 mm')}"></div>
+    </div>
+
+    <div class="formulaire__ligne">
+        <div th:replace="~{component/utils/champ/champ :: champ(champ='matiere', libelle='Matière', facultatif=true, placeholder='ex. Acier S355')}"></div>
+        <div th:replace="~{component/utils/champ/champ :: champ(champ='poids', libelle='Poids unitaire (kg)', type='number', min='0.01', max='50', step='0.01', modeSaisie='decimal', aide='50 kg maximum.')}"></div>
+    </div>
+
+    <div th:replace="~{component/utils/formulaire/formulaire :: formulaireActions(urlAnnuler='/atelier/catalogue')}"></div>
+</form>
+</body>
+</html>

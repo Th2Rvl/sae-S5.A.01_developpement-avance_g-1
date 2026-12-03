@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant formulaire pièce (feature/catalogue/formulairePiece.html),
+  avec le PieceFormulaire d'exemple fourni par LibrairieController (poids au-delà de 50 kg).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="erreur">
+    <div style="width: 100%">
+        <form th:replace="~{feature/catalogue/formulairePiece :: formulairePiece}"></form>
+    </div>
+</th:block>
+<code th:fragment="erreurCode">&lt;!-- piece : PieceFormulaire (+ ses erreurs de validation) --&gt;
+&lt;form th:replace="~{feature/catalogue/formulairePiece :: formulairePiece}"&gt;&lt;/form&gt;</code>
+
+</body>
+</html>

@@ -1,5 +1,7 @@
 package com.tgv.tgv_workfloor.controller;
 
+import java.math.BigDecimal;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BeanPropertyBindingResult;
@@ -7,6 +9,8 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
+import com.tgv.tgv_workfloor.dto.PieceFormulaire;
+import com.tgv.tgv_workfloor.service.CatalogueService;
 
 /** Page de test des composants (style Storybook), réservée au développement. */
 @Controller
@@ -14,12 +18,19 @@ public class LibrairieController {
 
     private static final String FEATURE = "feature/librairie/librairie";
 
+    private final CatalogueService catalogueService;
+
+    public LibrairieController(CatalogueService catalogueService) {
+        this.catalogueService = catalogueService;
+    }
+
     @GetMapping("/librairie")
     public String afficher(Model model) {
         model.addAttribute("feature", FEATURE);
         // La librairie a son propre volet de navigation : pas de navbar ni de header
         model.addAttribute("masquerNavigation", true);
         ajouterClientExemple(model);
+        ajouterCatalogueExemple(model);
         return "app";
     }
 
@@ -41,5 +52,22 @@ public class LibrairieController {
 
         model.addAttribute("client", client);
         model.addAttribute(BindingResult.MODEL_KEY_PREFIX + "client", erreurs);
+    }
+
+    /**
+     * Données du groupe Catalogue : la liste de la maquette A10 (les lignes ont la méthode verrouillee(),
+     * qu'une map ne peut pas imiter), une pièce à supprimer et un formulaire en erreur (poids au-delà de 50 kg).
+     */
+    private void ajouterCatalogueExemple(Model model) {
+        model.addAttribute("catalogueExemple", catalogueService.lister(null, null, 1));
+        model.addAttribute("pieceExemple", catalogueService.trouver(102));
+
+        PieceFormulaire piece = catalogueService.formulaire(105);
+        piece.setPoids(new BigDecimal("54.5"));
+        BindingResult erreurs = new BeanPropertyBindingResult(piece, "piece");
+        erreurs.rejectValue("poids", "DecimalMax", "Poids maximum d’une pièce : 50 kg.");
+
+        model.addAttribute("piece", piece);
+        model.addAttribute(BindingResult.MODEL_KEY_PREFIX + "piece", erreurs);
     }
 }

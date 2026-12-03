@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant onglets de filtre (component/utils/ongletsFiltre/ongletsFiltre.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="simple">
+    <nav th:replace="~{component/utils/ongletsFiltre/ongletsFiltre :: ongletsFiltre(nomOnglets='Filtrer les pièces', onglets=${ { {libelle:'Toutes', nombre:9, url:'/librairie', actif:true}, {libelle:'Modifiables', nombre:5, url:'/librairie', actif:false}, {libelle:'Sur commande en cours', nombre:4, url:'/librairie', actif:false} } })}"></nav>
+</th:block>
+<code th:fragment="simpleCode">&lt;nav th:replace="~{component/utils/ongletsFiltre/ongletsFiltre :: ongletsFiltre(nomOnglets='Filtrer les pièces', onglets=${ {
+    {libelle:'Toutes', nombre:liste.nbToutes, url:'/atelier/catalogue?filtre=toutes', actif:(liste.filtre == 'toutes')},
+    {libelle:'Modifiables', nombre:liste.nbModifiables, url:'/atelier/catalogue?filtre=modifiables', actif:(liste.filtre == 'modifiables')} } })}"&gt;&lt;/nav&gt;</code>
+
+<th:block th:fragment="sansNombre">
+    <nav th:replace="~{component/utils/ongletsFiltre/ongletsFiltre :: ongletsFiltre(nomOnglets='Filtrer', onglets=${ { {libelle:'Aujourd’hui', url:'/librairie', actif:false}, {libelle:'Cette semaine', url:'/librairie', actif:true} } })}"></nav>
+</th:block>
+<code th:fragment="sansNombreCode">&lt;!-- nombre facultatif --&gt;
+&lt;nav th:replace="~{component/utils/ongletsFiltre/ongletsFiltre :: ongletsFiltre(nomOnglets='Filtrer', onglets=${ { {libelle:'Aujourd’hui', url:'…', actif:false}, {libelle:'Cette semaine', url:'…', actif:true} } })}"&gt;&lt;/nav&gt;</code>
+
+</body>
+</html>

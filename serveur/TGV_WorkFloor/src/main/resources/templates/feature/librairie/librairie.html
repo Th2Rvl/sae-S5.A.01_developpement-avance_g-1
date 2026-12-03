@@ -21,8 +21,13 @@
 <section th:fragment="contenu" class="librairie"
          th:with="catalogue=${ {
              {id:'utils', nom:'Utils', chemin:'component/utils', composants:{
+                 {id:'actionsLigne', nom:'Actions d’une ligne', variantes:{
+                     {id:'actives', nom:'Modifier et Supprimer'},
+                     {id:'verrouillees', nom:'Verrouillées'}
+                 }},
                  {id:'badge', nom:'Badge', variantes:{
-                     {id:'tons', nom:'Tons'}
+                     {id:'tons', nom:'Tons'},
+                     {id:'icone', nom:'Avec icône'}
                  }},
                  {id:'bandeauInterruption', nom:'Bandeau d’interruption', variantes:{
                      {id:'succes', nom:'Succès'},
@@ -42,6 +47,10 @@
                      {id:'desactive', nom:'Désactivé'},
                      {id:'submit', nom:'Type submit, id et classe'},
                      {id:'lien', nom:'Lien avec apparence de bouton'}
+                 }},
+                 {id:'barreRecherche', nom:'Barre de recherche', variantes:{
+                     {id:'vide', nom:'Vide'},
+                     {id:'avecRecherche', nom:'Avec recherche et filtre gardé'}
                  }},
                  {id:'carte', nom:'Carte', variantes:{
                      {id:'lien', nom:'En-tête avec lien'},
@@ -63,7 +72,11 @@
                  }},
                  {id:'entetePage', nom:'En-tête de page', variantes:{
                      {id:'bouton', nom:'Titre et bouton'},
-                     {id:'titreSeul', nom:'Titre seul'}
+                     {id:'titreSeul', nom:'Titre seul'},
+                     {id:'sousTitre', nom:'Avec sous-titre'}
+                 }},
+                 {id:'formulaire', nom:'Formulaire', variantes:{
+                     {id:'miseEnPage', nom:'Mise en page, erreurs et actions'}
                  }},
                  {id:'jauge', nom:'Jauge', variantes:{
                      {id:'valeurs', nom:'Valeurs'},
@@ -79,6 +92,13 @@
                  {id:'lien', nom:'Lien', variantes:{
                      {id:'simple', nom:'Lien simple'},
                      {id:'danger', nom:'Danger'}
+                 }},
+                 {id:'noteInfo', nom:'Note d’information', variantes:{
+                     {id:'simple', nom:'Simple'}
+                 }},
+                 {id:'ongletsFiltre', nom:'Onglets de filtre', variantes:{
+                     {id:'simple', nom:'Avec nombres'},
+                     {id:'sansNombre', nom:'Sans nombre'}
                  }},
                  {id:'select', nom:'Liste déroulante', variantes:{
                      {id:'simple', nom:'Libellé et option vide'},
@@ -96,6 +116,10 @@
                  {id:'reference', nom:'Référence', variantes:{
                      {id:'lien', nom:'Avec lien'},
                      {id:'texte', nom:'Texte seul'}
+                 }},
+                 {id:'tableauListe', nom:'Tableau de liste', variantes:{
+                     {id:'simple', nom:'Avec défilement et pagination'},
+                     {id:'vide', nom:'Liste vide'}
                  }},
                  {id:'textarea', nom:'Textarea', variantes:{
                      {id:'simple', nom:'Libellé et placeholder'},
@@ -124,10 +148,20 @@
                  {id:'ligneClient', nom:'Ligne de client', variantes:{
                      {id:'simple', nom:'Avec commandes'},
                      {id:'sansCommande', nom:'Sans commande'}
+                 }}
+             }},
+             {id:'catalogue', nom:'Catalogue des pièces', chemin:'feature/catalogue', composants:{
+                 {id:'feature', nom:'Feature complète', variantes:{
+                     {id:'liste', nom:'Liste (A10)'},
+                     {id:'formulaire', nom:'Formulaire avec erreur'},
+                     {id:'suppression', nom:'Confirmation de suppression'}
                  }},
-                 {id:'rechercheClients', nom:'Recherche de clients', variantes:{
-                     {id:'vide', nom:'Vide'},
-                     {id:'avecRecherche', nom:'Avec recherche'}
+                 {id:'formulairePiece', nom:'Formulaire pièce', variantes:{
+                     {id:'erreur', nom:'Avec erreur de validation'}
+                 }},
+                 {id:'lignePiece', nom:'Ligne de pièce', variantes:{
+                     {id:'modifiable', nom:'Modifiable'},
+                     {id:'verrouillee', nom:'Verrouillée (sur commande non livrée)'}
                  }}
              }},
              {id:'tableauDeBord', nom:'Tableau de bord', chemin:'feature/tableauDeBord', composants:{
@@ -161,6 +195,7 @@
     <!-- Feuilles des features présentées (les composants utils sont chargés par app.html) -->
     <link rel="stylesheet" th:href="@{/css/feature/tableauDeBord.css}">
     <link rel="stylesheet" th:href="@{/css/feature/clients.css}">
+    <link rel="stylesheet" th:href="@{/css/feature/catalogue.css}">
 
     <nav th:replace="~{feature/librairie/librairieMenu :: librairieMenu(${catalogue})}"></nav>
 

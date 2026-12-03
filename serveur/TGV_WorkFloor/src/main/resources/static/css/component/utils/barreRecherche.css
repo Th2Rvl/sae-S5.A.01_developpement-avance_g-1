@@ -1,0 +1,20 @@
+/* Composant barre de recherche (component/utils/barreRecherche/barreRecherche.html) */
+.barre-recherche {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.barre-recherche__champ {
+    width: 360px;
+}
+
+/* Libellé lu par les lecteurs d'écran, masqué à l'écran (la maquette n'affiche que le placeholder) */
+.barre-recherche .champ-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}

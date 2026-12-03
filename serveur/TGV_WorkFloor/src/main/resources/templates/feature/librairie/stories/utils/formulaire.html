@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories des briques de formulaire (component/utils/formulaire/formulaire.html) :
+  mise en page .formulaire / .formulaire__ligne, bandeau d'erreurs et actions.
+  Utilise le ClientFormulaire d'exemple fourni par LibrairieController (une erreur sur le téléphone).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="miseEnPage">
+    <form class="carte formulaire" style="width: 100%" th:object="${client}" action="#" onsubmit="return false">
+        <th:block th:replace="~{component/utils/formulaire/formulaire :: formulaireErreurs}"></th:block>
+        <div th:replace="~{component/utils/champ/champ :: champ(champ='nom', libelle='Nom ou raison sociale')}"></div>
+        <div class="formulaire__ligne">
+            <div th:replace="~{component/utils/champ/champ :: champ(champ='telephone', libelle='Téléphone', type='tel')}"></div>
+            <div th:replace="~{component/utils/champ/champ :: champ(champ='email', libelle='E-mail', type='email', facultatif=true)}"></div>
+        </div>
+        <div th:replace="~{component/utils/formulaire/formulaire :: formulaireActions(urlAnnuler='/librairie')}"></div>
+    </form>
+</th:block>
+<code th:fragment="miseEnPageCode">&lt;form class="carte formulaire" th:action="@{/atelier/clients}" th:object="${client}" method="post" novalidate&gt;
+    &lt;th:block th:replace="~{component/utils/formulaire/formulaire :: formulaireErreurs}"&gt;&lt;/th:block&gt;
+    &lt;div th:replace="~{component/utils/champ/champ :: champ(champ='nom', libelle='Nom ou raison sociale')}"&gt;&lt;/div&gt;
+    &lt;div class="formulaire__ligne"&gt; … deux champs côte à côte … &lt;/div&gt;
+    &lt;div th:replace="~{component/utils/formulaire/formulaire :: formulaireActions(urlAnnuler='/atelier/clients')}"&gt;&lt;/div&gt;
+&lt;/form&gt;</code>
+
+</body>
+</html>

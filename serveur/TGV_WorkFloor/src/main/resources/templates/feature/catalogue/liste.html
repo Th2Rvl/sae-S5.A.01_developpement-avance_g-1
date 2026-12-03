@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Catalogue des pièces : liste (maquette A10, GET /atelier/catalogue?q=&filtre=&page=), insérée par app.html.
+  Données : ${liste} (ListeCatalogueVue) ; message flash ${message} / ${typeMessage} après un POST.
+  Composants utils : entetePage, bandeauInterruption, barreRecherche, ongletsFiltre, tableauListe (+ pagination), noteInfo.
+  Composant propre à la page, dans ce dossier : lignePiece.html.
+-->
+<section th:fragment="contenu" class="contenu-feature">
+    <link rel="stylesheet" th:href="@{/css/feature/catalogue.css}">
+
+    <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Catalogue des pièces', sousTitre='Pièces que l’atelier est en mesure de fabriquer, utilisables dans la saisie des commandes.', boutonLibelle='Nouvelle pièce', boutonUrl='/atelier/catalogue/nouveau', boutonIcone='plus')}"></div>
+
+    <th:block th:if="${message != null}">
+        <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type=${typeMessage}, message=${message})}"></div>
+    </th:block>
+
+    <!-- Recherche à gauche, onglets à droite ; la recherche garde l'onglet, les onglets gardent la recherche -->
+    <div class="catalogue__outils"
+         th:with="urlOnglet=${'/atelier/catalogue?q=' + #uris.escapeQueryParam(liste.recherche ?: '') + '&filtre='}">
+        <form th:replace="~{component/utils/barreRecherche/barreRecherche :: barreRecherche(urlRecherche='/atelier/catalogue', libelleRecherche='Rechercher une pièce', placeholderRecherche='Rechercher par référence ou désignation', valeurRecherche=${liste.recherche}, parametresRecherche=${ { {nom:'filtre', valeur:(liste.filtre == 'toutes' ? null : liste.filtre)} } })}"></form>
+        <nav th:replace="~{component/utils/ongletsFiltre/ongletsFiltre :: ongletsFiltre(nomOnglets='Filtrer les pièces', onglets=${ {
+                 {libelle:'Toutes', nombre:liste.nbToutes, url:urlOnglet + 'toutes', actif:(liste.filtre == 'toutes')},
+                 {libelle:'Modifiables', nombre:liste.nbModifiables, url:urlOnglet + 'modifiables', actif:(liste.filtre == 'modifiables')},
+                 {libelle:'Sur commande en cours', nombre:liste.nbSurCommande, url:urlOnglet + 'commande', actif:(liste.filtre == 'commande')} } })}"></nav>
+    </div>
+
+    <th:block th:with="colonnes=${ {
+                           {libelle:'Référence', largeur:'104px'},
+                           {libelle:'Désignation', largeur:'260px'},
+                           {libelle:'Matière', largeur:'155px'},
+                           {libelle:'Poids unitaire', type:'nombre', largeur:'121px'},
+                           {libelle:'Commandes non livrées', largeur:'170px'},
+                           {libelle:'Statut'},
+                           {libelle:'Actions', type:'actions'} } },
+                       baseUrl=${'/atelier/catalogue?q=' + #uris.escapeQueryParam(liste.recherche ?: '') + '&filtre=' + liste.filtre + '&page='}">
+        <section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(
+                     colonnes=${colonnes},
+                     lignes=~{feature/catalogue/liste :: lignesPieces},
+                     messageVide=${#lists.isEmpty(liste.pieces) ? (liste.recherche == null ? 'Aucune pièce dans cet onglet.' : 'Aucune pièce ne correspond à « ' + liste.recherche + ' ».') : null},
+                     nomTableau='Catalogue des pièces',
+                     total=${(liste.total == 1 ? '1 pièce' : liste.total + ' pièces') + (liste.filtre == 'toutes' and liste.recherche == null ? ' au catalogue' : '')},
+                     page=${liste.page}, pages=${liste.pages},
+                     urlPrecedente=${liste.page > 1 ? baseUrl + (liste.page - 1) : null},
+                     urlSuivante=${liste.page < liste.pages ? baseUrl + (liste.page + 1) : null})}">
+            <th:block th:fragment="lignesPieces">
+                <th:block th:each="piece : ${liste.pieces}">
+                    <tr th:replace="~{feature/catalogue/lignePiece :: lignePiece(${piece})}"></tr>
+                </th:block>
+            </th:block>
+        </section>
+    </th:block>
+
+    <p th:replace="~{component/utils/noteInfo/noteInfo :: noteInfo(texteNote='Une pièce figurant sur une commande non encore livrée ne peut être ni modifiée ni supprimée. Poids maximum d’une pièce : 50 kg.')}"></p>
+</section>
+</body>
+</html>

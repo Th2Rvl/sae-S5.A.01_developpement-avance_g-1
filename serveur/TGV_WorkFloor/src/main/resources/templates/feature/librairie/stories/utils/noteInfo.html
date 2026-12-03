@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant note d'information (component/utils/noteInfo/noteInfo.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="simple">
+    <p th:replace="~{component/utils/noteInfo/noteInfo :: noteInfo(texteNote='Une pièce figurant sur une commande non encore livrée ne peut être ni modifiée ni supprimée. Poids maximum d’une pièce : 50 kg.')}"></p>
+</th:block>
+<code th:fragment="simpleCode">&lt;p th:replace="~{component/utils/noteInfo/noteInfo :: noteInfo(texteNote='Poids maximum d’une pièce : 50 kg.')}"&gt;&lt;/p&gt;</code>
+
+</body>
+</html>

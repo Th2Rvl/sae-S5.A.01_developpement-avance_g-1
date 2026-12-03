@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Briques des formulaires de saisie (maquette A3). Mise en page en CSS (static/css/component/utils/formulaire.css) :
+    <form class="carte formulaire" th:object="${…}"> … </form>
+    <div class="formulaire__ligne"> deux champs côte à côte </div>
+  Fragments, à placer dans un formulaire lié (th:object) :
+    formulaireErreurs : bandeau « Le formulaire contient N erreurs. », affiché seulement s'il y a des erreurs
+    formulaireActions : « Annuler » (lien vers urlAnnuler) et « Enregistrer » (envoi), alignés à droite
+  Usage :
+    <th:block th:replace="~{component/utils/formulaire/formulaire :: formulaireErreurs}"></th:block>
+    <div th:replace="~{component/utils/formulaire/formulaire :: formulaireActions(urlAnnuler='/atelier/clients')}"></div>
+-->
+<th:block th:fragment="formulaireErreurs">
+    <th:block th:if="${#fields.hasErrors('*')}" th:with="nbErreurs=${#fields.errors('*').size()}">
+        <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type='erreur', message=${nbErreurs == 1 ? 'Le formulaire contient 1 erreur.' : 'Le formulaire contient ' + nbErreurs + ' erreurs.'})}"></div>
+    </th:block>
+</th:block>
+
+<div th:fragment="formulaireActions" class="formulaire__actions">
+    <a th:replace="~{component/utils/button/bouton :: bouton(libelle='Annuler', variante='texte', url=${urlAnnuler})}"></a>
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Enregistrer', type='submit')}"></button>
+</div>
+</body>
+</html>

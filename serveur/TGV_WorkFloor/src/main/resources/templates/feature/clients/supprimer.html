@@ -5,7 +5,7 @@
   Feature Clients : confirmation de suppression (maquette A4, GET /atelier/clients/{id}/supprimer),
   insérée par app.html. Données : ${client} (ListeClientsVue.Ligne). Le POST est traité par ClientController.supprimer.
 -->
-<section th:fragment="contenu" class="clients">
+<section th:fragment="contenu" class="contenu-feature">
     <section th:replace="~{component/utils/confirmation/confirmation :: confirmation(titre=${'Supprimer « ' + client.nom + ' » ?'}, message='Le client et son adresse de livraison seront supprimés. Les bons de livraison déjà établis restent dans l’historique. Cette action est définitive.', urlAction=${'/atelier/clients/' + client.id + '/supprimer'}, urlAnnuler='/atelier/clients')}"></section>
 </section>
 </body>
