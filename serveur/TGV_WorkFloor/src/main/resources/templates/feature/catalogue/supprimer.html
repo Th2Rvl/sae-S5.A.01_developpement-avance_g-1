@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Catalogue des pièces : confirmation de suppression (GET /atelier/catalogue/{id}/supprimer),
+  sur le modèle de la maquette A4, insérée par app.html. Données : ${piece} (ListeCatalogueVue.Ligne).
+  Une pièce verrouillée (sur une commande non livrée) n'arrive jamais ici : le contrôleur renvoie à la liste.
+-->
+<section th:fragment="contenu" class="contenu-feature">
+    <section th:replace="~{component/utils/confirmation/confirmation :: confirmation(titre=${'Supprimer « ' + piece.designation + ' » ?'}, message=${'La pièce ' + piece.reference + ' sera retirée du catalogue : elle ne sera plus proposée dans la saisie des commandes. Les commandes déjà livrées restent dans l’historique.'}, urlAction=${'/atelier/catalogue/' + piece.id + '/supprimer'}, urlAnnuler='/atelier/catalogue', libelleConfirmer='Retirer du catalogue')}"></section>
+</section>
+</body>
+</html>

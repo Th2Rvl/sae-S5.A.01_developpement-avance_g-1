@@ -2,20 +2,17 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
 <!--
-  Ligne du tableau des clients : nom, adresse, ville, téléphone, nombre de commandes, actions.
+  Ligne du tableau des clients : nom, adresse, ville, téléphone, nombre de commandes, actions (composant utils actionsLigne).
   Paramètre client : ListeClientsVue.Ligne (id, nom, adresse, ville, telephone, commandes)
 -->
 <tr th:fragment="ligneClient(client)">
-    <td class="ligne-client__nom" th:text="${client.nom}">Scierie Marty</td>
-    <td class="ligne-client__adresse" th:text="${client.adresse}">Lieu-dit La Roque</td>
+    <td class="tableau__principal" th:text="${client.nom}">Scierie Marty</td>
+    <td class="tableau__secondaire" th:text="${client.adresse}">Lieu-dit La Roque</td>
     <td th:text="${client.ville}">12510 Druelle</td>
     <td th:text="${client.telephone}">05 65 42 18 90</td>
     <td class="tableau__nombre" th:text="${client.commandes}">1</td>
     <td class="tableau__actions">
-        <span class="ligne-client__actions">
-            <a th:replace="~{component/utils/lien/lien :: lien(libelle='Modifier', url=${'/atelier/clients/' + client.id})}"></a>
-            <a th:replace="~{component/utils/lien/lien :: lien(libelle='Supprimer', url=${'/atelier/clients/' + client.id + '/supprimer'}, ton='danger')}"></a>
-        </span>
+        <span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier=${'/atelier/clients/' + client.id}, urlSupprimer=${'/atelier/clients/' + client.id + '/supprimer'})}"></span>
     </td>
 </tr>
 </body>

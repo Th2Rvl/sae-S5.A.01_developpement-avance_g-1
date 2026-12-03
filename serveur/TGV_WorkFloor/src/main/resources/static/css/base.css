@@ -57,3 +57,13 @@ body {
     min-height: 0;
     overflow: hidden;
 }
+
+/* Contenu d'une feature (liste, formulaire…) : colonne, marges de la maquette, hauteur de la zone
+   pour qu'une liste puisse rétrécir et défiler à l'intérieur au lieu de faire défiler la page. */
+.contenu-feature {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%;
+    padding: 32px;
+}

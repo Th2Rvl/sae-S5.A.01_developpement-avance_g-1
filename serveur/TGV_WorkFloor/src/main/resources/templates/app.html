@@ -5,7 +5,7 @@
   Seule la feature change d'une page à l'autre ; le contrôleur fournit au modèle :
     feature            : template de la feature, qui définit un fragment « contenu »
                          (constante du contrôleur, jamais une donnée de l'URL)
-    pageActive         : entrée de navbar surlignée ('tableauDeBord', 'clients', 'commandes',
+    pageActive         : entrée de navbar surlignée ('tableauDeBord', 'clients', 'commandes', 'catalogue',
                          'pieces', 'bonDeLivraison', 'bouclesDeLivraison')
     filAriane          : fil d'Ariane du header, liste de maps {libelle, url} ;
                          le dernier élément est la page courante (url facultative)
@@ -35,6 +35,12 @@
     <link rel="stylesheet" th:href="@{/css/component/utils/entetePage.css}">
     <link rel="stylesheet" th:href="@{/css/component/utils/pagination.css}">
     <link rel="stylesheet" th:href="@{/css/component/utils/confirmation.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/icon.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/barreRecherche.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/actionsLigne.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/ongletsFiltre.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/noteInfo.css}">
+    <link rel="stylesheet" th:href="@{/css/component/utils/formulaire.css}">
     <link rel="stylesheet" th:href="@{/css/textarea.css}">
     <link rel="stylesheet" th:href="@{/css/component/utils/adresseAutocompletion.css}">
     <script th:src="@{/js/bouton.js}" defer></script>

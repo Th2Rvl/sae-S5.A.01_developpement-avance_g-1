@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Tableau de liste dans une carte (listes Clients, Catalogue…) : en-tête collé en haut,
+  lignes qui défilent dans la carte si l'écran est trop bas, pagination en pied.
+  Paramètres nommés (noms propres au composant pour ne pas se mélanger aux paramètres des composants des lignes) :
+    colonnes       : liste de maps {libelle, type?, largeur?}
+                     type : 'nombre' ou 'actions' (colonne alignée à droite, classes .tableau__nombre / .tableau__actions)
+                     ex. {libelle:'Commandes', type:'nombre'}, {libelle:'Nom', largeur:'214px'}
+                     (pas de classe CSS en clair : deux « __ » dans un attribut th: déclenchent le prétraitement Thymeleaf)
+    lignes         : fragment des lignes, ex. ~{feature/clients/liste :: lignesClients} (des <tr>, souvent un th:each) ;
+                     null ou absent = aucune ligne (liste vide).
+                     Insertion par th:replace="${lignes}" (forme de la doc Thymeleaf pour un fragment passé en paramètre) :
+                     ~{${lignes}} ne marche pas, Thymeleaf prend alors le HTML du fragment pour un nom de template.
+    messageVide    : texte affiché à la place des lignes ; à ne passer que si la liste est vide
+    nomTableau     : nom lu par les lecteurs d'écran (aria-label)
+    classesTableau : classes supplémentaires sur le <table> (largeurs ou styles propres à une feature)
+    total, page, pages, urlPrecedente, urlSuivante : pied de liste (composant pagination) ;
+                     sans pages, pas de pied
+  Usage :
+    <th:block th:with="colonnes=${ {{libelle:'Nom'}, {libelle:'Actions', type:'actions'}} }">
+        <section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(colonnes=${colonnes}, lignes=~{::lignesClients}, nomTableau='Liste des clients', total='9 clients', page=1, pages=1)}">
+            <th:block th:fragment="lignesClients"> … des <tr> … </th:block>
+        </section>
+    </th:block>
+-->
+<section th:fragment="tableauListe" class="carte tableau-liste" th:attr="aria-label=${nomTableau}">
+    <div class="tableau-liste__defilement">
+        <table th:class="'tableau' + (${classesTableau} != null ? ' ' + ${classesTableau} : '')">
+            <thead>
+                <tr>
+                    <th th:each="colonne : ${colonnes}" scope="col"
+                        th:class="${colonne['type'] != null} ? 'tableau__' + ${colonne['type']}"
+                        th:style="${colonne['largeur'] != null} ? 'width: ' + ${colonne['largeur']}"
+                        th:text="${colonne['libelle']}">Nom</th>
+                </tr>
+            </thead>
+            <tbody>
+                <th:block th:if="${lignes != null}"><th:block th:replace="${lignes}"></th:block></th:block>
+                <tr th:if="${messageVide != null}">
+                    <td class="tableau__vide" th:attr="colspan=${#lists.size(colonnes)}" th:text="${messageVide}">Aucun élément.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <th:block th:if="${pages != null}">
+        <div th:replace="~{component/utils/pagination/pagination :: pagination(total=${total}, page=${page}, pages=${pages}, urlPrecedente=${urlPrecedente}, urlSuivante=${urlSuivante})}"></div>
+    </th:block>
+</section>
+</body>
+</html>
