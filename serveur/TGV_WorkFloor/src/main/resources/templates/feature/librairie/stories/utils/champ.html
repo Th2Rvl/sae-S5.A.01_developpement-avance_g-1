@@ -68,5 +68,14 @@
 &lt;div th:replace="~{component/utils/champ/champ :: champ(id='recherche', nom='q', type='search', placeholder='Rechercher par nom ou ville', taille='compact')}"&gt;&lt;/div&gt;
 &lt;div th:replace="~{component/utils/champ/champ :: champ(id='depuis', nom='depuis', type='date', libelle='Livraison prévue à partir du', valeur='2026-10-01', taille='compact')}"&gt;&lt;/div&gt;</code>
 
+
+<th:block th:fragment="gps">
+    <div style="width: 338px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='latitudeExemple', nom='latitude', libelle='Latitude', secondaire=true, valeur='44.3561', classes='champ--mono')}"></div>
+    </div>
+</th:block>
+<code th:fragment="gpsCode">&lt;!-- sous-libellé discret et saisie en chasse fixe (coordonnées GPS) --&gt;
+&lt;div th:replace="~{component/utils/champ/champ :: champ(id='latitude', nom='latitude', libelle='Latitude', secondaire=true, valeur='44.3561', classes='champ--mono')}"&gt;&lt;/div&gt;</code>
+
 </body>
 </html>

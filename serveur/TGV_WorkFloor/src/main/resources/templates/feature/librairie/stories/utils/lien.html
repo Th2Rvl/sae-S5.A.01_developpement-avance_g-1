@@ -11,5 +11,11 @@
 </th:block>
 <code th:fragment="simpleCode">&lt;a th:replace="~{component/utils/lien/lien :: lien(libelle='Toutes les commandes', url='/atelier/commandes')}"&gt;&lt;/a&gt;</code>
 
+
+<th:block th:fragment="danger">
+    <a th:replace="~{component/utils/lien/lien :: lien(libelle='Supprimer', url='/atelier/clients', ton='danger')}"></a>
+</th:block>
+<code th:fragment="dangerCode">&lt;a th:replace="~{component/utils/lien/lien :: lien(libelle='Supprimer', url='/atelier/clients/12/supprimer', ton='danger')}"&gt;&lt;/a&gt;</code>
+
 </body>
 </html>

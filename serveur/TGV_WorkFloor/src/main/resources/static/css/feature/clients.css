@@ -1,0 +1,144 @@
+/* Feature Clients (templates/feature/clients/) : maquettes A2 (liste), A3 (formulaire), A4 (suppression) */
+
+.clients {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%;
+    padding: 32px;
+}
+
+/* ---------- Carte de la liste (liste.html) ----------
+   Hauteur naturelle (8 clients par page) ; sur un écran trop bas, la carte rétrécit
+   et seul le tableau défile à l'intérieur, la page, elle, ne défile jamais. */
+.clients__liste {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.clients__defilement {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    /* Fond de l'en-tête (35px) et son trait (1px, dessiné par-dessus le gris) prolongés sous la colonne
+       de la barre de défilement : sans eux, un coin blanc apparaît à droite de l'en-tête. Le gris couvre
+       toute la hauteur, sous le trait, pour qu'aucun pixel blanc ne passe entre les deux quand l'écran
+       est agrandi (125 %…). Même technique que .tableau th. Fond fixe pendant le défilement. */
+    background:
+        linear-gradient(#A3ACB8, #A3ACB8) 0 34px / 100% 1px no-repeat,
+        linear-gradient(#E6EAF0, #E6EAF0) 0 0 / 100% 35px no-repeat;
+}
+
+/* Barre de défilement de la liste : poignée arrondie, sans flèches, qui commence
+   sous l'en-tête du tableau (35px) au lieu de le traverser.
+   Chrome / Edge : pseudo-éléments ::-webkit-scrollbar (ignorés si scrollbar-color est défini). */
+.clients__defilement::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.clients__defilement::-webkit-scrollbar-track {
+    margin-top: 35px;
+    background: transparent;
+}
+
+.clients__defilement::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: #C5CCD6;
+    background-clip: padding-box;
+}
+
+.clients__defilement::-webkit-scrollbar-thumb:hover {
+    background-color: #A3ACB8;
+}
+
+.clients__defilement::-webkit-scrollbar-button,
+.clients__defilement::-webkit-scrollbar-corner {
+    display: none;
+    background: transparent;
+}
+
+/* Firefox : pas de ::-webkit-scrollbar, barre fine aux mêmes couleurs */
+@supports not selector(::-webkit-scrollbar) {
+    .clients__defilement {
+        scrollbar-width: thin;
+        scrollbar-color: #C5CCD6 transparent;
+    }
+}
+
+.clients__defilement thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    white-space: nowrap;             /* en-tête toujours sur une ligne (35px), aligné sur le fond prolongé */
+}
+
+/* ---------- Recherche (rechercheClients.html) ---------- */
+.recherche-clients {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.recherche-clients__champ {
+    width: 360px;
+}
+
+/* Libellé lu par les lecteurs d'écran, masqué à l'écran (la maquette n'affiche que le placeholder) */
+.recherche-clients .champ-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* ---------- Tableau des clients (liste.html, ligneClient.html) ---------- */
+.tableau-clients th:nth-child(1) { width: 214px; }
+.tableau-clients th:nth-child(2) { width: 254px; }
+.tableau-clients th:nth-child(3) { width: 175px; }
+.tableau-clients th:nth-child(4) { width: 193px; }
+
+.ligne-client__nom {
+    font-weight: 500;
+}
+
+.ligne-client__adresse {
+    color: var(--texte-secondaire, #56606B);
+}
+
+.ligne-client__actions {
+    display: inline-flex;
+    gap: 16px;
+}
+
+/* ---------- Formulaire (formulaireClient.html) ---------- */
+.formulaire-client {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 742px;
+    padding: 24px;
+}
+
+.formulaire-client__ligne {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.formulaire-client__ligne--code-postal {
+    grid-template-columns: 160px 1fr;
+}
+
+.formulaire-client__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 8px;
+    border-top: 1px solid var(--separateur, #DCE1E8);
+}

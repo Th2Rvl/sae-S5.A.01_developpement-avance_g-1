@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Formulaire client (POST /atelier/clients), lié à ${client} (ClientFormulaire).
+  Pas de saisie GPS : la position sera calculée à partir de l'adresse précise.
+  Les erreurs de validation du serveur s'affichent dans le bandeau du haut et sous chaque champ
+  (contour rouge 2px), comme dans la maquette A3.
+-->
+<form th:fragment="formulaireClient" class="carte formulaire-client"
+      th:action="@{/atelier/clients}" th:object="${client}" method="post" novalidate>
+    <input type="hidden" th:field="*{id}">
+
+    <th:block th:if="${#fields.hasErrors('*')}" th:with="nbErreurs=${#fields.errors('*').size()}">
+        <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type='erreur', message=${nbErreurs == 1 ? 'Le formulaire contient 1 erreur.' : 'Le formulaire contient ' + nbErreurs + ' erreurs.'})}"></div>
+    </th:block>
+
+    <div th:replace="~{component/utils/champ/champ :: champ(champ='nom', libelle='Nom ou raison sociale')}"></div>
+    <div th:replace="~{component/utils/champ/champ :: champ(champ='adresseLivraison', libelle='Adresse de livraison', placeholder='ex. 12 rue des Forges', aide='Numéro et voie (ou lieu-dit) : l’adresse précise sert à placer le client sur la carte et à calculer les distances de la boucle.')}"></div>
+
+    <div class="formulaire-client__ligne formulaire-client__ligne--code-postal">
+        <div th:replace="~{component/utils/champ/champ :: champ(champ='codePostal', libelle='Code postal')}"></div>
+        <div th:replace="~{component/utils/champ/champ :: champ(champ='ville', libelle='Ville')}"></div>
+    </div>
+
+    <div class="formulaire-client__ligne">
+        <div th:replace="~{component/utils/champ/champ :: champ(champ='telephone', libelle='Téléphone', type='tel')}"></div>
+        <div th:replace="~{component/utils/champ/champ :: champ(champ='email', libelle='E-mail', type='email', facultatif=true, placeholder='contact@exemple.fr')}"></div>
+    </div>
+
+    <div class="formulaire-client__actions">
+        <a th:replace="~{component/utils/button/bouton :: bouton(libelle='Annuler', variante='texte', url='/atelier/clients')}"></a>
+        <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Enregistrer', type='submit')}"></button>
+    </div>
+</form>
+</body>
+</html>

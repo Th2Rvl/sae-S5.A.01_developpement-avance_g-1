@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories des pages entières de la feature Clients (fragment « contenu » de chaque template),
+  telles qu'app.html les affiche entre la navbar et le header.
+  La liste utilise des maps qui imitent ListeClientsVue ; le formulaire utilise le ClientFormulaire
+  d'exemple fourni par LibrairieController (un formulaire lié exige un vrai objet).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="liste">
+    <div class="librairie__feature" th:with="liste=${ {clients:{ {id:1, nom:'Ateliers du Lévézou', adresse:'Route de Millau', ville:'12450 Flavin', telephone:'05 65 XX XX XX', commandes:2}, {id:2, nom:'Bâti-Rouergue', adresse:'Avenue de Rodez', ville:'12510 Olemps', telephone:'05 65 XX XX XX', commandes:2}, {id:3, nom:'Chaudronnerie Puech', adresse:'ZA du Causse', ville:'12340 Bozouls', telephone:'05 65 XX XX XX', commandes:1}, {id:4, nom:'Garage Fabre PL', adresse:'Route d’Espalion', ville:'12740 Sébazac-Concourès', telephone:'05 65 XX XX XX', commandes:1}, {id:5, nom:'Hydro Aveyron', adresse:'ZI de Cantaranne', ville:'12000 Rodez', telephone:'05 65 XX XX XX', commandes:1}, {id:6, nom:'Menuiserie Andrieu', adresse:'4 avenue du Ségala', ville:'12160 Baraqueville', telephone:'05 65 XX XX XX', commandes:0}, {id:7, nom:'Métallerie Causse', adresse:'12 rue des Forges', ville:'12850 Onet-le-Château', telephone:'05 65 XX XX XX', commandes:1}, {id:9, nom:'SARL Vabre Agri', adresse:'ZA de Bel Air', ville:'12450 Luc-la-Primaube', telephone:'05 65 XX XX XX', commandes:2}, {id:8, nom:'Scierie Marty', adresse:'Lieu-dit La Roque', ville:'12510 Druelle', telephone:'05 65 XX XX XX', commandes:1} }, total:9, page:1, pages:1, recherche:null} }">
+        <th:block th:with="message='Client « Scierie Marty » enregistré.', typeMessage='succes'">
+            <th:block th:replace="~{feature/clients/liste :: contenu}"></th:block>
+        </th:block>
+    </div>
+</th:block>
+<code th:fragment="listeCode">&lt;!-- app.html l'insère sous le header quand ClientController renvoie "app"
+     avec feature = "feature/clients/liste" et liste = ListeClientsVue --&gt;
+&lt;th:block th:replace="~{feature/clients/liste :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+<th:block th:fragment="formulaire">
+    <div class="librairie__feature">
+        <th:block th:replace="~{feature/clients/formulaire :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="formulaireCode">&lt;!-- feature = "feature/clients/formulaire", client = ClientFormulaire (+ ses erreurs de validation) --&gt;
+&lt;th:block th:replace="~{feature/clients/formulaire :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+<th:block th:fragment="suppression">
+    <div class="librairie__feature" th:with="client=${ {id:6, nom:'Menuiserie Andrieu'} }">
+        <th:block th:replace="~{feature/clients/supprimer :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="suppressionCode">&lt;!-- feature = "feature/clients/supprimer", client = Client --&gt;
+&lt;th:block th:replace="~{feature/clients/supprimer :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+</body>
+</html>

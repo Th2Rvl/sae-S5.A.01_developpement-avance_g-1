@@ -16,3 +16,12 @@
     outline-offset: 2px;
     border-radius: 2px;
 }
+
+/* Action destructrice (ex. « Supprimer » dans la liste des clients) */
+.lien--danger {
+    color: var(--erreur, #B3261E);
+}
+
+.lien--danger:hover {
+    color: #8C1D18;
+}

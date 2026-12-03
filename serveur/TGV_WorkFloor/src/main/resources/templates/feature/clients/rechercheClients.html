@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Recherche de clients par nom ou ville : formulaire GET (?q=), l'URL reste partageable.
+  Paramètre recherche : texte recherché (null sans recherche)
+-->
+<form th:fragment="rechercheClients(recherche)" class="recherche-clients" th:action="@{/atelier/clients}" method="get" role="search">
+    <div th:replace="~{component/utils/champ/champ :: champ(id='recherche', nom='q', type='search', libelle='Rechercher un client', placeholder='Rechercher par nom ou ville', valeur=${recherche}, taille='compact', classes='recherche-clients__champ')}"></div>
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Rechercher', variante='contour', type='submit')}"></button>
+</form>
+</body>
+</html>

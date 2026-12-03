@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Clients : liste (maquette A2, GET /atelier/clients?q=&page=), insérée par app.html.
+  Données : ${liste} (ListeClientsVue) ; message flash ${message} / ${typeMessage} après un POST.
+  Composants propres à la page, dans ce dossier : ligneClient.html, rechercheClients.html.
+-->
+<section th:fragment="contenu" class="clients">
+    <link rel="stylesheet" th:href="@{/css/feature/clients.css}">
+
+    <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Clients', boutonLibelle='Nouveau client', boutonUrl='/atelier/clients/nouveau', boutonIcone='plus')}"></div>
+
+    <th:block th:if="${message != null}">
+        <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type=${typeMessage}, message=${message})}"></div>
+    </th:block>
+
+    <form th:replace="~{feature/clients/rechercheClients :: rechercheClients(${liste.recherche})}"></form>
+
+    <section class="carte clients__liste" aria-label="Liste des clients">
+        <div class="clients__defilement">
+            <table class="tableau tableau-clients">
+                <thead>
+                    <tr>
+                        <th scope="col">Nom</th>
+                        <th scope="col">Adresse de livraison</th>
+                        <th scope="col">Ville</th>
+                        <th scope="col">Téléphone</th>
+                        <th scope="col" class="tableau__nombre">Commandes</th>
+                        <th scope="col" class="tableau__actions">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <th:block th:each="client : ${liste.clients}">
+                        <tr th:replace="~{feature/clients/ligneClient :: ligneClient(${client})}"></tr>
+                    </th:block>
+                    <tr th:if="${#lists.isEmpty(liste.clients)}">
+                        <td colspan="6" class="tableau__vide"
+                            th:text="${liste.recherche == null ? 'Aucun client pour l’instant.' : 'Aucun client ne correspond à « ' + liste.recherche + ' ».'}">
+                            Aucun client pour l'instant.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <th:block th:with="baseUrl=${'/atelier/clients?q=' + #uris.escapeQueryParam(liste.recherche ?: '') + '&page='}">
+            <th:block th:with="urlPrecedente=${liste.page > 1 ? baseUrl + (liste.page - 1) : null}, urlSuivante=${liste.page < liste.pages ? baseUrl + (liste.page + 1) : null}">
+                <div th:replace="~{component/utils/pagination/pagination :: pagination(total=${liste.total == 1 ? '1 client' : liste.total + ' clients'}, page=${liste.page}, pages=${liste.pages}, urlPrecedente=${urlPrecedente}, urlSuivante=${urlSuivante})}"></div>
+            </th:block>
+        </th:block>
+    </section>
+</section>
+</body>
+</html>

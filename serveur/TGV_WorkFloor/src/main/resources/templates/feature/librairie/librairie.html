@@ -55,7 +55,15 @@
                      {id:'aide', nom:'Limite et texte d’aide'},
                      {id:'erreur', nom:'Erreur'},
                      {id:'desactive', nom:'Désactivé'},
-                     {id:'compact', nom:'Compact (barre de filtres)'}
+                     {id:'compact', nom:'Compact (barre de filtres)'},
+                     {id:'gps', nom:'Coordonnée GPS (chasse fixe)'}
+                 }},
+                 {id:'confirmation', nom:'Confirmation', variantes:{
+                     {id:'suppression', nom:'Suppression'}
+                 }},
+                 {id:'entetePage', nom:'En-tête de page', variantes:{
+                     {id:'bouton', nom:'Titre et bouton'},
+                     {id:'titreSeul', nom:'Titre seul'}
                  }},
                  {id:'jauge', nom:'Jauge', variantes:{
                      {id:'valeurs', nom:'Valeurs'},
@@ -69,7 +77,8 @@
                      {id:'filtre', nom:'Libellé de filtre'}
                  }},
                  {id:'lien', nom:'Lien', variantes:{
-                     {id:'simple', nom:'Lien simple'}
+                     {id:'simple', nom:'Lien simple'},
+                     {id:'danger', nom:'Danger'}
                  }},
                  {id:'select', nom:'Liste déroulante', variantes:{
                      {id:'simple', nom:'Libellé et option vide'},
@@ -79,6 +88,10 @@
                      {id:'erreur', nom:'Erreur'},
                      {id:'desactive', nom:'Désactivé'},
                      {id:'compact', nom:'Compact (barre de filtres)'}
+                 }},
+                 {id:'pagination', nom:'Pagination', variantes:{
+                     {id:'unePage', nom:'Une seule page'},
+                     {id:'plusieursPages', nom:'Plusieurs pages'}
                  }},
                  {id:'reference', nom:'Référence', variantes:{
                      {id:'lien', nom:'Avec lien'},
@@ -97,6 +110,24 @@
                      {id:'carte', nom:'Titre de carte'},
                      {id:'petit', nom:'Petit titre'},
                      {id:'sansSousTitre', nom:'Sans sous-titre'}
+                 }}
+             }},
+             {id:'clients', nom:'Clients', chemin:'feature/clients', composants:{
+                 {id:'feature', nom:'Feature complète', variantes:{
+                     {id:'liste', nom:'Liste (A2)'},
+                     {id:'formulaire', nom:'Formulaire avec erreur (A3)'},
+                     {id:'suppression', nom:'Confirmation de suppression (A4)'}
+                 }},
+                 {id:'formulaireClient', nom:'Formulaire client', variantes:{
+                     {id:'erreur', nom:'Avec erreur de validation'}
+                 }},
+                 {id:'ligneClient', nom:'Ligne de client', variantes:{
+                     {id:'simple', nom:'Avec commandes'},
+                     {id:'sansCommande', nom:'Sans commande'}
+                 }},
+                 {id:'rechercheClients', nom:'Recherche de clients', variantes:{
+                     {id:'vide', nom:'Vide'},
+                     {id:'avecRecherche', nom:'Avec recherche'}
                  }}
              }},
              {id:'tableauDeBord', nom:'Tableau de bord', chemin:'feature/tableauDeBord', composants:{
@@ -129,6 +160,7 @@
     <link rel="stylesheet" th:href="@{/css/librairie.css}">
     <!-- Feuilles des features présentées (les composants utils sont chargés par app.html) -->
     <link rel="stylesheet" th:href="@{/css/feature/tableauDeBord.css}">
+    <link rel="stylesheet" th:href="@{/css/feature/clients.css}">
 
     <nav th:replace="~{feature/librairie/librairieMenu :: librairieMenu(${catalogue})}"></nav>
 

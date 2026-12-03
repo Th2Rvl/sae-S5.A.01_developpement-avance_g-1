@@ -13,6 +13,7 @@
     width: 100%;
     margin: 0;
     padding: 12px 16px;
+    border-radius: 12px;             /* coins arrondis de la maquette (A2, A3) */
     background: var(--bandeau-fond);
     color: var(--bandeau-texte);
     font-family: inherit;

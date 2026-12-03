@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant formulaire client (feature/clients/formulaireClient.html),
+  lié au ClientFormulaire d'exemple fourni par LibrairieController (erreur sur le téléphone).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="erreur">
+    <div style="width: 100%">
+        <form th:replace="~{feature/clients/formulaireClient :: formulaireClient}"></form>
+    </div>
+</th:block>
+<code th:fragment="erreurCode">&lt;!-- lié à ${client} (ClientFormulaire) ; les erreurs viennent de la validation (@Valid) --&gt;
+&lt;form th:replace="~{feature/clients/formulaireClient :: formulaireClient}"&gt;&lt;/form&gt;</code>
+
+</body>
+</html>
