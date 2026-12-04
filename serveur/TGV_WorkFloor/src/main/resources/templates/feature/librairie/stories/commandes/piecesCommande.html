@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories de la carte « Pièces » (feature/commandes/piecesCommande.html).
+  Les données sont des maps qui imitent les records de CommandesVue / CommandeVue (mêmes noms de champs).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="avecPieces">
+    <div style="width: 100%" th:with="pieces=${ {poidsTotal:'114 kg', lignes:{ {reference:'P-0412', designation:'Poutre IPN 200 — 3 m', poids:'96 kg', etat:'Fabriquée', etatTon:'succes', colis:'COL-031', urlModification:'/atelier/pieces'}, {reference:'P-0413', designation:'Platine acier 300 × 300', poids:'18 kg', etat:'En fabrication', etatTon:'attention', colis:null, urlModification:'/atelier/pieces'} }} }">
+        <section th:replace="~{feature/commandes/piecesCommande :: piecesCommande(${pieces})}"></section>
+    </div>
+</th:block>
+<code th:fragment="avecPiecesCode">&lt;!-- pieces : CommandeVue.Pieces --&gt;
+&lt;section th:replace="~{feature/commandes/piecesCommande :: piecesCommande(${commande.pieces})}"&gt;&lt;/section&gt;</code>
+
+<th:block th:fragment="vide">
+    <div style="width: 100%" th:with="pieces=${ {poidsTotal:'0 kg', lignes:{}} }">
+        <section th:replace="~{feature/commandes/piecesCommande :: piecesCommande(${pieces})}"></section>
+    </div>
+</th:block>
+<code th:fragment="videCode">&lt;!-- pieces : CommandeVue.Pieces --&gt;
+&lt;section th:replace="~{feature/commandes/piecesCommande :: piecesCommande(${commande.pieces})}"&gt;&lt;/section&gt;</code>
+
+</body>
+</html>

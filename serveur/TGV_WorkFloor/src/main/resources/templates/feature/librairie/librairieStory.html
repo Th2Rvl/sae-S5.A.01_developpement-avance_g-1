@@ -6,20 +6,20 @@
   Va chercher dans feature/librairie/stories/<groupe.id>/<composant.id>.html les fragments
   <variante.id> (aperçu) et <variante.id>Code (code).
 -->
-<article th:fragment="librairieStory(groupe, composant, variante)"
+<article th:fragment="librairieStory(groupe, composant, story)"
          th:with="fichier=${'feature/librairie/stories/' + groupe['id'] + '/' + composant['id']}"
-         th:id="${groupe['id'] + '--' + composant['id'] + '--' + variante['id']}"
+         th:id="${groupe['id'] + '--' + composant['id'] + '--' + story['id']}"
          class="story">
     <header class="story__entete">
         <p class="story__composant">
             <span th:text="${groupe['nom']}">Utils</span> › <span th:text="${composant['nom']}">Bouton</span>
         </p>
-        <h2 class="story__titre" th:text="${variante['nom']}">Plein</h2>
+        <h2 class="story__titre" th:text="${story['nom']}">Plein</h2>
     </header>
     <div class="story__apercu">
-        <th:block th:replace="~{${fichier} :: ${variante['id']}}"></th:block>
+        <th:block th:replace="~{${fichier} :: ${story['id']}}"></th:block>
     </div>
-    <pre class="story__code"><th:block th:replace="~{${fichier} :: ${variante['id'] + 'Code'}}"></th:block></pre>
+    <pre class="story__code"><th:block th:replace="~{${fichier} :: ${story['id'] + 'Code'}}"></th:block></pre>
 </article>
 </body>
 </html>

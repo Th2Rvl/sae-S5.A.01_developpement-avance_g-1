@@ -6,21 +6,40 @@
   Données : ${commandes} (CommandesVue), fournies par CommandeController.
   Composants propres à la page, dans ce dossier :
     filtresCommandes.html -> barre de filtres (client, état, livraison prévue)
-    tableauCommandes.html -> carte « liste des commandes » (tableau + pied)
-    ligneCommande.html    -> une ligne du tableau
-    piedTableau.html      -> pied du tableau (nombre de résultats, pagination)
+  Composants communs : entetePage, tableauListe (+ pagination), tableauCommandes/ligneCommande (partagée avec le tableau de bord).
 -->
-<section th:fragment="contenu" class="commandes">
+<section th:fragment="contenu" class="contenu-feature">
     <link rel="stylesheet" th:href="@{/css/feature/commandes.css}">
 
-    <div class="commandes__entete">
-        <div th:replace="~{component/utils/titre/titre :: titre(texte='Commandes')}"></div>
-        <a th:replace="~{component/utils/button/bouton :: bouton(libelle='Nouvelle commande', icone='plus', url='/atelier/commandes/nouvelle')}"></a>
-    </div>
+    <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Commandes', boutonLibelle='Nouvelle commande', boutonUrl='/atelier/commandes/nouvelle', boutonIcone='plus')}"></div>
 
     <form th:replace="~{feature/commandes/filtresCommandes :: filtresCommandes(${commandes.filtres}, ${commandes.clients}, ${commandes.etats})}"></form>
 
-    <section th:replace="~{feature/commandes/tableauCommandes :: tableauCommandes(${commandes.commandes}, ${commandes.pagination})}"></section>
+    <th:block th:with="colonnes=${ {
+                           {libelle:'N°', largeur:'130px'},
+                           {libelle:'Client'},
+                           {libelle:'Livraison prévue', largeur:'170px'},
+                           {libelle:'Pièces fabriquées', largeur:'170px'},
+                           {libelle:'Poids', largeur:'110px'},
+                           {libelle:'État', largeur:'150px'},
+                           {libelle:'Actions', largeur:'100px'} } },
+                       p=${commandes.pagination}">
+        <section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(
+                     colonnes=${colonnes},
+                     lignes=~{feature/commandes/commandes :: lignesCommandes},
+                     messageVide=${#lists.isEmpty(commandes.commandes) ? 'Aucune commande ne correspond aux filtres.' : null},
+                     nomTableau='Liste des commandes',
+                     classesTableau='tableau-commandes',
+                     total=|${p.total} ${p.total > 1 ? 'commandes' : 'commande'}|,
+                     page=${p.page}, pages=${p.totalPages},
+                     urlPrecedente=${p.urlPrecedente}, urlSuivante=${p.urlSuivante})}">
+            <th:block th:fragment="lignesCommandes">
+                <th:block th:each="commande : ${commandes.commandes}">
+                    <tr th:replace="~{component/utils/tableauCommandes/ligneCommande :: ligneCommande(${commande}, true)}"></tr>
+                </th:block>
+            </th:block>
+        </section>
+    </th:block>
 </section>
 </body>
 </html>
