@@ -50,6 +50,7 @@
 }
 
 .bon-ligne {
+    position: relative; /* le lien du client couvre toute la ligne (voir .bon-ligne__lien::after) */
     transition: background-color .15s ease;
 }
 
@@ -93,6 +94,13 @@
 
 .bon-ligne__lien {
     text-decoration: none;
+}
+
+/* Le lien du client s'étend sur toute la ligne : n'importe quel clic ouvre la fiche du bon */
+.bon-ligne__lien::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 
 .bon-ligne__lien:hover {
@@ -254,11 +262,6 @@
     border-radius: 8px;
 }
 
-/* Le titre des colis respire après le bloc des réserves */
-.detail-bon__reserve + .detail-bon__intertitre {
-    margin-top: 20px;
-}
-
 .detail-bon__colis {
     margin: 0;
     padding: 0;
@@ -307,4 +310,43 @@
 
 .detail-bon__pied {
     margin-top: 20px;
+}
+
+/* ---------- Impression du bon ----------
+   Le bouton « Imprimer le bon » (static/js/feature/bonDeLivraison.js) appelle window.print().
+   À l'impression, seule la fiche du bon reste : navbar, header, en-tête de page, liste
+   et bouton sont masqués, et la page reprend une hauteur libre pour ne rien tronquer. */
+@media print {
+    .page,
+    .page__contenu {
+        display: block;
+        height: auto;
+        overflow: visible;
+    }
+
+    .page__contenu > main {
+        overflow: visible;
+    }
+
+    .navbar,
+    .header,
+    .bons-de-livraison__entete,
+    .liste-bons,
+    .detail-bon__pied {
+        display: none;
+    }
+
+    .bons-de-livraison {
+        padding: 0;
+    }
+
+    .bons-de-livraison__contenu,
+    .bons-de-livraison__contenu--sansDetail {
+        display: block;
+    }
+
+    .detail-bon {
+        box-shadow: none;
+        border: 1px solid var(--separateur, #DCE1E8);
+    }
 }

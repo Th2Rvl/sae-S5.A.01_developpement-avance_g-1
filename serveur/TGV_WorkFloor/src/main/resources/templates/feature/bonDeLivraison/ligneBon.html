@@ -6,8 +6,9 @@
   Paramètres :
     bon    : BonDeLivraisonVue (arret, client, reference, heure, etat, etatTon, url, miseEnAvant)
     numero : rang de l'arrêt, utilisé si bon.arret est absent
-  La ligne est mise en avant quand bon.miseEnAvant est vrai (arrêt en cours) ;
-  au survol, elle prend le même fond.
+  La ligne est mise en avant quand bon.miseEnAvant est vrai (le bon affiché à droite) ;
+  au survol, elle prend le même fond. Quand bon.url est fourni, toute la ligne ouvre la fiche
+  du bon (le lien du client est étendu à la ligne en CSS).
   Usage : <tr th:replace="~{feature/bonDeLivraison/ligneBon :: ligneBon(${bon}, 1)}"></tr>
 -->
 <tr th:fragment="ligneBon(bon, numero)"
