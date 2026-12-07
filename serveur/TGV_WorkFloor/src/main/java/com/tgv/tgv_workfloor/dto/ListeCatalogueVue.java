@@ -6,11 +6,11 @@ import java.util.List;
  * Données de la liste du catalogue des pièces (feature/catalogue/liste.html, maquette A10).
  * page est numérotée à partir de 1 ; recherche vaut null sans recherche ;
  * filtre : « toutes », « modifiables » ou « commande » (sur une commande non livrée).
- * total : pièces affichées après recherche et filtre ; nbToutes, nbModifiables, nbSurCommande : nombres des onglets
- * (après recherche).
+ * total : pièces affichées après recherche et filtre ; onglets : « Toutes », « Modifiables »,
+ * « Sur commande en cours » avec leur nombre de pièces (après recherche), construits par CatalogueService.
  */
 public record ListeCatalogueVue(List<Ligne> pieces, long total, int page, int pages, String recherche, String filtre,
-                                long nbToutes, long nbModifiables, long nbSurCommande) {
+                                List<Onglet> onglets) {
 
     /**
      * Ligne du tableau (lignePiece.html).

@@ -10,10 +10,6 @@ import java.util.List;
 public record CommandesVue(Filtres filtres, List<Option> clients, List<Option> etats,
                            List<LigneCommande> commandes, Pagination pagination) {
 
-    /** Choix d'une liste déroulante (composant select : 'valeur' et 'libelle'). */
-    public record Option(String valeur, String libelle) {
-    }
-
     /** Valeurs actuelles des filtres (null ou vide = filtre non appliqué) ; dateDebut au format AAAA-MM-JJ. */
     public record Filtres(String client, String etat, String dateDebut) {
     }

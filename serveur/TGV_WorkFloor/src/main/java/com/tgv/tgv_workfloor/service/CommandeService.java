@@ -17,7 +17,7 @@ import com.tgv.tgv_workfloor.dto.CommandeVue.Pieces;
 import com.tgv.tgv_workfloor.dto.CommandesVue;
 import com.tgv.tgv_workfloor.dto.CommandesVue.Filtres;
 import com.tgv.tgv_workfloor.dto.CommandesVue.LigneCommande;
-import com.tgv.tgv_workfloor.dto.CommandesVue.Option;
+import com.tgv.tgv_workfloor.dto.Option;
 import com.tgv.tgv_workfloor.dto.CommandesVue.Pagination;
 
 /**
@@ -99,20 +99,13 @@ public class CommandeService {
                 .filter(c -> dateDebut == null || !c.livraisonPrevue().isBefore(dateDebut))
                 .toList();
 
-        int total = correspondantes.size();
-        int totalPages = Math.max(1, (total + COMMANDES_PAR_PAGE - 1) / COMMANDES_PAR_PAGE);
-        int pageCourante = Math.min(Math.max(page, 1), totalPages);
-
-        int debut = (pageCourante - 1) * COMMANDES_PAR_PAGE;
-        List<LigneCommande> lignes = correspondantes.subList(debut, Math.min(debut + COMMANDES_PAR_PAGE, total))
-                .stream()
-                .map(this::versLigne)
-                .toList();
+        PageDeListe<Commande> decoupage = PageDeListe.decouper(correspondantes, page, COMMANDES_PAR_PAGE);
+        List<LigneCommande> lignes = decoupage.elements().stream().map(this::versLigne).toList();
 
         String dateTexte = dateDebut == null ? null : dateDebut.toString();
-        Pagination pagination = new Pagination(pageCourante, totalPages, total,
-                pageCourante > 1 ? urlListe(client, etat, dateTexte, pageCourante - 1) : null,
-                pageCourante < totalPages ? urlListe(client, etat, dateTexte, pageCourante + 1) : null);
+        Pagination pagination = new Pagination(decoupage.page(), decoupage.pages(), decoupage.total(),
+                decoupage.aUnePagePrecedente() ? urlListe(client, etat, dateTexte, decoupage.page() - 1) : null,
+                decoupage.aUnePageSuivante() ? urlListe(client, etat, dateTexte, decoupage.page() + 1) : null);
 
         return new CommandesVue(new Filtres(client, etat, dateTexte), optionsClients(), optionsEtats(),
                 lignes, pagination);
@@ -139,6 +132,14 @@ public class CommandeService {
                 .filter(c -> c.id() == id)
                 .findFirst()
                 .map(this::versDetail);
+    }
+
+    /** Résumé d'une commande (référence, lien, client, livraison prévue…), ou vide si elle n'existe pas. */
+    public Optional<LigneCommande> resume(int id) {
+        return COMMANDES.stream()
+                .filter(c -> c.id() == id)
+                .findFirst()
+                .map(this::versLigne);
     }
 
     /** Commande vide, pour la page de création (même vue que le détail, sans référence ni état). */

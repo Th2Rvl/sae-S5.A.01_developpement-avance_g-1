@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Suivi de l'état des pièces (maquette A7, GET /atelier/pieces?etat=&page=), insérée par app.html.
+  Données : ${liste} (SuiviPiecesVue) ; message flash ${message} / ${typeMessage} après un changement d'état.
+  Composants utils : entetePage, bandeauInterruption, ongletsFiltre, tableauListe (+ pagination),
+  et par ligne reference, badge, changerEtat (select + bouton).
+  Composant propre à la page, dans ce dossier : ligneSuiviPiece.html.
+-->
+<section th:fragment="contenu" class="contenu-feature">
+    <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Suivi des pièces')}"></div>
+
+    <th:block th:if="${message != null}">
+        <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type=${typeMessage}, message=${message})}"></div>
+    </th:block>
+
+    <nav th:replace="~{component/utils/ongletsFiltre/ongletsFiltre :: ongletsFiltre(nomOnglets='Filtrer les pièces par état', onglets=${liste.onglets})}"></nav>
+
+    <th:block th:with="colonnes=${ {
+                           {libelle:'N°', largeur:'102px'},
+                           {libelle:'Désignation', largeur:'156px'},
+                           {libelle:'Commande', largeur:'122px'},
+                           {libelle:'Client', largeur:'167px'},
+                           {libelle:'Poids', type:'nombre', largeur:'85px'},
+                           {libelle:'Livraison', largeur:'112px'},
+                           {libelle:'État', largeur:'142px'},
+                           {libelle:'Changer l’état'} } },
+                       baseUrl=${'/atelier/pieces?etat=' + liste.etat + '&page='}">
+        <section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(
+                     colonnes=${colonnes},
+                     lignes=~{feature/pieces/pieces :: lignesPieces},
+                     messageVide=${#lists.isEmpty(liste.pieces) ? 'Aucune pièce dans cet onglet.' : null},
+                     nomTableau='Suivi des pièces',
+                     total=${liste.total == 1 ? '1 pièce' : liste.total + ' pièces'},
+                     page=${liste.page}, pages=${liste.pages},
+                     urlPrecedente=${liste.page > 1 ? baseUrl + (liste.page - 1) : null},
+                     urlSuivante=${liste.page < liste.pages ? baseUrl + (liste.page + 1) : null})}">
+            <th:block th:fragment="lignesPieces">
+                <th:block th:each="piece : ${liste.pieces}">
+                    <tr th:replace="~{feature/pieces/ligneSuiviPiece :: ligneSuiviPiece(${piece}, ${liste.etat}, ${liste.page})}"></tr>
+                </th:block>
+            </th:block>
+        </section>
+    </th:block>
+</section>
+</body>
+</html>

@@ -16,6 +16,8 @@
     messageVide    : texte affiché à la place des lignes ; à ne passer que si la liste est vide
     nomTableau     : nom lu par les lecteurs d'écran (aria-label)
     classesTableau : classes supplémentaires sur le <table> (largeurs ou styles propres à une feature)
+    encastre       : true = tableau placé dans une carte déjà existante (pas de seconde carte autour),
+                     ex. la liste des arrêts sous la carte d'une boucle
     total, page, pages, urlPrecedente, urlSuivante : pied de liste (composant pagination) ;
                      sans pages, pas de pied
   Usage :
@@ -25,7 +27,8 @@
         </section>
     </th:block>
 -->
-<section th:fragment="tableauListe" class="carte tableau-liste" th:attr="aria-label=${nomTableau}">
+<section th:fragment="tableauListe" th:class="${encastre} ? 'tableau-liste tableau-liste--encastre' : 'carte tableau-liste'"
+         th:attr="aria-label=${nomTableau}">
     <div class="tableau-liste__defilement">
         <table th:class="'tableau' + (${classesTableau} != null ? ' ' + ${classesTableau} : '')">
             <thead>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Story de la feature Bons de livraison entière (feature/bonDeLivraison/bonDeLivraison.html,
+  fragment « contenu »), telle qu'app.html l'affiche entre la navbar et le header.
+  Les données sont des maps qui imitent BonsDeLivraisonVue (mêmes noms de champs).
+-->
+
+<th:block th:fragment="complete">
+    <div class="librairie__feature"
+         th:with="tournees=${ {
+                     {valeur:'2026-10-01', libelle:'Jeudi 1 octobre 2026 (en cours)'},
+                     {valeur:'2026-10-08', libelle:'Jeudi 8 octobre 2026'}
+                 } },
+                 bons=${ {
+                     {arret:1, client:'Garage Fabre PL', reference:'BL-20261001-01', heure:'09:12', etat:'Conforme', etatTon:'succes', url:null, miseEnAvant:false},
+                     {arret:2, client:'Métallerie Cause', reference:'BL-20261001-02', heure:'09:41', etat:'Avec réserves', etatTon:'attention', url:null, miseEnAvant:true},
+                     {arret:3, client:'Hydro Aveyron', reference:'BL-20261001-03', heure:'10:05', etat:'Conforme', etatTon:'succes', url:null, miseEnAvant:false},
+                     {arret:4, client:'Bâti-Rouergue', reference:null, heure:null, etat:'À livrer', etatTon:'info', url:null, miseEnAvant:false},
+                     {arret:5, client:'Scierie Marty', reference:null, heure:null, etat:'À livrer', etatTon:'info', url:null, miseEnAvant:false},
+                     {arret:6, client:'Ateliers du Lévézou', reference:null, heure:null, etat:'À livrer', etatTon:'info', url:null, miseEnAvant:false},
+                     {arret:7, client:'SARL Vabre Agri', reference:null, heure:null, etat:'À livrer', etatTon:'info', url:null, miseEnAvant:false}
+                 } },
+                 bonSelectionne=${ {
+                     reference:'BL-20261001-02', etat:'Avec réserves', etatTon:'attention',
+                     client:'Métallerie Cause', adresse:'12 rue des Forges, 12850 Onet-le-Château',
+                     recuPar:'M. Causse', valideA:'09:41', chauffeur:'chauffeur01',
+                     reserves:'Angle du colis C-0413 enfoncé, pièce intacte.',
+                     colis:{
+                         {reference:'C-0412', masse:'62 kg', pieces:{'P-2031, P-2032 Platine acier 600 × 400','P-2035 Lot de visserie M16'}},
+                         {reference:'C-0413', masse:'70 kg', pieces:{'P-2036 Bride acier Ø 400'}}
+                     }
+                 } },
+                 bonsDeLivraison=${ {tournees:tournees, bons:bons, bonSelectionne:bonSelectionne, tourneeSelectionnee:'2026-10-01'} }">
+        <th:block th:replace="~{feature/bonDeLivraison/bonDeLivraison :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="completeCode">&lt;!-- Feature entière : app.html l'insère sous le header quand le contrôleur renvoie "app" avec
+     feature = "feature/bonDeLivraison/bonDeLivraison" et bonsDeLivraison = BonsDeLivraisonVue --&gt;
+&lt;th:block th:replace="~{feature/bonDeLivraison/bonDeLivraison :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+<th:block th:fragment="sansSelection">
+    <div class="librairie__feature"
+         th:with="tournees=${ {
+                     {valeur:'2026-10-01', libelle:'Jeudi 1 octobre 2026 (en cours)'}
+                 } },
+                 bons=${ {
+                     {arret:1, client:'Garage Fabre PL', reference:'BL-20261001-01', heure:'09:12', etat:'Conforme', etatTon:'succes', url:null, miseEnAvant:false},
+                     {arret:2, client:'Métallerie Cause', reference:'BL-20261001-02', heure:'09:41', etat:'Avec réserves', etatTon:'attention', url:null, miseEnAvant:false}
+                 } },
+                 bonsDeLivraison=${ {tournees:tournees, bons:bons, bonSelectionne:null, tourneeSelectionnee:'2026-10-01'} }">
+        <th:block th:replace="~{feature/bonDeLivraison/bonDeLivraison :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="sansSelectionCode">&lt;!-- bonSelectionne null : le panneau de détail n'est pas rendu, seule la liste reste --&gt;
+&lt;th:block th:replace="~{feature/bonDeLivraison/bonDeLivraison :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+</body>
+</html>

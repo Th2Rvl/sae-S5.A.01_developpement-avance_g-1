@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Chiffre clé d'un résumé (maquette A9 : « 72,1 km / distance totale », « 7 / arrêts »…) : valeur en grand, libellé dessous.
+  Paramètres nommés :
+    valeurStat   : valeur affichée, ex. '72,1 km'
+    libelleStat  : libellé sous la valeur, ex. 'distance totale'
+    texteStat    : true = valeur textuelle (ex. « Approchée »), affichée plus petite qu'un nombre
+  Les statistiques se rangent dans un <dl class="statistiques"> (grille de colonnes égales).
+  Usage :
+    <dl class="statistiques">
+        <div th:replace="~{component/utils/statistique/statistique :: statistique(valeurStat='72,1 km', libelleStat='distance totale')}"></div>
+    </dl>
+-->
+<div th:fragment="statistique" th:class="'statistique' + (${texteStat} ? ' statistique--texte' : '')">
+    <dt class="statistique__libelle" th:text="${libelleStat}">distance totale</dt>
+    <dd class="statistique__valeur" th:text="${valeurStat}">72,1 km</dd>
+</div>
+</body>
+</html>

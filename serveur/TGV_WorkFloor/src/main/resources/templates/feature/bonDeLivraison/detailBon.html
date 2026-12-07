@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Détail d'un bon de livraison.
+  Paramètre :
+    bon : BonDeLivraisonDetailVue
+          (reference, etat, etatTon, client, adresse,
+           recuPar, valideA, chauffeur, reserves, colis)
+          colis : liste de ColisRemisVue (reference, masse, pieces)
+          pieces : liste de libellés déjà composés (« P-2031, P-2032 Platine acier 600 × 400 »)
+  Le panneau réutilise les composants existants : carte, reference, badge, titre,
+  label, bandeauInterruption et bouton. Seuls la mise en page et les listes de colis
+  sont propres à la feature (static/css/feature/bonDeLivraison.css).
+  Usage :
+    <section th:replace="~{feature/bonDeLivraison/detailBon :: detailBon(${bon})}"></section>
+-->
+<section th:fragment="detailBon(bon)" class="carte detail-bon" aria-label="Détail du bon de livraison">
+
+    <!-- Référence du bon et état -->
+    <div class="detail-bon__entete">
+        <span th:replace="~{component/utils/reference/reference :: reference(texte=${bon.reference}, classes='detail-bon__reference')}"></span>
+        <span th:replace="~{component/utils/badge/badge :: badge(libelle=${bon.etat}, ton=${bon.etatTon})}"></span>
+    </div>
+
+    <!-- Client et adresse de livraison -->
+    <div th:replace="~{component/utils/titre/titre :: titre(texte=${bon.client}, niveau=3, sousTitre=${bon.adresse}, classes='detail-bon__client')}"></div>
+
+    <hr class="detail-bon__separateur">
+
+    <!-- Traçabilité de la livraison -->
+    <div class="detail-bon__infos">
+        <div class="detail-bon__info">
+            <span th:replace="~{component/utils/label/label :: label(libelle='Reçu par', filtre=true)}"></span>
+            <span class="detail-bon__valeur" th:text="${bon.recuPar}">M. Causse</span>
+        </div>
+        <div class="detail-bon__info">
+            <span th:replace="~{component/utils/label/label :: label(libelle='Validé à', filtre=true)}"></span>
+            <span class="detail-bon__valeur" th:text="${bon.valideA}">09:41</span>
+        </div>
+        <div class="detail-bon__info">
+            <span th:replace="~{component/utils/label/label :: label(libelle='Chauffeur', filtre=true)}"></span>
+            <span class="detail-bon__valeur" th:text="${bon.chauffeur}">chauffeur01</span>
+        </div>
+    </div>
+
+    <hr class="detail-bon__separateur">
+
+    <!-- Réserves éventuelles : le trait ne s'affiche que si la section existe -->
+    <th:block th:if="${!#strings.isEmpty(bon.reserves)}">
+        <span th:replace="~{component/utils/label/label :: label(libelle='Réserves', classes='detail-bon__intertitre')}"></span>
+        <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(message=${bon.reserves}, type='avertissement', classes='detail-bon__reserve')}"></div>
+        <hr class="detail-bon__separateur">
+    </th:block>
+
+    <!-- Colis remis et pièces qu'ils contiennent -->
+    <span th:replace="~{component/utils/label/label :: label(libelle=|Colis remis (${#lists.size(bon.colis)})|, classes='detail-bon__intertitre')}"></span>
+
+    <ul class="detail-bon__colis" th:if="${!#lists.isEmpty(bon.colis)}">
+        <li class="detail-bon__colis-item" th:each="colis : ${bon.colis}">
+            <p class="detail-bon__colis-entete">
+                <span th:replace="~{component/utils/reference/reference :: reference(texte=${colis.reference}, classes='detail-bon__colis-reference')}"></span>
+                <span class="detail-bon__colis-masse" th:text="|· ${colis.masse}|">· 62 kg</span>
+            </p>
+            <p class="detail-bon__colis-pieces" th:text="${#strings.listJoin(colis.pieces, ' · ')}">P-2031, P-2032 Platine acier 600 × 400</p>
+        </li>
+    </ul>
+    <p class="detail-bon__vide" th:if="${#lists.isEmpty(bon.colis)}">Aucun colis remis.</p>
+
+    <div class="detail-bon__pied">
+        <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Imprimer le bon', variante='contour', icone='imprimer', classes='detail-bon__imprimer')}"></button>
+    </div>
+</section>
+</body>
+</html>

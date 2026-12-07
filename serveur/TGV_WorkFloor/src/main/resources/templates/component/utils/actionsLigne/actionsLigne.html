@@ -4,16 +4,31 @@
 <!--
   Actions d'une ligne de liste : « Modifier » et « Supprimer » (rouge).
   Paramètres nommés :
-    urlModifier, urlSupprimer : pages de modification et de confirmation de suppression
-    verrouille                : true = actions grisées et inactives (ex. pièce sur une commande non livrée)
-    raisonVerrou              : explication affichée au survol des actions grisées
+    urlModifier       : page de modification
+    urlSupprimer      : page de confirmation de suppression ; avec modaleSupprimer, URL du POST de suppression
+    modaleSupprimer   : id d'une modale de confirmation (composant modaleConfirmation) présente dans la page ;
+                        « Supprimer » devient un bouton qui l'ouvre au lieu d'un lien vers une page
+    titreSuppression  : titre écrit dans la modale, ex. 'Supprimer « Scierie Marty » ?'
+    raisonNonSupprimable : si renseignée, seul « Supprimer » est grisé, avec cette explication au survol
+                           (ex. « 2 commandes lui sont rattachées »)
+    verrouille        : true = les deux actions grisées et inactives (ex. pièce sur une commande non livrée)
+    raisonVerrou      : explication affichée au survol des actions grisées
   À placer dans une cellule <td class="tableau__actions">.
-  Usage : <span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier='/atelier/clients/8', urlSupprimer='/atelier/clients/8/supprimer')}"></span>
+  Usage : <span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier='/atelier/clients/8', urlSupprimer='/atelier/clients/8/supprimer', modaleSupprimer='modale-suppression-client', titreSuppression='Supprimer « Scierie Marty » ?')}"></span>
 -->
 <span th:fragment="actionsLigne" class="actions-ligne">
     <th:block th:unless="${verrouille}">
         <a th:replace="~{component/utils/lien/lien :: lien(libelle='Modifier', url=${urlModifier})}"></a>
-        <a th:replace="~{component/utils/lien/lien :: lien(libelle='Supprimer', url=${urlSupprimer}, ton='danger')}"></a>
+        <th:block th:if="${raisonNonSupprimable == null}">
+            <th:block th:if="${modaleSupprimer == null}">
+                <a th:replace="~{component/utils/lien/lien :: lien(libelle='Supprimer', url=${urlSupprimer}, ton='danger')}"></a>
+            </th:block>
+            <button th:if="${modaleSupprimer != null}" type="button" class="lien lien--danger actions-ligne__bouton"
+                    th:attr="data-modale-ouvrir=${modaleSupprimer}, data-modale-action=@{${urlSupprimer}}, data-modale-titre=${titreSuppression}"
+                    aria-haspopup="dialog">Supprimer</button>
+        </th:block>
+        <span th:if="${raisonNonSupprimable != null}" class="actions-ligne__desactive" aria-disabled="true"
+              th:title="${raisonNonSupprimable}">Supprimer</span>
     </th:block>
     <th:block th:if="${verrouille}">
         <span class="actions-ligne__desactive" aria-disabled="true" th:title="${raisonVerrou}">Modifier</span>

@@ -1,0 +1,50 @@
+/* Page d'erreur 404 (templates/error/404.html) : même carte que la page de connexion */
+.erreur {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+}
+
+.erreur__carte {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 400px;
+    padding: 32px;
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.14), 0 1px 3px rgba(16, 24, 40, 0.08);
+}
+
+/* Petit libellé au-dessus du titre, couleur d'accent T.G.V */
+.erreur__code {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 18px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--tgv-orange);
+}
+
+.erreur__entete {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.erreur__titre {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 36px;
+}
+
+.erreur__sous-titre {
+    margin: 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--texte-secondaire);
+}

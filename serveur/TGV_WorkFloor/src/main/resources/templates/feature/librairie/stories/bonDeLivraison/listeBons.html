@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant liste des bons (feature/bonDeLivraison/listeBons.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+  Les données sont des maps qui imitent les records de BonDeLivraisonVue (mêmes noms de champs).
+  Toutes les clés lues par ligneBon doivent être présentes : url et miseEnAvant aussi.
+-->
+
+<th:block th:fragment="complete">
+    <div style="width: 556px"
+         th:with="bons=${ {
+             {arret:1, client:'Garage Fabre PL', reference:'BL-20261001-01', heure:'09:12', etat:'Conforme', etatTon:'succes', url:null, miseEnAvant:false},
+             {arret:2, client:'Métallerie Causse', reference:'BL-20261001-02', heure:'09:41', etat:'Avec réserves', etatTon:'attention', url:null, miseEnAvant:true},
+             {arret:3, client:'Hydro Aveyron', reference:'BL-20261001-03', heure:'10:05', etat:'Conforme', etatTon:'succes', url:null, miseEnAvant:false},
+             {arret:4, client:'Bâti-Rouergue', reference:null, heure:null, etat:'À livrer', etatTon:'info', url:null, miseEnAvant:false},
+             {arret:5, client:'Scierie Marty', reference:null, heure:null, etat:'À livrer', etatTon:'info', url:null, miseEnAvant:false},
+             {arret:6, client:'Ateliers du Lévézou', reference:null, heure:null, etat:'À livrer', etatTon:'info', url:null, miseEnAvant:false},
+             {arret:7, client:'SARL Vabre Agri', reference:null, heure:null, etat:'À livrer', etatTon:'info', url:null, miseEnAvant:false}
+         } }">
+        <section th:replace="~{feature/bonDeLivraison/listeBons :: listeBons(${bons})}"></section>
+    </div>
+</th:block>
+<code th:fragment="completeCode">&lt;!-- bons : liste de BonDeLivraisonVue --&gt;
+&lt;section th:replace="~{feature/bonDeLivraison/listeBons :: listeBons(${bons})}"&gt;&lt;/section&gt;</code>
+
+<th:block th:fragment="sansMiseEnAvant">
+    <div style="width: 556px"
+         th:with="bons=${ {
+             {arret:1, client:'Garage Fabre PL', reference:'BL-20261001-01', heure:'09:12', etat:'Conforme', etatTon:'succes', url:null, miseEnAvant:false},
+             {arret:2, client:'Métallerie Causse', reference:'BL-20261001-02', heure:'09:41', etat:'Avec réserves', etatTon:'attention', url:null, miseEnAvant:false},
+             {arret:3, client:'Hydro Aveyron', reference:'BL-20261001-03', heure:'10:05', etat:'Conforme', etatTon:'succes', url:null, miseEnAvant:false}
+         } }">
+        <section th:replace="~{feature/bonDeLivraison/listeBons :: listeBons(${bons})}"></section>
+    </div>
+</th:block>
+<code th:fragment="sansMiseEnAvantCode">&lt;!-- aucune ligne avec miseEnAvant: true --&gt;
+&lt;section th:replace="~{feature/bonDeLivraison/listeBons :: listeBons(${bons})}"&gt;&lt;/section&gt;</code>
+
+<th:block th:fragment="vide">
+    <div style="width: 556px" th:with="bons=${ {}}">
+        <section th:replace="~{feature/bonDeLivraison/listeBons :: listeBons(${bons})}"></section>
+    </div>
+</th:block>
+<code th:fragment="videCode">&lt;!-- bons vide : la ligne « Aucun bon de livraison. » est affichée --&gt;
+&lt;section th:replace="~{feature/bonDeLivraison/listeBons :: listeBons(${bons})}"&gt;&lt;/section&gt;</code>
+
+</body>
+</html>

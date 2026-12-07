@@ -72,7 +72,8 @@ public class SecurityConfig {
                 // loginPage fixe aussi l'URL du POST (/connexion) et l'échec (/connexion?error)
                 .formLogin(form -> form
                         .loginPage("/connexion")
-                        .defaultSuccessUrl("/atelier")
+                        // true : toujours /atelier après le login, même si une autre page avait été demandée
+                        .defaultSuccessUrl("/atelier", true)
                 )
                 // Case "Rester connecté sur ce poste" (champ remember-me du formulaire)
                 .rememberMe(rememberMe -> rememberMe.userDetailsService(utilisateurDetailsService))
