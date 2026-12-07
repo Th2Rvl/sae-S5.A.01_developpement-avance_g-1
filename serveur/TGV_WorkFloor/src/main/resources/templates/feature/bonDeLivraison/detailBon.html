@@ -46,13 +46,12 @@
 
     <hr class="detail-bon__separateur">
 
-    <!-- Réserves éventuelles -->
+    <!-- Réserves éventuelles : le trait ne s'affiche que si la section existe -->
     <th:block th:if="${!#strings.isEmpty(bon.reserves)}">
         <span th:replace="~{component/utils/label/label :: label(libelle='Réserves', classes='detail-bon__intertitre')}"></span>
         <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(message=${bon.reserves}, type='avertissement', classes='detail-bon__reserve')}"></div>
+        <hr class="detail-bon__separateur">
     </th:block>
-
-    <hr class="detail-bon__separateur">
 
     <!-- Colis remis et pièces qu'ils contiennent -->
     <span th:replace="~{component/utils/label/label :: label(libelle=|Colis remis (${#lists.size(bon.colis)})|, classes='detail-bon__intertitre')}"></span>
@@ -69,7 +68,7 @@
     <p class="detail-bon__vide" th:if="${#lists.isEmpty(bon.colis)}">Aucun colis remis.</p>
 
     <div class="detail-bon__pied">
-        <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Imprimer le bon', variante='contour', icone='imprimer')}"></button>
+        <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Imprimer le bon', variante='contour', icone='imprimer', classes='detail-bon__imprimer')}"></button>
     </div>
 </section>
 </body>
