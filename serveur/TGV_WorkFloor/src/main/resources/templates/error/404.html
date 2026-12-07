@@ -1,12 +1,28 @@
 <!DOCTYPE html>
+<!-- Page 404 (adresse inexistante). Page complète, sans le layout app.html : elle doit s'afficher
+     même sans données de page. Même mise en page que la connexion : navbar à gauche, carte centrée. -->
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Page introuvable - T.G.V</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page introuvable · T.G.V Atelier</title>
+    <link rel="stylesheet" th:href="@{/css/base.css}">
+    <th:block th:replace="~{component/navbar/navbar :: styles}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/bouton.css}">
+    <link rel="stylesheet" th:href="@{/css/erreur.css}">
 </head>
-<body>
-<h1>Page introuvable</h1>
-<p>L'adresse demandée n'existe pas.</p>
-<a th:href="@{/}">Retour au tableau de bord</a>
+<body class="page">
+    <aside th:replace="~{component/navbar/navbar :: navbar(null, null, true)}"></aside>
+
+    <main class="page__contenu erreur">
+        <section class="erreur__carte" aria-labelledby="erreur-titre">
+            <p class="erreur__code">Erreur 404</p>
+            <header class="erreur__entete">
+                <h1 id="erreur-titre" class="erreur__titre">Page introuvable</h1>
+                <p class="erreur__sous-titre">L'adresse demandée n'existe pas ou a été déplacée.</p>
+            </header>
+            <a th:replace="~{component/utils/button/bouton :: bouton(libelle='Retour au tableau de bord', url='/atelier', pleineLargeur=true)}"></a>
+        </section>
+    </main>
 </body>
 </html>
