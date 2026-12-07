@@ -9,7 +9,7 @@
     contour       : true = raccourci pour variante='contour' (rétrocompatibilité)
     taille        : null (40px) | 'petit' (36px) | 'grand' (44px, texte 15px)
     pleineLargeur : true = occupe toute la largeur du conteneur
-    icone         : 'plus' = icône « + » de la maquette ; tout autre texte est affiché tel quel
+    icone         : 'plus' ou 'imprimer' = icônes de la maquette ; tout autre texte est affiché tel quel
     url           : si fourni, rendu en lien <a> avec l'apparence d'un bouton
                     (navigation, ex. « Voir la boucle sur la carte »)
     couleur, rayon: surcharge de la couleur principale et de l'arrondi
@@ -51,7 +51,13 @@
              stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false">
             <path d="M9 3.75V14.25M3.75 9H14.25"/>
         </svg>
-        <span th:unless="${icone == 'plus'}" class="btn__icone" th:text="${icone}" aria-hidden="true"></span>
+        <svg th:if="${icone == 'imprimer'}" class="btn__icone" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
+             stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M6.25 7.5V3.33333H13.75V7.5"/>
+            <path d="M13.75 14.1667H15.8333C16.7538 14.1667 17.5 13.4205 17.5 12.5V9.16667C17.5 8.24619 16.7538 7.5 15.8333 7.5H4.16667C3.24619 7.5 2.5 8.24619 2.5 9.16667V12.5C2.5 13.4205 3.24619 14.1667 4.16667 14.1667H6.25"/>
+            <path d="M6.25 11.6667H13.75V16.6667H6.25V11.6667Z"/>
+        </svg>
+        <span th:unless="${icone == 'plus' or icone == 'imprimer'}" class="btn__icone" th:text="${icone}" aria-hidden="true"></span>
     </th:block>
     <span th:text="${libelle}">Valider</span>
 </th:block>

@@ -1,0 +1,310 @@
+/* Feature Bon de livraison (templates/feature/bonDeLivraison/) : mise en page et composants propres à la page */
+
+/* ---------- Liste des bons (listeBons.html, ligneBon.html) ---------- */
+.liste-bons {
+    width: 100%;
+}
+
+.tableau-bons {
+    table-layout: fixed;
+}
+
+.tableau-bons th {
+    height: 39px;
+    padding: 0 20px;
+}
+
+.tableau-bons td {
+    height: 61px;
+    padding: 0 20px;
+}
+
+/* Colonne « Arrêt » : 20px de marge + pastille de 28px, puis la colonne « Client » */
+.tableau-bons th:first-child,
+.tableau-bons td:first-child {
+    width: 74px;
+    padding-right: 0;
+}
+
+.tableau-bons th:nth-child(2),
+.tableau-bons td:nth-child(2) {
+    padding-left: 0;
+}
+
+/* Colonne « Heure » : alignée sur le début de la colonne, sans marge interne */
+.tableau-bons th:nth-child(3),
+.tableau-bons td:nth-child(3) {
+    width: 68px;
+    padding-left: 0;
+}
+
+/* Colonne « État » : le badge commence au même x que l'en-tête */
+.tableau-bons th:nth-child(4),
+.tableau-bons td:nth-child(4) {
+    width: 140px;
+    padding-left: 0;
+}
+
+.liste-bons__vide {
+    height: 120px;
+}
+
+.bon-ligne {
+    transition: background-color .15s ease;
+}
+
+.bon-ligne:hover,
+.bon-ligne--miseEnAvant {
+    background: #E3EDF9;
+}
+
+/* ---------- Pastille du numéro d'arrêt ---------- */
+.bon-ligne__numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--tgv-bleu, #1E3A5F);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1;
+}
+
+/* ---------- Client et référence ---------- */
+.bon-ligne__client {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.bon-ligne__nom {
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--texte, #1A1F24);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bon-ligne__lien {
+    text-decoration: none;
+}
+
+.bon-ligne__lien:hover {
+    text-decoration: underline;
+}
+
+.bon-ligne__lien:focus-visible {
+    outline: 2px solid var(--tgv-orange-vif, #F28C28);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Référence du bon : composant « reference », réduit à la densité du tableau */
+.bon-ligne__reference {
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    color: var(--tgv-bleu, #1E3A5F);
+    text-overflow: ellipsis;
+}
+
+/* Bon pas encore établi : même place que la référence, en gris */
+.bon-ligne__reference-absente {
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--texte-secondaire, #56606B);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ---------- Heure ---------- */
+.bon-ligne__heure {
+    color: var(--texte, #1A1F24);
+    font-variant-numeric: tabular-nums;
+}
+
+.bon-ligne__heure--vide {
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* ---------- Page Bons de livraison (bonDeLivraison.html) ---------- */
+.bons-de-livraison {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px;
+}
+
+/* Titre à gauche, filtre de tournée à droite ; le titre reste calé en haut comme les autres pages,
+   le formulaire descend jusqu'au bas de la ligne */
+.bons-de-livraison__entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.bons-de-livraison__filtre {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin: 0;
+}
+
+.bons-de-livraison__select {
+    width: 260px;
+}
+
+/* Liste des bons à gauche, détail du bon sélectionné à droite (556 px chacune) */
+.bons-de-livraison__contenu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1100px) {
+    .bons-de-livraison__contenu {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Aucun bon sélectionné : la liste occupe toute la largeur */
+.bons-de-livraison__contenu--sansDetail {
+    grid-template-columns: 1fr;
+}
+
+/* ---------- Détail d'un bon (detailBon.html) ---------- */
+.detail-bon {
+    padding: 20px;
+}
+
+.detail-bon__entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+/* Référence en tête de panneau : même échelle que le nom du client */
+.detail-bon__reference {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+    color: var(--tgv-bleu, #1E3A5F);
+}
+
+/* Le composant titre garde la sémantique <h3>, la taille suit la densité du panneau */
+.detail-bon__client .titre__texte {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.detail-bon__client .titre__sous-titre {
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.detail-bon__separateur {
+    margin: 16px 0;
+    border: 0;
+    border-top: 1px solid var(--separateur, #DCE1E8);
+}
+
+/* Traçabilité : trois colonnes « Reçu par / Validé à / Chauffeur » */
+.detail-bon__infos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.detail-bon__info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.detail-bon__valeur {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--texte, #1A1F24);
+}
+
+/* Intertitres « Réserves » et « Colis remis (n) » : composant label resserré */
+.detail-bon__intertitre {
+    margin: 0 0 8px;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+/* Bandeau d'avertissement posé dans la carte : mêmes teintes, angles arrondis */
+.detail-bon__reserve {
+    border-radius: 8px;
+}
+
+/* Le titre des colis respire après le bloc des réserves */
+.detail-bon__reserve + .detail-bon__intertitre {
+    margin-top: 20px;
+}
+
+.detail-bon__colis {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.detail-bon__colis-item + .detail-bon__colis-item {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--separateur, #DCE1E8);
+}
+
+.detail-bon__colis-entete {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0;
+}
+
+.detail-bon__colis-reference {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--tgv-bleu, #1E3A5F);
+}
+
+.detail-bon__colis-masse {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--texte, #1A1F24);
+}
+
+.detail-bon__colis-pieces {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.detail-bon__vide {
+    margin: 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.detail-bon__pied {
+    margin-top: 20px;
+}
