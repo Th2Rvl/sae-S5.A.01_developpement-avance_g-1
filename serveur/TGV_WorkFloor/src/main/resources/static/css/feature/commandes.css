@@ -1,28 +1,14 @@
 /* Feature Commandes (templates/feature/commandes/) : mise en page et composants propres aux deux pages
    « Liste des commandes » (commandes.html) et « Commande et ses pièces » (commande.html) */
 
-.commandes,
-.commande {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    padding: 32px;
-}
-
-/* ---------- Bandeau de titre, commun aux deux pages (commandes.html, commande.html) ----------
-   Liste : titre + bouton « Nouvelle commande » (le bouton passe à droite).
-   Détail : titre + référence + badge d'état. */
-.commandes__entete {
+/* ---------- Bandeau de titre du détail : titre + référence + badge d'état (commande.html) ---------- */
+.commande__entete {
     display: flex;
     align-items: center;
     gap: 16px;
 }
 
-.commandes__entete .btn {
-    margin-left: auto;
-}
-
-.commandes__reference {
+.commande__reference {
     font-size: 28px;
     line-height: 40px;
 }
@@ -45,30 +31,9 @@
     width: 200px;
 }
 
-/* ---------- Tableau des commandes (tableauCommandes.html, ligneCommande.html) ---------- */
-.tableau-commandes .tableau th:nth-child(1) { width: 130px; }
-.tableau-commandes .tableau th:nth-child(3) { width: 170px; }
-.tableau-commandes .tableau th:nth-child(4) { width: 170px; }
-.tableau-commandes .tableau th:nth-child(5) { width: 110px; }
-.tableau-commandes .tableau th:nth-child(6) { width: 150px; }
-.tableau-commandes .tableau th:nth-child(7) { width: 100px; }
-
-/* ---------- Pied de tableau (piedTableau.html) ---------- */
-.pied-tableau {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-height: 40px;
-    padding: 8px 20px;
-    font-size: 13px;
-    color: var(--texte-secondaire, #56606B);
-    border-top: 1px solid var(--separateur, #DCE1E8);
-}
-
-.pied-tableau__pagination {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+/* ---------- Tableau des commandes : le nom du client reste sur une ligne ---------- */
+.tableau-commandes td:nth-child(2) {
+    white-space: nowrap;
 }
 
 /* ---------- Détail : formulaire à gauche, pièces à droite (commande.html) ---------- */

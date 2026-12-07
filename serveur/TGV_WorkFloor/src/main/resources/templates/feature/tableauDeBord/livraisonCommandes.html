@@ -19,7 +19,7 @@
         </thead>
         <tbody>
             <th:block th:each="commande : ${livraison.commandes}">
-                <tr th:replace="~{feature/tableauDeBord/ligneCommande :: ligneCommande(${commande})}"></tr>
+                <tr th:replace="~{component/utils/tableauCommandes/ligneCommande :: ligneCommande(${commande}, false)}"></tr>
             </th:block>
             <tr th:if="${#lists.isEmpty(livraison.commandes)}">
                 <td colspan="4" class="tableau__vide">Aucune commande pour cette livraison.</td>

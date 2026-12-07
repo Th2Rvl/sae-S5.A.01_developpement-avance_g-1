@@ -64,7 +64,7 @@
     }
 }
 
-/* ---------- Livraison du jeudi (livraisonCommandes.html, ligneCommande.html) ---------- */
+/* ---------- Livraison du jeudi (livraisonCommandes.html, composant tableauCommandes) ---------- */
 .livraison-commandes .tableau th:nth-child(1) { width: 126px; }
 .livraison-commandes .tableau th:nth-child(2) { width: 190px; }
 .livraison-commandes .tableau th:nth-child(3) { width: 190px; }

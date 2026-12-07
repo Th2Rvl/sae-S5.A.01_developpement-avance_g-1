@@ -21,9 +21,14 @@
   Chaque groupe est une variable à part (groupeUtils, groupeClients…), rassemblées ensuite dans « catalogue » :
   Spring refuse une expression SpEL de plus de 10 000 caractères, ce que le catalogue entier dépassait.
   Si un groupe approche cette limite, le couper en deux variables.
+
+  Une variable par groupe : une expression SpEL est limitée à 10 000 caractères. Un nouveau groupe
+  a sa propre variable, à ajouter aussi à la liste « catalogue ».
 -->
 <section th:fragment="contenu" class="librairie"
-         th:with="groupeUtils=${ {id:'utils', nom:'Utils', chemin:'component/utils', composants:{
+         th:with="
+             groupeUtils=${
+             {id:'utils', nom:'Utils', chemin:'component/utils', composants:{
                  {id:'actionsLigne', nom:'Actions d’une ligne', variantes:{
                      {id:'actives', nom:'Modifier et Supprimer'},
                      {id:'verrouillees', nom:'Verrouillées'}
@@ -146,25 +151,24 @@
                      {id:'petit', nom:'Petit titre'},
                      {id:'sansSousTitre', nom:'Sans sous-titre'}
                  }}
-             }} },
-                  groupeBouclesDeLivraison=${ {id:'bouclesDeLivraison', nom:'Boucles de livraison', chemin:'feature/bouclesDeLivraison', composants:{
+             }}
+             },
+             groupeClients=${
+             {id:'clients', nom:'Clients', chemin:'feature/clients', composants:{
                  {id:'feature', nom:'Feature complète', variantes:{
                      {id:'page', nom:'Boucle en cours (A9)'}
                  }},
                  {id:'detailBoucle', nom:'Boucle choisie', variantes:{
                      {id:'enCours', nom:'Résumé, carte et arrêts'}
                  }},
-                 {id:'elementBoucle', nom:'Boucle de la liste', variantes:{
-                     {id:'active', nom:'Affichée (encadrée)'},
-                     {id:'terminee', nom:'Terminée'},
-                     {id:'manuelle', nom:'Saisie manuelle'}
-                 }},
-                 {id:'ligneArret', nom:'Ligne d’arrêt', variantes:{
-                     {id:'arret', nom:'Arrêt'},
-                     {id:'retour', nom:'Retour à l’atelier'}
+                 {id:'ligneClient', nom:'Ligne de client', variantes:{
+                     {id:'simple', nom:'Avec commandes'},
+                     {id:'sansCommande', nom:'Sans commande'}
                  }}
-             }} },
-                  groupeCatalogue=${ {id:'catalogue', nom:'Catalogue des pièces', chemin:'feature/catalogue', composants:{
+             }}
+             },
+             groupeCatalogue=${
+             {id:'catalogue', nom:'Catalogue des pièces', chemin:'feature/catalogue', composants:{
                  {id:'feature', nom:'Feature complète', variantes:{
                      {id:'liste', nom:'Liste (A10)'},
                      {id:'formulaire', nom:'Formulaire avec erreur'},
@@ -177,22 +181,10 @@
                      {id:'modifiable', nom:'Modifiable'},
                      {id:'verrouillee', nom:'Verrouillée (sur commande non livrée)'}
                  }}
-             }} },
-                  groupeClients=${ {id:'clients', nom:'Clients', chemin:'feature/clients', composants:{
-                 {id:'feature', nom:'Feature complète', variantes:{
-                     {id:'liste', nom:'Liste (A2)'},
-                     {id:'formulaire', nom:'Formulaire avec erreur (A3)'},
-                     {id:'suppression', nom:'Confirmation de suppression (A4)'}
-                 }},
-                 {id:'formulaireClient', nom:'Formulaire client', variantes:{
-                     {id:'erreur', nom:'Avec erreur de validation'}
-                 }},
-                 {id:'ligneClient', nom:'Ligne de client', variantes:{
-                     {id:'simple', nom:'Avec commandes'},
-                     {id:'sansCommande', nom:'Sans commande'}
-                 }}
-             }} },
-                  groupeTableauDeBord=${ {id:'tableauDeBord', nom:'Tableau de bord', chemin:'feature/tableauDeBord', composants:{
+             }}
+             },
+             groupeTableauDeBord=${
+             {id:'tableauDeBord', nom:'Tableau de bord', chemin:'feature/tableauDeBord', composants:{
                  {id:'feature', nom:'Feature complète', variantes:{
                      {id:'complete', nom:'Page avec données'},
                      {id:'sansTournee', nom:'Sans tournée en cours'}
@@ -217,26 +209,51 @@
                      {id:'simple', nom:'Avec bons reçus'},
                      {id:'sansBon', nom:'Sans bon reçu'}
                  }}
-             }} },
-                  catalogue=${ { groupeUtils, groupeBouclesDeLivraison, groupeCatalogue, groupeClients, groupeTableauDeBord } }">
+             }}
+             },
+             groupeCommandes=${
+             {id:'commandes', nom:'Commandes', chemin:'feature/commandes', composants:{
+                 {id:'commandes', nom:'Feature complète : liste', variantes:{
+                     {id:'liste', nom:'Avec commandes (A5)'},
+                     {id:'vide', nom:'Sans résultat'}
+                 }},
+                 {id:'commande', nom:'Feature complète : détail', variantes:{
+                     {id:'detail', nom:'Commande et ses pièces (A6)'},
+                     {id:'creation', nom:'Nouvelle commande'}
+                 }},
+                 {id:'filtresCommandes', nom:'Filtres des commandes', variantes:{
+                     {id:'vide', nom:'Vides'},
+                     {id:'remplis', nom:'Remplis'}
+                 }},
+                 {id:'formulaireCommande', nom:'Formulaire de commande', variantes:{
+                     {id:'modification', nom:'Modification'},
+                     {id:'creation', nom:'Création'}
+                 }},
+                 {id:'lignePiece', nom:'Ligne de pièce', variantes:{
+                     {id:'avecColis', nom:'Avec colis'},
+                     {id:'sansColis', nom:'Sans colis'}
+                 }},
+                 {id:'piecesCommande', nom:'Pièces de la commande', variantes:{
+                     {id:'avecPieces', nom:'Avec pièces'},
+                     {id:'vide', nom:'Sans pièce'}
+                 }}
+             }}
+             },
+             catalogue=${ {groupeUtils, groupeClients, groupeCatalogue, groupeTableauDeBord, groupeCommandes} }">
     <link rel="stylesheet" th:href="@{/css/librairie.css}">
     <!-- Feuilles des features présentées (les composants utils sont chargés par app.html) -->
     <link rel="stylesheet" th:href="@{/css/feature/tableauDeBord.css}">
     <link rel="stylesheet" th:href="@{/css/feature/clients.css}">
     <link rel="stylesheet" th:href="@{/css/feature/catalogue.css}">
-    <link rel="stylesheet" th:href="@{/css/feature/bouclesDeLivraison.css}">
-    <!-- Leaflet pour le composant carteItineraire (la page Boucles le charge elle-même) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
-    <script th:src="@{/js/component/utils/carteItineraire.js}"></script>
+    <link rel="stylesheet" th:href="@{/css/feature/commandes.css}">
 
     <nav th:replace="~{feature/librairie/librairieMenu :: librairieMenu(${catalogue})}"></nav>
 
     <div class="librairie__stories">
         <th:block th:each="groupe : ${catalogue}">
             <th:block th:each="composant : ${groupe['composants']}">
-                <th:block th:each="variante : ${composant['variantes']}">
-                    <article th:replace="~{feature/librairie/librairieStory :: librairieStory(${groupe}, ${composant}, ${variante})}"></article>
+                <th:block th:each="story : ${composant['variantes']}">
+                    <article th:replace="~{feature/librairie/librairieStory :: librairieStory(${groupe}, ${composant}, ${story})}"></article>
                 </th:block>
             </th:block>
         </th:block>

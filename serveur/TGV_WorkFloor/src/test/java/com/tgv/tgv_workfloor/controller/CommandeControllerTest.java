@@ -32,21 +32,21 @@ class CommandeControllerTest {
     private UtilisateurDetailsService utilisateurDetailsService;
 
     @Test
-    void afficherListe_sansFiltre_afficheLaPremierePageDeDixCommandes() throws Exception {
+    void afficherListe_sansFiltre_afficheLaPremierePageDeNeufCommandes() throws Exception {
         mockMvc.perform(get("/atelier/commandes"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("app"))
                 .andExpect(model().attribute("feature", "feature/commandes/commandes"))
                 .andExpect(content().string(containsString("CMD-0194")))
-                .andExpect(content().string(containsString("CMD-0185")))
-                .andExpect(content().string(not(containsString("CMD-0184"))))
+                .andExpect(content().string(containsString("CMD-0186")))
+                .andExpect(content().string(not(containsString("CMD-0185"))))
                 .andExpect(content().string(containsString("11 commandes")))
                 .andExpect(content().string(containsString("Page 1 sur 2")))
                 .andExpect(content().string(containsString("/atelier/commandes?page=2")));
     }
 
     @Test
-    void afficherListe_pageDeux_afficheLaDerniereCommandeEtLePrecedent() throws Exception {
+    void afficherListe_pageDeux_afficheLesDernieresCommandesEtLePrecedent() throws Exception {
         mockMvc.perform(get("/atelier/commandes").param("page", "2"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("CMD-0184")))
