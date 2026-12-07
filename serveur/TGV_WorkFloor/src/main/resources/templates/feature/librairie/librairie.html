@@ -21,9 +21,8 @@
   Chaque groupe est une variable à part (groupeUtils, groupeClients…), rassemblées ensuite dans « catalogue » :
   Spring refuse une expression SpEL de plus de 10 000 caractères, ce que le catalogue entier dépassait.
   Si un groupe approche cette limite, le couper en deux variables.
-
-  Une variable par groupe : une expression SpEL est limitée à 10 000 caractères. Un nouveau groupe
-  a sa propre variable, à ajouter aussi à la liste « catalogue ».
+  Un nouveau groupe a sa propre variable, à ajouter aussi à la liste « catalogue » (Utils d'abord,
+  puis les features par ordre alphabétique).
 -->
 <section th:fragment="contenu" class="librairie"
          th:with="
@@ -153,17 +152,22 @@
                  }}
              }}
              },
-             groupeClients=${
-             {id:'clients', nom:'Clients', chemin:'feature/clients', composants:{
+             groupeBouclesDeLivraison=${
+             {id:'bouclesDeLivraison', nom:'Boucles de livraison', chemin:'feature/bouclesDeLivraison', composants:{
                  {id:'feature', nom:'Feature complète', variantes:{
                      {id:'page', nom:'Boucle en cours (A9)'}
                  }},
                  {id:'detailBoucle', nom:'Boucle choisie', variantes:{
                      {id:'enCours', nom:'Résumé, carte et arrêts'}
                  }},
-                 {id:'ligneClient', nom:'Ligne de client', variantes:{
-                     {id:'simple', nom:'Avec commandes'},
-                     {id:'sansCommande', nom:'Sans commande'}
+                 {id:'elementBoucle', nom:'Boucle de la liste', variantes:{
+                     {id:'active', nom:'Affichée (encadrée)'},
+                     {id:'terminee', nom:'Terminée'},
+                     {id:'manuelle', nom:'Saisie manuelle'}
+                 }},
+                 {id:'ligneArret', nom:'Ligne d’arrêt', variantes:{
+                     {id:'arret', nom:'Arrêt'},
+                     {id:'retour', nom:'Retour à l’atelier'}
                  }}
              }}
              },
@@ -183,31 +187,19 @@
                  }}
              }}
              },
-             groupeTableauDeBord=${
-             {id:'tableauDeBord', nom:'Tableau de bord', chemin:'feature/tableauDeBord', composants:{
+             groupeClients=${
+             {id:'clients', nom:'Clients', chemin:'feature/clients', composants:{
                  {id:'feature', nom:'Feature complète', variantes:{
-                     {id:'complete', nom:'Page avec données'},
-                     {id:'sansTournee', nom:'Sans tournée en cours'}
+                     {id:'liste', nom:'Liste (A2)'},
+                     {id:'formulaire', nom:'Formulaire avec erreur (A3)'},
+                     {id:'suppression', nom:'Confirmation de suppression (A4)'}
                  }},
-                 {id:'bonRecu', nom:'Bon reçu', variantes:{
-                     {id:'conforme', nom:'Conforme'},
-                     {id:'reserves', nom:'Avec réserves'}
+                 {id:'formulaireClient', nom:'Formulaire client', variantes:{
+                     {id:'erreur', nom:'Avec erreur de validation'}
                  }},
-                 {id:'kpi', nom:'KPI', variantes:{
-                     {id:'simple', nom:'Indicateur'},
-                     {id:'rangee', nom:'Rangée de 4 indicateurs'}
-                 }},
-                 {id:'ligneCommande', nom:'Ligne de commande', variantes:{
-                     {id:'enPreparation', nom:'En préparation'},
-                     {id:'prete', nom:'Prête'}
-                 }},
-                 {id:'livraisonCommandes', nom:'Livraison (commandes)', variantes:{
+                 {id:'ligneClient', nom:'Ligne de client', variantes:{
                      {id:'simple', nom:'Avec commandes'},
-                     {id:'vide', nom:'Sans commande'}
-                 }},
-                 {id:'tourneeEnCours', nom:'Tournée en cours', variantes:{
-                     {id:'simple', nom:'Avec bons reçus'},
-                     {id:'sansBon', nom:'Sans bon reçu'}
+                     {id:'sansCommande', nom:'Sans commande'}
                  }}
              }}
              },
@@ -239,13 +231,46 @@
                  }}
              }}
              },
-             catalogue=${ {groupeUtils, groupeClients, groupeCatalogue, groupeTableauDeBord, groupeCommandes} }">
+             groupeTableauDeBord=${
+             {id:'tableauDeBord', nom:'Tableau de bord', chemin:'feature/tableauDeBord', composants:{
+                 {id:'feature', nom:'Feature complète', variantes:{
+                     {id:'complete', nom:'Page avec données'},
+                     {id:'sansTournee', nom:'Sans tournée en cours'}
+                 }},
+                 {id:'bonRecu', nom:'Bon reçu', variantes:{
+                     {id:'conforme', nom:'Conforme'},
+                     {id:'reserves', nom:'Avec réserves'}
+                 }},
+                 {id:'kpi', nom:'KPI', variantes:{
+                     {id:'simple', nom:'Indicateur'},
+                     {id:'rangee', nom:'Rangée de 4 indicateurs'}
+                 }},
+                 {id:'ligneCommande', nom:'Ligne de commande', variantes:{
+                     {id:'enPreparation', nom:'En préparation'},
+                     {id:'prete', nom:'Prête'}
+                 }},
+                 {id:'livraisonCommandes', nom:'Livraison (commandes)', variantes:{
+                     {id:'simple', nom:'Avec commandes'},
+                     {id:'vide', nom:'Sans commande'}
+                 }},
+                 {id:'tourneeEnCours', nom:'Tournée en cours', variantes:{
+                     {id:'simple', nom:'Avec bons reçus'},
+                     {id:'sansBon', nom:'Sans bon reçu'}
+                 }}
+             }}
+             },
+             catalogue=${ {groupeUtils, groupeBouclesDeLivraison, groupeCatalogue, groupeClients, groupeCommandes, groupeTableauDeBord} }">
     <link rel="stylesheet" th:href="@{/css/librairie.css}">
     <!-- Feuilles des features présentées (les composants utils sont chargés par app.html) -->
     <link rel="stylesheet" th:href="@{/css/feature/tableauDeBord.css}">
     <link rel="stylesheet" th:href="@{/css/feature/clients.css}">
     <link rel="stylesheet" th:href="@{/css/feature/catalogue.css}">
     <link rel="stylesheet" th:href="@{/css/feature/commandes.css}">
+    <link rel="stylesheet" th:href="@{/css/feature/bouclesDeLivraison.css}">
+    <!-- Leaflet pour le composant carteItineraire (la page Boucles le charge elle-même) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
+    <script th:src="@{/js/component/utils/carteItineraire.js}"></script>
 
     <nav th:replace="~{feature/librairie/librairieMenu :: librairieMenu(${catalogue})}"></nav>
 
