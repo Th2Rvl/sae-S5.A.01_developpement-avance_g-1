@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant modale de confirmation (component/utils/modaleConfirmation/modaleConfirmation.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="ouverte">
+    <div style="width: 100%; display: flex; justify-content: center; padding: 24px; background: rgb(16 24 40 / .45); border-radius: 8px">
+        <dialog th:replace="~{component/utils/modaleConfirmation/modaleConfirmation :: modaleConfirmation(idModale='story-modale-ouverte', titreModale='Supprimer « Menuiserie Andrieu » ?', messageModale='Le client et son adresse de livraison seront supprimés. Les bons de livraison déjà établis restent dans l’historique. Cette action est définitive.', ouverteModale=true)}"></dialog>
+    </div>
+</th:block>
+<code th:fragment="ouverteCode">&lt;!-- une modale par page ; les boutons qui l'ouvrent y écrivent leur titre et l'URL du POST --&gt;
+&lt;dialog th:replace="~{component/utils/modaleConfirmation/modaleConfirmation :: modaleConfirmation(idModale='modale-suppression-client', titreModale='Supprimer ce client ?', messageModale='… Cette action est définitive.')}"&gt;&lt;/dialog&gt;</code>
+
+<th:block th:fragment="declencheur">
+    <button type="button" class="btn btn--danger"
+            data-modale-ouvrir="story-modale-declencheur" data-modale-action="#" data-modale-titre="Supprimer « Scierie Marty » ?">
+        <span>Ouvrir la modale</span>
+    </button>
+    <dialog th:replace="~{component/utils/modaleConfirmation/modaleConfirmation :: modaleConfirmation(idModale='story-modale-declencheur', titreModale='Supprimer ce client ?', messageModale='Cette action est définitive.')}"></dialog>
+</th:block>
+<code th:fragment="declencheurCode">&lt;!-- tout élément portant data-modale-ouvrir ouvre la modale (static/js/component/utils/modale.js) --&gt;
+&lt;button type="button" data-modale-ouvrir="modale-suppression-client"
+        data-modale-action="/atelier/clients/8/supprimer" data-modale-titre="Supprimer « Scierie Marty » ?"&gt;Supprimer&lt;/button&gt;</code>
+
+</body>
+</html>

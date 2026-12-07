@@ -28,13 +28,5 @@
 <code th:fragment="formulaireCode">&lt;!-- feature = "feature/clients/formulaire", client = ClientFormulaire (+ ses erreurs de validation) --&gt;
 &lt;th:block th:replace="~{feature/clients/formulaire :: contenu}"&gt;&lt;/th:block&gt;</code>
 
-<th:block th:fragment="suppression">
-    <div class="librairie__feature" th:with="client=${ {id:6, nom:'Menuiserie Andrieu'} }">
-        <th:block th:replace="~{feature/clients/supprimer :: contenu}"></th:block>
-    </div>
-</th:block>
-<code th:fragment="suppressionCode">&lt;!-- feature = "feature/clients/supprimer", client = Client --&gt;
-&lt;th:block th:replace="~{feature/clients/supprimer :: contenu}"&gt;&lt;/th:block&gt;</code>
-
 </body>
 </html>
