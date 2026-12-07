@@ -273,7 +273,6 @@
                  }}
              }}
              },
-             catalogue=${ {groupeUtils, groupeClients, groupeCatalogue, groupeTableauDeBord, groupeCommandes, groupePieces} }">
              groupeTableauDeBord=${
              {id:'tableauDeBord', nom:'Tableau de bord', chemin:'feature/tableauDeBord', composants:{
                  {id:'feature', nom:'Feature complète', variantes:{
@@ -302,7 +301,7 @@
                  }}
              }}
              },
-             catalogue=${ {groupeUtils, groupeBonDeLivraison, groupeBouclesDeLivraison, groupeCatalogue, groupeClients, groupeCommandes, groupeTableauDeBord} }">
+             catalogue=${ {groupeUtils, groupeBonDeLivraison, groupeBouclesDeLivraison, groupeCatalogue, groupeClients, groupeCommandes, groupePieces, groupeTableauDeBord} }">
     <link rel="stylesheet" th:href="@{/css/librairie.css}">
     <!-- Feuilles des features présentées (les composants utils sont chargés par app.html) -->
     <link rel="stylesheet" th:href="@{/css/feature/bonDeLivraison.css}">
