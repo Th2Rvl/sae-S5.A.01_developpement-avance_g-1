@@ -10,7 +10,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
 import com.tgv.tgv_workfloor.dto.PieceFormulaire;
-import com.tgv.tgv_workfloor.service.BoucleService;
 import com.tgv.tgv_workfloor.service.CatalogueService;
 import com.tgv.tgv_workfloor.service.SuiviPieceService;
 
@@ -21,13 +20,10 @@ public class LibrairieController {
     private static final String FEATURE = "feature/librairie/librairie";
 
     private final CatalogueService catalogueService;
-    private final BoucleService boucleService;
     private final SuiviPieceService suiviPieceService;
 
-    public LibrairieController(CatalogueService catalogueService, BoucleService boucleService,
-                               SuiviPieceService suiviPieceService) {
+    public LibrairieController(CatalogueService catalogueService, SuiviPieceService suiviPieceService) {
         this.catalogueService = catalogueService;
-        this.boucleService = boucleService;
         this.suiviPieceService = suiviPieceService;
     }
 
@@ -38,8 +34,8 @@ public class LibrairieController {
         model.addAttribute("masquerNavigation", true);
         ajouterClientExemple(model);
         ajouterCatalogueExemple(model);
-        // Boucles de la maquette A9 (la boucle en cours est affichée à droite)
-        model.addAttribute("bouclesExemple", boucleService.page(null));
+        // Boucles de la maquette A9 (données d'exemple : les stories ne dépendent pas de la base)
+        model.addAttribute("bouclesExemple", ExemplesBoucles.vue());
         // Groupe Suivi des pièces : première page (toutes les pièces) et onglet Livrées
         model.addAttribute("suiviExemple", suiviPieceService.lister(null, 1));
         model.addAttribute("suiviLivreesExemple", suiviPieceService.lister("LIVREE", 1));

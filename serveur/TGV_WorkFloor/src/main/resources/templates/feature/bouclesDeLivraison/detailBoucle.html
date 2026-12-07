@@ -29,10 +29,12 @@
                            {libelle:'Colis', type:'nombre', largeur:'100px'} } }">
         <section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(colonnes=${colonnes}, lignes=~{feature/bouclesDeLivraison/detailBoucle :: lignesArrets}, nomTableau='Arrêts de la boucle', encastre=true)}">
             <th:block th:fragment="lignesArrets">
-                <th:block th:each="arret : ${boucle.arrets}">
-                    <tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${arret})}"></tr>
+                <th:block th:each="arret, rang : ${boucle.arrets}">
+                    <tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${arret}, ${rang.count})}"></tr>
                 </th:block>
-                <tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${boucle.retour})}"></tr>
+                <th:block th:if="${boucle.retour != null}">
+                    <tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${boucle.retour}, null)}"></tr>
+                </th:block>
             </th:block>
         </section>
     </th:block>

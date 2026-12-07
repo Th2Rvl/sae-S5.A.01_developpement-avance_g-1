@@ -1,5 +1,6 @@
 package com.tgv.tgv_workfloor.repository;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
@@ -38,4 +39,8 @@ public interface ExemplaireRepository extends JpaRepository<Exemplaire, Integer>
             group by e.commande.id""")
     List<AvancementCommande> avancementDesCommandes(@Param("idsCommandes") Collection<Integer> idsCommandes,
                                                     @Param("etatsFaits") Collection<EtatExemplaire> etatsFaits);
+
+    /** Poids total (kg) des pièces emballées dans les colis d'une tournée ; null si aucune pièce n'est emballée. */
+    @Query("select sum(e.piece.poids) from Exemplaire e where e.colis.tournee.id = :idTournee")
+    BigDecimal poidsDeLaTournee(@Param("idTournee") Integer idTournee);
 }

@@ -173,7 +173,7 @@ public class TableauDeBordService {
                 .toList();
         Badge statut = badge(tournee.getStatut());
         return new TableauDeBordVue.Tournee(statut.libelle(), statut.ton(), progression(arrets),
-                livres, arrets.size(), bons, URL_BOUCLES);
+                livres, arrets.size(), bons, URL_BOUCLES + "/" + tournee.getId());
     }
 
     /** « Arrêt 3 sur 7 · Hydro Aveyron, Rodez » : prochain arrêt où le livreur n'est pas encore passé. */
