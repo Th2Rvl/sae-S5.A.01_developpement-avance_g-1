@@ -5,9 +5,13 @@
   Ligne du tableau des arrêts d'une boucle (maquette A9) : numéro, client, ville, trajet depuis l'arrêt précédent,
   distance cumulée, nombre de colis. Le retour à l'atelier (numero = 0) a une flèche à la place du numéro
   et « — » pour les colis.
-  Paramètre arret : BouclesVue.Arret (numero, libelle, ville, trajet, cumul, colis)
+  Paramètres :
+    arret      : BouclesVue.Arret (numero, libelle, ville, trajet, cumul, colis)
+    etapeCarte : rang de l'étape sur la carte (1 = premier arrêt) ; au survol de la ligne, le trajet qui part
+                 de cette étape est mis en surbrillance sur la carte (composant carteItineraire) ; null = pas de lien
 -->
-<tr th:fragment="ligneArret(arret)" th:class="${arret.numero == 0} ? 'ligne-arret ligne-arret--retour' : 'ligne-arret'">
+<tr th:fragment="ligneArret(arret, etapeCarte)" th:class="${arret.numero == 0} ? 'ligne-arret ligne-arret--retour' : 'ligne-arret'"
+    th:attr="data-etape-carte=${etapeCarte}">
     <td>
         <span th:if="${arret.numero > 0}" class="ligne-arret__numero" th:text="${arret.numero}">1</span>
         <span th:if="${arret.numero == 0}" class="ligne-arret__retour" title="Retour à l’atelier" aria-label="Retour">↩</span>

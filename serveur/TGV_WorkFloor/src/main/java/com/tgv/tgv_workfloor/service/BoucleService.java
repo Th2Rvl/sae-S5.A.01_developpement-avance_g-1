@@ -1,142 +1,258 @@
 package com.tgv.tgv_workfloor.service;
 
+import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
-import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.tgv.tgv_workfloor.dto.BouclesVue;
 import com.tgv.tgv_workfloor.exception.BoucleIntrouvableException;
+import com.tgv.tgv_workfloor.model.Atelier;
+import com.tgv.tgv_workfloor.model.Etape;
+import com.tgv.tgv_workfloor.model.Tournee;
+import com.tgv.tgv_workfloor.model.enums.AlgorithmeTournee;
+import com.tgv.tgv_workfloor.model.enums.StatutTournee;
+import com.tgv.tgv_workfloor.model.enums.TypeEtape;
+import com.tgv.tgv_workfloor.repository.ColisRepository;
+import com.tgv.tgv_workfloor.repository.EtapeRepository;
+import com.tgv.tgv_workfloor.repository.ExemplaireRepository;
+import com.tgv.tgv_workfloor.repository.NombreParIdentifiant;
+import com.tgv.tgv_workfloor.repository.TourneeRepository;
 
 /**
- * Données de la page Boucles de livraison (maquette A9).
- * TODO : remplacer ces données par l'API des boucles (calcul de l'ordre des arrêts et des distances).
+ * Page Boucles de livraison (maquette A9) : tournées enregistrées en base, leurs arrêts (ETAPE),
+ * leurs colis et le poids transporté.
+ *
+ * <p>La base ne conserve que la distance totale de chaque tournée (TOURNEE.distance_km), pas celle de chaque
+ * trajet. Les trajets du tableau sont donc estimés : distance à vol d'oiseau entre deux points, ramenée au
+ * prorata pour que leur somme soit égale à la distance totale enregistrée. Si une position manque (client
+ * pas encore géolocalisé), les trajets ne sont pas affichés.
  */
 @Service
+@Transactional(readOnly = true)
 public class BoucleService {
 
     private static final Locale FR = Locale.FRENCH;
     private static final DateTimeFormatter FORMAT_DATE = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy", FR);
+    private static final String INCONNU = "—";
 
-    private static final BouclesVue.Statut EN_COURS = new BouclesVue.Statut("En cours", "attention");
-    private static final BouclesVue.Statut TERMINEE = new BouclesVue.Statut("Terminée", "succes");
+    /** Rayon moyen de la Terre (km), pour les distances à vol d'oiseau. */
+    private static final double RAYON_TERRE_KM = 6371.0;
 
-    /** L'atelier T.G.V, départ et arrivée de chaque boucle. */
-    private static final BouclesVue.Point ATELIER = new BouclesVue.Point("Atelier T.G.V, Rodez", 44.3422, 2.5537);
+    private final TourneeRepository tourneeRepository;
+    private final EtapeRepository etapeRepository;
+    private final ColisRepository colisRepository;
+    private final ExemplaireRepository exemplaireRepository;
 
-    /** Clients livrés (nom, ville, position approchée). */
-    private static final Lieu FABRE = new Lieu("Garage Fabre PL", "Sébazac-Concourès", 44.4053, 2.6030);
-    private static final Lieu CAUSSE = new Lieu("Métallerie Causse", "Onet-le-Château", 44.3660, 2.5938);
-    private static final Lieu HYDRO = new Lieu("Hydro Aveyron", "Rodez", 44.3510, 2.5745);
-    private static final Lieu BATI = new Lieu("Bâti-Rouergue", "Olemps", 44.3440, 2.5310);
-    private static final Lieu MARTY = new Lieu("Scierie Marty", "Druelle", 44.3640, 2.5010);
-    private static final Lieu LEVEZOU = new Lieu("Ateliers du Lévézou", "Flavin", 44.2880, 2.6040);
-    private static final Lieu VABRE = new Lieu("SARL Vabre Agri", "Luc-la-Primaube", 44.3120, 2.5350);
-    private static final Lieu PUECH = new Lieu("Chaudronnerie Puech", "Bozouls", 44.4710, 2.7220);
-    private static final Lieu ANDRIEU = new Lieu("Menuiserie Andrieu", "Baraqueville", 44.2770, 2.4330);
-
-    /**
-     * Boucles de la maquette A9, la plus récente d'abord. Trajets en dixièmes de km (le dernier est le retour
-     * à l'atelier) : leur somme donne la distance totale de la maquette.
-     */
-    private static final List<BoucleExemple> BOUCLES = List.of(
-            new BoucleExemple(4, LocalDate.of(2026, 10, 1), EN_COURS, "Approchée", "algorithme maison", 2053,
-                    List.of(new Etape(FABRE, 82, 1), new Etape(CAUSSE, 54, 2), new Etape(HYDRO, 41, 3),
-                            new Etape(BATI, 63, 1), new Etape(MARTY, 78, 2), new Etape(LEVEZOU, 196, 2),
-                            new Etape(VABRE, 112, 1)), 95),
-            new BoucleExemple(3, LocalDate.of(2026, 9, 24), TERMINEE, "Exacte", "bibliothèque", 1486,
-                    List.of(new Etape(ANDRIEU, 184, 2), new Etape(MARTY, 91, 1), new Etape(BATI, 60, 2),
-                            new Etape(HYDRO, 32, 1), new Etape(CAUSSE, 40, 3), new Etape(FABRE, 65, 1)), 176),
-            new BoucleExemple(2, LocalDate.of(2026, 9, 17), TERMINEE, "Exacte", "algorithme maison", 2318,
-                    List.of(new Etape(PUECH, 231, 3), new Etape(FABRE, 126, 1), new Etape(CAUSSE, 54, 2),
-                            new Etape(HYDRO, 41, 1), new Etape(BATI, 63, 2), new Etape(MARTY, 78, 1),
-                            new Etape(LEVEZOU, 95, 2), new Etape(VABRE, 68, 1)), 57),
-            new BoucleExemple(1, LocalDate.of(2026, 9, 10), TERMINEE, "Manuelle", null, 1124,
-                    List.of(new Etape(VABRE, 72, 2), new Etape(LEVEZOU, 69, 1), new Etape(HYDRO, 84, 1),
-                            new Etape(PUECH, 213, 3), new Etape(FABRE, 98, 1)), 46));
+    public BoucleService(TourneeRepository tourneeRepository, EtapeRepository etapeRepository,
+                         ColisRepository colisRepository, ExemplaireRepository exemplaireRepository) {
+        this.tourneeRepository = tourneeRepository;
+        this.etapeRepository = etapeRepository;
+        this.colisRepository = colisRepository;
+        this.exemplaireRepository = exemplaireRepository;
+    }
 
     /**
-     * Page des boucles : liste complète et détail de la boucle choisie.
-     * @param id boucle à afficher ; null = la boucle en cours, ou à défaut la plus récente
+     * Page des boucles : toutes les tournées (la plus récente d'abord) et le détail de la tournée choisie.
+     * @param id tournée à afficher ; null = la tournée en cours, ou à défaut la plus récente
+     * @throws BoucleIntrouvableException si id ne correspond à aucune tournée (404)
      */
     public BouclesVue page(Integer id) {
-        BoucleExemple choisie = id == null ? parDefaut() : exemple(id);
-        List<BouclesVue.Resume> resumes = BOUCLES.stream()
-                .map(b -> new BouclesVue.Resume(b.id(), majuscule(b.date().format(FORMAT_DATE)), b.statut(),
-                        km(b.distance()), b.etapes().size(), methode(b), b.id().equals(choisie.id())))
+        List<Tournee> tournees = tourneeRepository.findAllByOrderByDateTourneeDescIdDesc();
+        Tournee choisie = id != null
+                ? tourneeRepository.findAvecAtelierById(id).orElseThrow(() -> new BoucleIntrouvableException(id))
+                : tournees.stream().filter(t -> t.getStatut() == StatutTournee.EN_COURS).findFirst()
+                        .orElse(tournees.isEmpty() ? null : tournees.getFirst());
+        if (choisie == null) {
+            return new BouclesVue(List.of(), null);
+        }
+
+        Map<Integer, Long> arretsParTournee = tournees.isEmpty() ? Map.of()
+                : parIdentifiant(etapeRepository.compterParTournee(tournees.stream().map(Tournee::getId).toList(),
+                        TypeEtape.CLIENT));
+        List<BouclesVue.Resume> resumes = tournees.stream()
+                .map(t -> new BouclesVue.Resume(t.getId(), majuscule(t.getDateTournee().format(FORMAT_DATE)),
+                        statut(t.getStatut()), km(t.getDistanceKm()),
+                        arretsParTournee.getOrDefault(t.getId(), 0L).intValue(),
+                        methode(t.getAlgorithme()).resume(), t.getId().equals(choisie.getId())))
                 .toList();
         return new BouclesVue(resumes, detail(choisie));
     }
 
-    private static BouclesVue.Detail detail(BoucleExemple b) {
-        List<BouclesVue.Arret> arrets = new ArrayList<>();
-        int cumul = 0;
+    // ---------------------------------------------------------------- Détail de la boucle choisie
+
+    private BouclesVue.Detail detail(Tournee tournee) {
+        List<Etape> etapes = etapeRepository.findByTourneeIdOrderByOrdre(tournee.getId());
+        Map<Integer, Long> colisParEtape = parIdentifiant(colisRepository.compterParEtape(tournee.getId()));
+        Atelier depart = tournee.getAtelierDepart();
+        BouclesVue.Point pointDepart = new BouclesVue.Point(depart.getNom(), decimal(depart.getLatitude()),
+                decimal(depart.getLongitude()));
+
+        // La dernière étape est normalement le retour à un atelier ; sinon on revient à l'atelier de départ.
+        boolean retourEnregistre = !etapes.isEmpty() && etapes.getLast().getType() == TypeEtape.ATELIER;
+        List<Etape> arrets = retourEnregistre ? etapes.subList(0, etapes.size() - 1) : etapes;
+        Atelier atelierRetour = retourEnregistre ? etapes.getLast().getAtelier() : depart;
+
+        // Points dans l'ordre : départ, arrêts, retour ; puis les trajets estimés entre deux points.
+        List<Double[]> points = new ArrayList<>();
+        points.add(new Double[] {pointDepart.lat(), pointDepart.lon()});
+        arrets.forEach(e -> points.add(position(e)));
+        points.add(new Double[] {decimal(atelierRetour.getLatitude()), decimal(atelierRetour.getLongitude())});
+        double[] trajets = trajetsEstimes(points, tournee.getDistanceKm());
+
+        List<BouclesVue.Arret> lignes = new ArrayList<>();
+        double cumul = 0;
         int numero = 0;
-        for (Etape e : b.etapes()) {
-            cumul += e.trajet();
-            numero++;
-            arrets.add(new BouclesVue.Arret(numero, e.lieu().nom(), e.lieu().ville(), km(e.trajet()), km(cumul),
-                    e.colis(), e.lieu().lat(), e.lieu().lon()));
+        for (int i = 0; i < arrets.size(); i++) {
+            Etape etape = arrets.get(i);
+            cumul += trajets == null ? 0 : trajets[i];
+            Double[] position = points.get(i + 1);
+            if (etape.getType() == TypeEtape.CLIENT) {
+                numero++;
+                lignes.add(new BouclesVue.Arret(numero, etape.getClient().getNom(), etape.getClient().getAdresseVille(),
+                        trajet(trajets, i), cumul(trajets, cumul),
+                        colisParEtape.getOrDefault(etape.getId(), 0L).intValue(), position[0], position[1]));
+            } else {
+                // passage intermédiaire par un atelier (rechargement) : ligne sans numéro ni colis
+                lignes.add(new BouclesVue.Arret(0, "Passage à l’atelier", ville(etape.getAtelier()),
+                        trajet(trajets, i), cumul(trajets, cumul), 0, position[0], position[1]));
+            }
         }
-        cumul += b.retour();
-        BouclesVue.Arret retour = new BouclesVue.Arret(0, "Retour atelier", "Rodez", km(b.retour()), km(cumul), 0,
-                ATELIER.lat(), ATELIER.lon());
-        int colis = b.etapes().stream().mapToInt(Etape::colis).sum();
-        return new BouclesVue.Detail(b.id(), "Boucle du " + b.date().format(FORMAT_DATE), b.statut(),
-                km(b.distance()), b.etapes().size(), colis, kg(b.poids()), b.precision(),
-                b.outil() == null ? "saisie à la main" : b.outil(), ATELIER, arrets, retour);
+        BouclesVue.Arret retour = null;
+        if (!arrets.isEmpty()) {
+            cumul += trajets == null ? 0 : trajets[arrets.size()];
+            Double[] position = points.getLast();
+            retour = new BouclesVue.Arret(0, "Retour atelier", ville(atelierRetour),
+                    trajet(trajets, arrets.size()), cumul(trajets, cumul), 0, position[0], position[1]);
+        }
+
+        Methode methode = methode(tournee.getAlgorithme());
+        return new BouclesVue.Detail(tournee.getId(), "Boucle du " + tournee.getDateTournee().format(FORMAT_DATE),
+                statut(tournee.getStatut()), km(tournee.getDistanceKm()), numero,
+                (int) colisRepository.countByTourneeId(tournee.getId()),
+                kg(exemplaireRepository.poidsDeLaTournee(tournee.getId())),
+                methode.precision(), methode.outil(), pointDepart, lignes, retour);
     }
 
-    /** « Approchée — algorithme maison », ou « Saisie manuelle » pour un ordre saisi à la main. */
-    private static String methode(BoucleExemple b) {
-        return b.outil() == null ? "Saisie manuelle" : b.precision() + " — " + b.outil();
+    /**
+     * Distance de chaque trajet (km) entre deux points consécutifs : à vol d'oiseau, puis ramenée au prorata
+     * de la distance totale enregistrée si elle est connue.
+     * @return null si une position manque (trajets non affichés)
+     */
+    static double[] trajetsEstimes(List<Double[]> points, BigDecimal distanceTotale) {
+        if (points.stream().anyMatch(p -> p[0] == null || p[1] == null)) {
+            return null;
+        }
+        double[] trajets = new double[points.size() - 1];
+        double somme = 0;
+        for (int i = 0; i < trajets.length; i++) {
+            trajets[i] = volDOiseau(points.get(i), points.get(i + 1));
+            somme += trajets[i];
+        }
+        if (distanceTotale != null && somme > 0) {
+            double facteur = distanceTotale.doubleValue() / somme;
+            for (int i = 0; i < trajets.length; i++) {
+                trajets[i] *= facteur;
+            }
+        }
+        return trajets;
     }
 
-    private static BoucleExemple parDefaut() {
-        return BOUCLES.stream().filter(b -> b.statut() == EN_COURS).findFirst()
-                .orElseGet(() -> BOUCLES.stream().max(Comparator.comparing(BoucleExemple::date)).orElseThrow());
+    /** Distance à vol d'oiseau (formule de haversine), en km. */
+    static double volDOiseau(Double[] a, Double[] b) {
+        double lat1 = Math.toRadians(a[0]);
+        double lat2 = Math.toRadians(b[0]);
+        double dLat = lat2 - lat1;
+        double dLon = Math.toRadians(b[1] - a[1]);
+        double h = Math.sin(dLat / 2) * Math.sin(dLat / 2)
+                + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+        return 2 * RAYON_TERRE_KM * Math.asin(Math.sqrt(h));
     }
 
-    private static BoucleExemple exemple(Integer id) {
-        return BOUCLES.stream().filter(b -> b.id().equals(id)).findFirst()
-                .orElseThrow(() -> new BoucleIntrouvableException(id));
+    private static Double[] position(Etape etape) {
+        return etape.getType() == TypeEtape.CLIENT
+                ? new Double[] {decimal(etape.getClient().getLatitude()), decimal(etape.getClient().getLongitude())}
+                : new Double[] {decimal(etape.getAtelier().getLatitude()), decimal(etape.getAtelier().getLongitude())};
     }
 
-    /** Distance en dixièmes de km → « 72,1 km ». */
-    private static String km(int dixiemes) {
-        DecimalFormat format = new DecimalFormat("0.0", DecimalFormatSymbols.getInstance(FR));
-        return format.format(dixiemes / 10.0) + " km";
+    private static String trajet(double[] trajets, int index) {
+        return trajets == null ? INCONNU : km(trajets[index]);
     }
 
-    /** Poids en kg → « 2 053 kg » (espace insécable). */
-    private static String kg(int poids) {
+    private static String cumul(double[] trajets, double cumul) {
+        return trajets == null ? INCONNU : km(cumul);
+    }
+
+    // ---------------------------------------------------------------- Libellés
+
+    /** Calcul de l'ordre des arrêts : précision et outil (chiffres de la boucle), texte de la liste. */
+    private record Methode(String precision, String outil, String resume) {
+    }
+
+    private static Methode methode(AlgorithmeTournee algorithme) {
+        if (algorithme == null) {
+            return new Methode("Non calculée", "ordre des arrêts à calculer", "Boucle non calculée");
+        }
+        return switch (algorithme) {
+            case MANUEL -> new Methode("Manuelle", "saisie à la main", "Saisie manuelle");
+            case EXACT_MAISON -> new Methode("Exacte", "algorithme maison", "Exacte — algorithme maison");
+            case EXACT_BIBLIOTHEQUE -> new Methode("Exacte", "bibliothèque", "Exacte — bibliothèque");
+            case APPROCHE -> new Methode("Approchée", "algorithme maison", "Approchée — algorithme maison");
+        };
+    }
+
+    /** Libellé et ton du badge de statut (mêmes libellés que le tableau de bord). */
+    private static BouclesVue.Statut statut(StatutTournee statut) {
+        return switch (statut) {
+            case EN_PREPARATION -> new BouclesVue.Statut("En préparation", "neutre");
+            case BOUCLE_VALIDEE -> new BouclesVue.Statut("Boucle validée", "info");
+            case EN_COURS -> new BouclesVue.Statut("En cours", "attention");
+            case TERMINEE -> new BouclesVue.Statut("Terminée", "succes");
+        };
+    }
+
+    /** Ville d'un atelier, tirée de son adresse « 3 rue des Artisans, 12000 Rodez » → « Rodez ». */
+    static String ville(Atelier atelier) {
+        String adresse = atelier.getAdresse();
+        String fin = adresse.substring(adresse.lastIndexOf(',') + 1).trim();
+        return fin.replaceFirst("^\\d{5}\\s+", "");
+    }
+
+    private static Map<Integer, Long> parIdentifiant(List<NombreParIdentifiant> nombres) {
+        return nombres.stream().collect(Collectors.toMap(NombreParIdentifiant::id, NombreParIdentifiant::nombre));
+    }
+
+    private static Double decimal(BigDecimal valeur) {
+        return valeur == null ? null : valeur.doubleValue();
+    }
+
+    /** « 72,1 km », ou « — » si la distance n'est pas connue. */
+    private static String km(BigDecimal distance) {
+        return distance == null ? INCONNU : km(distance.doubleValue());
+    }
+
+    private static String km(double distance) {
+        return new DecimalFormat("0.0", DecimalFormatSymbols.getInstance(FR)).format(distance) + " km";
+    }
+
+    /** « 2 053 kg » (espace insécable) ; « 0 kg » sans pièce emballée. */
+    private static String kg(BigDecimal poids) {
+        if (poids == null) {
+            return "0\u00A0kg";
+        }
         return NumberFormat.getIntegerInstance(FR).format(poids).replace(' ', ' ') + " kg";
     }
 
     private static String majuscule(String texte) {
         return texte.substring(0, 1).toUpperCase(FR) + texte.substring(1);
-    }
-
-    /** Boucle de démonstration ; outil null = ordre saisi à la main ; retour en dixièmes de km. */
-    private record BoucleExemple(Integer id, LocalDate date, BouclesVue.Statut statut, String precision,
-                                 String outil, int poids, List<Etape> etapes, int retour) {
-
-        int distance() {
-            return etapes.stream().mapToInt(Etape::trajet).sum() + retour;
-        }
-    }
-
-    /** Arrêt de démonstration : client livré, trajet depuis l'arrêt précédent (dixièmes de km), nombre de colis. */
-    private record Etape(Lieu lieu, int trajet, int colis) {
-    }
-
-    private record Lieu(String nom, String ville, double lat, double lon) {
     }
 }

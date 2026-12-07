@@ -63,3 +63,14 @@
     font-size: 11px;
     color: #3C4650;
 }
+
+/* Étape survolée (sur la carte ou dans le tableau) : marqueur orange ; dans la page, fond orangé */
+.carte-itineraire__arret.etape-survolee,
+.carte-itineraire__depart.etape-survolee {
+    background: var(--tgv-orange-vif, #F28C28);
+    transform: scale(1.15);
+}
+
+.etape-survolee > td {
+    background: #FFF4E8;
+}
