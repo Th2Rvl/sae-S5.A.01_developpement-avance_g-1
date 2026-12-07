@@ -152,6 +152,29 @@
                  }}
              }}
              },
+             groupeBonDeLivraison=${
+             {id:'bonDeLivraison', nom:'Bon de livraison', chemin:'feature/bonDeLivraison', composants:{
+                 {id:'feature', nom:'Feature complète', variantes:{
+                     {id:'complete', nom:'Page avec données'},
+                     {id:'sansSelection', nom:'Sans bon sélectionné'}
+                 }},
+                 {id:'detailBon', nom:'Détail du bon', variantes:{
+                     {id:'avecReserves', nom:'Avec réserves'},
+                     {id:'conforme', nom:'Conforme'},
+                     {id:'sansColis', nom:'Sans colis remis'}
+                 }},
+                 {id:'ligneBon', nom:'Ligne de bon', variantes:{
+                     {id:'conforme', nom:'Conforme'},
+                     {id:'reserves', nom:'Avec réserves'},
+                     {id:'aLivrer', nom:'À livrer'}
+                 }},
+                 {id:'listeBons', nom:'Liste des bons', variantes:{
+                     {id:'complete', nom:'Liste complète'},
+                     {id:'sansMiseEnAvant', nom:'Sans arrêt en cours'},
+                     {id:'vide', nom:'Sans bon'}
+                 }}
+             }}
+             },
              groupeBouclesDeLivraison=${
              {id:'bouclesDeLivraison', nom:'Boucles de livraison', chemin:'feature/bouclesDeLivraison', composants:{
                  {id:'feature', nom:'Feature complète', variantes:{
@@ -259,7 +282,7 @@
                  }}
              }}
              },
-             catalogue=${ {groupeUtils, groupeBouclesDeLivraison, groupeCatalogue, groupeClients, groupeCommandes, groupeTableauDeBord} }">
+             catalogue=${ {groupeUtils, groupeBonDeLivraison, groupeBouclesDeLivraison, groupeCatalogue, groupeClients, groupeCommandes, groupeTableauDeBord} }">
     <link rel="stylesheet" th:href="@{/css/librairie.css}">
     <!-- Feuilles des features présentées (les composants utils sont chargés par app.html) -->
     <link rel="stylesheet" th:href="@{/css/feature/bonDeLivraison.css}">

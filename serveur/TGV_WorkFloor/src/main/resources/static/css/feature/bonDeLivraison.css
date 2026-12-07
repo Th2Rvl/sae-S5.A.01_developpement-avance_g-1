@@ -143,11 +143,12 @@
     padding: 32px;
 }
 
-/* Titre à gauche, filtre de tournée à droite, alignés sur le bas */
+/* Titre à gauche, filtre de tournée à droite ; le titre reste calé en haut comme les autres pages,
+   le formulaire descend jusqu'au bas de la ligne */
 .bons-de-livraison__entete {
     display: flex;
     flex-wrap: wrap;
-    align-items: flex-end;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 24px;
 }
