@@ -1,0 +1,37 @@
+/* Composant modale de confirmation (component/utils/modaleConfirmation) : la carte A4 dans un <dialog> */
+.modale {
+    width: calc(100% - 32px);
+    max-width: 520px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+}
+
+.modale::backdrop {
+    background: rgb(16 24 40 / .45);
+}
+
+/* La carte de confirmation : centrée par le <dialog>, sans la marge de la page A4 */
+.modale .modale__boite {
+    margin: 0;
+    max-width: none;
+    box-shadow: 0 12px 32px rgb(16 24 40 / .24);
+}
+
+/* Ouverte sans showModal() (librairie de composants) : affichée à sa place dans la page */
+.modale[open]:not(:modal) {
+    position: static;
+    margin: 0;
+}
+
+/* « Supprimer » qui ouvre la modale : un bouton avec l'apparence du lien (composant lien) */
+.actions-ligne__bouton {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}

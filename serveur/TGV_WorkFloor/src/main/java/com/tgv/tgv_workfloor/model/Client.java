@@ -50,6 +50,33 @@ public class Client {
     protected Client() {
     }
 
+    /** Nouveau client ; sa position (latitude, longitude) sera calculée à partir de l'adresse. */
+    public Client(String nom, String telephone, String email,
+                  String adresseNumeroVoie, String adresseCodePostal, String adresseVille) {
+        modifier(nom, telephone, email, adresseNumeroVoie, adresseCodePostal, adresseVille);
+    }
+
+    /**
+     * Met à jour les informations du client. Si l'adresse change, l'ancienne position n'y correspond plus :
+     * latitude et longitude sont remises à null, en attendant d'être recalculées.
+     */
+    public final void modifier(String nom, String telephone, String email,
+                               String adresseNumeroVoie, String adresseCodePostal, String adresseVille) {
+        boolean adresseChangee = !adresseNumeroVoie.equals(this.adresseNumeroVoie)
+                || !adresseCodePostal.equals(this.adresseCodePostal)
+                || !adresseVille.equals(this.adresseVille);
+        this.nom = nom;
+        this.telephone = telephone;
+        this.email = email;
+        this.adresseNumeroVoie = adresseNumeroVoie;
+        this.adresseCodePostal = adresseCodePostal;
+        this.adresseVille = adresseVille;
+        if (adresseChangee) {
+            this.latitude = null;
+            this.longitude = null;
+        }
+    }
+
     public Integer getId() {
         return id;
     }
