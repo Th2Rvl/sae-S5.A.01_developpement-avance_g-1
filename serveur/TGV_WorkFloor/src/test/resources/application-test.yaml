@@ -9,3 +9,7 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create-drop            # schéma généré depuis les entités pour chaque contexte de test
+
+tgv:
+  jwt:
+    secret: secret-de-test-uniquement-au-moins-32-caracteres   # valeur bidon, réservée aux tests
