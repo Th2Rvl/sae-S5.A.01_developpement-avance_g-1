@@ -24,7 +24,7 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
-    public void clicConnecter(View btton) {
+    public void clicConnecter(View button) {
         //TODO Verrifcation API
         Intent intention =
                 new Intent(LoginActivity.this, TourneeActivity.class);
