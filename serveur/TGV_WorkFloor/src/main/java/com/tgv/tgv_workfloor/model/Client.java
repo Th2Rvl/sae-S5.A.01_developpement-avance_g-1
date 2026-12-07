@@ -112,4 +112,10 @@ public class Client {
     public BigDecimal getLongitude() {
         return longitude;
     }
+
+    /** Position calculée à partir de l'adresse (géocodage), arrondie à 6 décimales. */
+    public void localiser(BigDecimal latitude, BigDecimal longitude) {
+        this.latitude = latitude;
+        this.longitude = longitude;
+    }
 }

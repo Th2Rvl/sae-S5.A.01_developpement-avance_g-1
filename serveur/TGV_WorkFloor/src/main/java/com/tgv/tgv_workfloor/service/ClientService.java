@@ -12,6 +12,7 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.tgv.tgv_workfloor.dto.ClientEnregistre;
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
 import com.tgv.tgv_workfloor.dto.ListeClientsVue;
 import com.tgv.tgv_workfloor.exception.ClientIntrouvableException;
@@ -36,10 +37,13 @@ public class ClientService {
 
     private final ClientRepository clientRepository;
     private final CommandeRepository commandeRepository;
+    private final GeocodageService geocodage;
 
-    public ClientService(ClientRepository clientRepository, CommandeRepository commandeRepository) {
+    public ClientService(ClientRepository clientRepository, CommandeRepository commandeRepository,
+                         GeocodageService geocodage) {
         this.clientRepository = clientRepository;
         this.commandeRepository = commandeRepository;
+        this.geocodage = geocodage;
     }
 
     /**
@@ -88,10 +92,12 @@ public class ClientService {
      * Crée le client (id null) ou met à jour le client existant, à partir d'un formulaire déjà validé.
      * Les textes sont nettoyés (espaces en trop), le téléphone est mis au format « 05 65 42 18 90 »,
      * un e-mail vide devient null.
-     * @return le nom enregistré
+     * Un client sans position (nouveau, ou dont l'adresse vient de changer) est localisé à partir de son adresse
+     * (OpenStreetMap, GeocodageService) ; s'il ne peut pas l'être, il est enregistré quand même, sans position.
+     * @return le nom enregistré et si le client est localisé
      */
     @Transactional
-    public String enregistrer(ClientFormulaire formulaire) {
+    public ClientEnregistre enregistrer(ClientFormulaire formulaire) {
         String nom = nettoyer(formulaire.getNom());
         String telephone = formaterTelephone(formulaire.getTelephone());
         String email = formulaire.getEmail() == null || formulaire.getEmail().isBlank() ? null : formulaire.getEmail().trim();
@@ -99,12 +105,18 @@ public class ClientService {
         String codePostal = formulaire.getCodePostal().trim();
         String ville = nettoyer(formulaire.getVille());
 
+        Client client;
         if (formulaire.getId() == null) {
-            clientRepository.save(new Client(nom, telephone, email, voie, codePostal, ville));
+            client = clientRepository.save(new Client(nom, telephone, email, voie, codePostal, ville));
         } else {
-            client(formulaire.getId()).modifier(nom, telephone, email, voie, codePostal, ville);
+            client = client(formulaire.getId());
+            client.modifier(nom, telephone, email, voie, codePostal, ville);
         }
-        return nom;
+        if (client.getLatitude() == null || client.getLongitude() == null) {
+            geocodage.localiser(voie, codePostal, ville)
+                    .ifPresent(position -> client.localiser(position.latitude(), position.longitude()));
+        }
+        return new ClientEnregistre(nom, client.getLatitude() != null);
     }
 
     /**
