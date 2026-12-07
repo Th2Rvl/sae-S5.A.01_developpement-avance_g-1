@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Bons de livraison, insérée par app.html sous le header, à droite de la navbar.
+  Routes : GET /atelier/bons (filtre ?tournee=) et GET /atelier/bons/{reference}
+  (bon cliqué dans la liste, affiché dans le panneau de droite).
+  Donnée : ${bonsDeLivraison} (BonsDeLivraisonVue), fournie par BonsDeLivraisonController :
+    bons                : liste de BonLigne (liste de gauche), url = fiche du bon
+    bonSelectionne      : BonDetail (panneau de droite), null si aucun bon
+    tournees            : liste de TourneeOption pour la liste déroulante
+    tourneeSelectionnee : valeur de la tournée affichée
+  La page ne fait qu'assembler les composants de la feature :
+    listeBons.html → carte du tableau des bons (chaque ligne mène à sa fiche)
+    detailBon.html → panneau de détail du bon sélectionné (bouton d'impression)
+  et les composants utils titre, select et bouton pour l'en-tête.
+  Usage :
+    <section th:replace="~{feature/bonDeLivraison/bonDeLivraison :: contenu}"></section>
+-->
+<section th:fragment="contenu" class="bons-de-livraison">
+    <link rel="stylesheet" th:href="@{/css/feature/bonDeLivraison.css}">
+
+    <header class="bons-de-livraison__entete">
+        <div th:replace="~{component/utils/titre/titre :: titre(texte='Bons de livraison')}"></div>
+
+        <form class="bons-de-livraison__filtre" method="get" th:action="@{/atelier/bons}">
+            <div th:replace="~{component/utils/select/select :: select(id='tournee', nom='tournee', libelle='Tournée', valeur=${bonsDeLivraison.tourneeSelectionnee}, options=${bonsDeLivraison.tournees}, taille='compact', classes='bons-de-livraison__select')}"></div>
+            <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Afficher', variante='contour', type='submit')}"></button>
+        </form>
+    </header>
+
+    <div class="bons-de-livraison__contenu"
+         th:classappend="${bonsDeLivraison.bonSelectionne == null} ? 'bons-de-livraison__contenu--sansDetail' : ''">
+        <section th:replace="~{feature/bonDeLivraison/listeBons :: listeBons(${bonsDeLivraison.bons})}"></section>
+        <th:block th:if="${bonsDeLivraison.bonSelectionne != null}">
+            <section th:replace="~{feature/bonDeLivraison/detailBon :: detailBon(${bonsDeLivraison.bonSelectionne})}"></section>
+        </th:block>
+    </div>
+
+    <script th:src="@{/js/feature/bonDeLivraison.js}" defer></script>
+</section>
+</body>
+</html>

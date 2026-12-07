@@ -8,7 +8,7 @@
 -->
 
 <th:block th:fragment="avecPieces">
-    <div style="width: 100%" th:with="pieces=${ {poidsTotal:'114 kg', lignes:{ {reference:'P-0412', designation:'Poutre IPN 200 — 3 m', poids:'96 kg', etat:'Fabriquée', etatTon:'succes', colis:'COL-031', urlModification:'/atelier/pieces'}, {reference:'P-0413', designation:'Platine acier 300 × 300', poids:'18 kg', etat:'En fabrication', etatTon:'attention', colis:null, urlModification:'/atelier/pieces'} }} }">
+    <div style="width: 100%" th:with="pieces=${ {poidsTotal:'114 kg', lignes:{ {reference:'P-0412', designation:'Poutre IPN 200 — 3 m', poids:'96 kg', etat:'Fabriquée', etatTon:'info', colis:'COL-031', urlModification:'/atelier/pieces'}, {reference:'P-0413', designation:'Platine acier 300 × 300', poids:'18 kg', etat:'En fabrication', etatTon:'attention', colis:null, urlModification:'/atelier/pieces'} }} }">
         <section th:replace="~{feature/commandes/piecesCommande :: piecesCommande(${pieces})}"></section>
     </div>
 </th:block>

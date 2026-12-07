@@ -9,7 +9,7 @@
 
 <th:block th:fragment="avecColis">
     <div class="pieces-commande" style="width: 100%">
-        <table class="tableau" th:with="piece=${ {reference:'P-0412', designation:'Poutre IPN 200 — 3 m', poids:'96 kg', etat:'Fabriquée', etatTon:'succes', colis:'COL-031', urlModification:'/atelier/pieces'} }">
+        <table class="tableau" th:with="piece=${ {reference:'P-0412', designation:'Poutre IPN 200 — 3 m', poids:'96 kg', etat:'Fabriquée', etatTon:'info', colis:'COL-031', urlModification:'/atelier/pieces'} }">
             <tbody>
                 <tr th:replace="~{feature/commandes/lignePiece :: lignePiece(${piece})}"></tr>
             </tbody>

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Champs cachés d'un formulaire : paramètres renvoyés tels quels à l'envoi
+  (ex. l'onglet et la page d'origine, ou le filtre gardé par une recherche).
+  Un champ dont la valeur est null n'est pas rendu.
+  Paramètre :
+    champs : liste de maps {nom, valeur}
+  Utilisé par : barreRecherche, changerEtat.
+  Usage : <th:block th:replace="~{component/utils/champsCaches/champsCaches :: champsCaches(champs=${ { {nom:'onglet', valeur:'A_FAIRE'}, {nom:'page', valeur:2} } })}"></th:block>
+-->
+<th:block th:fragment="champsCaches">
+    <input th:each="champCache : ${champs}" th:if="${champCache['valeur'] != null}"
+           type="hidden" th:name="${champCache['nom']}" th:value="${champCache['valeur']}">
+</th:block>
+</body>
+</html>

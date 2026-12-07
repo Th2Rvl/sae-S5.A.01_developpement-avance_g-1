@@ -8,12 +8,12 @@
     libelleRecherche     : libellé lu par les lecteurs d'écran (masqué à l'écran, comme dans la maquette)
     placeholderRecherche : texte d'exemple, ex. 'Rechercher par nom ou ville'
     valeurRecherche      : texte déjà recherché (null sans recherche)
-    parametresRecherche  : autres paramètres à conserver, liste de maps {nom, valeur} (ex. le filtre en cours)
+    parametresRecherche  : autres paramètres à conserver, liste de maps {nom, valeur} (ex. le filtre en cours),
+                           rendus par le composant champsCaches
   Usage : <form th:replace="~{component/utils/barreRecherche/barreRecherche :: barreRecherche(urlRecherche='/atelier/clients', libelleRecherche='Rechercher un client', placeholderRecherche='Rechercher par nom ou ville', valeurRecherche=${liste.recherche})}"></form>
 -->
 <form th:fragment="barreRecherche" class="barre-recherche" th:action="@{${urlRecherche}}" method="get" role="search">
-    <input th:each="parametre : ${parametresRecherche}" th:if="${parametre['valeur'] != null}"
-           type="hidden" th:name="${parametre['nom']}" th:value="${parametre['valeur']}">
+    <th:block th:replace="~{component/utils/champsCaches/champsCaches :: champsCaches(champs=${parametresRecherche})}"></th:block>
     <div th:replace="~{component/utils/champ/champ :: champ(id='recherche', nom='q', type='search', libelle=${libelleRecherche}, placeholder=${placeholderRecherche}, valeur=${valeurRecherche}, taille='compact', classes='barre-recherche__champ')}"></div>
     <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Rechercher', variante='contour', type='submit')}"></button>
 </form>

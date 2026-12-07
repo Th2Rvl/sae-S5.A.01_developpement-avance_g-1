@@ -6,6 +6,7 @@
   Données : ${liste} (ListeClientsVue) ; message flash ${message} / ${typeMessage} après un POST.
   Composants utils : entetePage, bandeauInterruption, barreRecherche, tableauListe (+ pagination).
   Composant propre à la page, dans ce dossier : ligneClient.html.
+  Suppression : modale de confirmation (composant utils modaleConfirmation), ouverte par « Supprimer » d'une ligne.
 -->
 <section th:fragment="contenu" class="contenu-feature">
     <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Clients', boutonLibelle='Nouveau client', boutonUrl='/atelier/clients/nouveau', boutonIcone='plus')}"></div>
@@ -40,6 +41,11 @@
             </th:block>
         </section>
     </th:block>
+
+    <dialog th:replace="~{component/utils/modaleConfirmation/modaleConfirmation :: modaleConfirmation(
+                idModale='modale-suppression-client',
+                titreModale='Supprimer ce client ?',
+                messageModale='Le client et son adresse de livraison seront supprimés. Les bons de livraison déjà établis restent dans l’historique. Cette action est définitive.')}"></dialog>
 </section>
 </body>
 </html>
