@@ -29,7 +29,7 @@ import com.tgv.tgv_workfloor.dto.CommandesVue.Pagination;
 public class CommandeService {
 
     private static final DateTimeFormatter FORMAT_AFFICHAGE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-    private static final int COMMANDES_PAR_PAGE = 10;
+    private static final int COMMANDES_PAR_PAGE = 9;
 
     /** État d'une commande tel qu'affiché : libellé du badge et ton associé. */
     private enum Etat {

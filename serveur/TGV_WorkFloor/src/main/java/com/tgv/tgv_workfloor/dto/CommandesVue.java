@@ -18,11 +18,11 @@ public record CommandesVue(Filtres filtres, List<Option> clients, List<Option> e
     public record Filtres(String client, String etat, String dateDebut) {
     }
 
-    /** Pagination du tableau (piedTableau.html) ; une URL est null s'il n'y a pas de page précédente ou suivante. */
+    /** Pagination du tableau (composant pagination) ; une URL est null s'il n'y a pas de page précédente ou suivante. */
     public record Pagination(int page, int totalPages, int total, String urlPrecedente, String urlSuivante) {
     }
 
-    /** Ligne du tableau (ligneCommande.html). */
+    /** Ligne du tableau (composant ligneCommande). */
     public record LigneCommande(String reference, String url, String client, String livraisonPrevue,
                                 int piecesFabriquees, int piecesTotal, String poids,
                                 String etat, String etatTon) {

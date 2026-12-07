@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories de la barre de filtres (feature/commandes/filtresCommandes.html).
+  Les données sont des maps qui imitent les records de CommandesVue / CommandeVue (mêmes noms de champs).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="vide">
+    <div th:with="clients=${ { {valeur:'1', libelle:'Ateliers du Lévézou'}, {valeur:'2', libelle:'SARL Vabre Agri'}, {valeur:'4', libelle:'Bâti-Rouergue'} } }, etats=${ { {valeur:'EN_PREPARATION', libelle:'En préparation'}, {valeur:'PRETE', libelle:'Prête'}, {valeur:'EN_LIVRAISON', libelle:'En livraison'}, {valeur:'LIVREE', libelle:'Livrée'} } }, filtres=${ {client:null, etat:null, dateDebut:null} }">
+        <form th:replace="~{feature/commandes/filtresCommandes :: filtresCommandes(${filtres}, ${clients}, ${etats})}"></form>
+    </div>
+</th:block>
+<code th:fragment="videCode">&lt;form th:replace="~{feature/commandes/filtresCommandes :: filtresCommandes(${commandes.filtres}, ${commandes.clients}, ${commandes.etats})}"&gt;&lt;/form&gt;</code>
+
+<th:block th:fragment="remplis">
+    <div th:with="clients=${ { {valeur:'1', libelle:'Ateliers du Lévézou'}, {valeur:'2', libelle:'SARL Vabre Agri'}, {valeur:'4', libelle:'Bâti-Rouergue'} } }, etats=${ { {valeur:'EN_PREPARATION', libelle:'En préparation'}, {valeur:'PRETE', libelle:'Prête'}, {valeur:'EN_LIVRAISON', libelle:'En livraison'}, {valeur:'LIVREE', libelle:'Livrée'} } }, filtres=${ {client:'4', etat:'PRETE', dateDebut:'2026-10-08'} }">
+        <form th:replace="~{feature/commandes/filtresCommandes :: filtresCommandes(${filtres}, ${clients}, ${etats})}"></form>
+    </div>
+</th:block>
+<code th:fragment="remplisCode">&lt;form th:replace="~{feature/commandes/filtresCommandes :: filtresCommandes(${commandes.filtres}, ${commandes.clients}, ${commandes.etats})}"&gt;&lt;/form&gt;</code>
+
+</body>
+</html>
