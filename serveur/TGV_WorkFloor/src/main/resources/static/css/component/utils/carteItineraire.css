@@ -1,0 +1,65 @@
+/* Composant carte d'itinéraire (component/utils/carteItineraire/carteItineraire.html) : maquette A9 */
+.carte-itineraire {
+    position: relative;
+    isolation: isolate;               /* les calques Leaflet (z-index 400 à 1000) restent sous le header et les menus */
+    min-height: 160px;
+    background: #ECEDE7;
+}
+
+/* Liste des points : visible tant que la carte n'est pas dessinée, puis réservée aux lecteurs d'écran */
+.carte-itineraire__points {
+    margin: 0;
+    padding: 16px 24px 16px 44px;
+    font-size: 14px;
+    line-height: 22px;
+    color: var(--texte, #1A1F24);
+}
+
+.carte-itineraire--active .carte-itineraire__points {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.carte-itineraire__fond {
+    position: absolute;
+    inset: 0;
+    display: none;
+}
+
+.carte-itineraire--active .carte-itineraire__fond {
+    display: block;
+}
+
+/* Marqueurs (L.divIcon) : arrêts numérotés bleus, atelier en carré orange */
+.carte-itineraire__arret,
+.carte-itineraire__depart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    box-sizing: border-box;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 1px 2px rgb(16 24 40 / .3);
+}
+
+.carte-itineraire__arret {
+    border-radius: 50%;
+    background: var(--tgv-bleu, #1E3A5F);
+    color: #FFFFFF;
+    font: 600 12px/1 Roboto, system-ui, sans-serif;
+}
+
+.carte-itineraire__depart {
+    border-radius: 5px;
+    background: var(--tgv-orange, #B85209);
+}
+
+.carte-itineraire .leaflet-control-attribution {
+    font-size: 11px;
+    color: #3C4650;
+}

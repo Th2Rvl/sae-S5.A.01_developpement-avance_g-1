@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant boucle choisie (feature/bouclesDeLivraison/detailBoucle.html),
+  avec la boucle en cours de bouclesExemple (LibrairieController).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="enCours">
+    <div class="librairie__remplir" style="width: 100%; height: 760px">
+        <section th:replace="~{feature/bouclesDeLivraison/detailBoucle :: detailBoucle(${bouclesExemple.boucle})}"></section>
+    </div>
+</th:block>
+<code th:fragment="enCoursCode">&lt;!-- boucle : BouclesVue.Detail --&gt;
+&lt;section th:replace="~{feature/bouclesDeLivraison/detailBoucle :: detailBoucle(${vue.boucle})}"&gt;&lt;/section&gt;</code>
+
+</body>
+</html>

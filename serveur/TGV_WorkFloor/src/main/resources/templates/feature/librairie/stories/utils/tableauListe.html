@@ -38,5 +38,15 @@
 <code th:fragment="videCode">&lt;!-- messageVide : à ne passer que si la liste est vide --&gt;
 &lt;section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(colonnes=${colonnes}, lignes=~{::lignesClients}, messageVide=${#lists.isEmpty(liste.clients) ? 'Aucun client.' : null}, total='0 client', page=1, pages=1)}"&gt;&lt;/section&gt;</code>
 
+<th:block th:fragment="encastre">
+    <section class="carte" style="width: 100%; display: flex; flex-direction: column; max-height: 260px"
+             th:with="colonnes=${ { {libelle:'Nom', largeur:'240px'}, {libelle:'Ville'}, {libelle:'Commandes', type:'nombre'}, {libelle:'Actions', type:'actions'} } }">
+        <header th:replace="~{component/utils/carte/carteEntete :: carteEntete(titre='Carte existante', badgeLibelle='En cours', badgeTon='attention')}"></header>
+        <section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(colonnes=${colonnes}, lignes=~{feature/librairie/stories/utils/tableauListe :: lignesExemple}, nomTableau='Exemple', encastre=true)}"></section>
+    </section>
+</th:block>
+<code th:fragment="encastreCode">&lt;!-- dans une carte déjà existante (ex. arrêts d'une boucle) : pas de seconde carte, prend la hauteur restante --&gt;
+&lt;section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(colonnes=${colonnes}, lignes=~{feature/bouclesDeLivraison/detailBoucle :: lignesArrets}, nomTableau='Arrêts de la boucle', encastre=true)}"&gt;&lt;/section&gt;</code>
+
 </body>
 </html>

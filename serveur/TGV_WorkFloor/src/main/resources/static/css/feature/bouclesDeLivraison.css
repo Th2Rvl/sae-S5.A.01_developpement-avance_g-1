@@ -1,0 +1,125 @@
+/* Feature Boucles de livraison (templates/feature/bouclesDeLivraison/) : maquette A9.
+   Liste des boucles à gauche (300px), boucle choisie à droite ; chaque colonne défile à l'intérieur
+   si l'écran est trop bas, la page, elle, ne défile jamais. */
+
+.boucles {
+    display: grid;
+    flex: 1;
+    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);  /* une ligne à la hauteur de la zone : les colonnes défilent dedans */
+    gap: 24px;
+    align-items: start;
+    min-height: 0;
+}
+
+/* ---------- Liste des boucles (liste.html, elementBoucle.html) ---------- */
+.boucles__liste {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 2px;                     /* laisse la place au contour de la boucle active et à l'ombre */
+    margin: -2px;
+}
+
+.boucles__vide {
+    margin: 0;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.element-boucle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+    padding: 15px 16px 16px;
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow .15s ease;
+}
+
+.element-boucle:hover {
+    box-shadow: 0 4px 8px rgb(16 24 40 / .12);
+}
+
+.element-boucle:focus-visible {
+    outline: 2px solid var(--tgv-orange-vif, #F28C28);
+    outline-offset: 2px;
+}
+
+/* Boucle affichée : contour bleu de 2px dessiné à l'intérieur (pas de décalage du contenu) */
+.element-boucle--active,
+.element-boucle--active:hover {
+    box-shadow: inset 0 0 0 2px var(--tgv-bleu, #1E3A5F);
+}
+
+.element-boucle__entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.element-boucle__date {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+.element-boucle__chiffres {
+    font-size: 14px;
+    line-height: 20px;
+    color: #3C4650;
+}
+
+.element-boucle__methode {
+    font-size: 13px;
+    line-height: 16px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* ---------- Boucle choisie (detailBoucle.html) ---------- */
+.detail-boucle {
+    display: flex;
+    flex-direction: column;
+    height: 100%;                     /* toute la hauteur de la zone : la carte prend la place restante */
+    min-height: 0;
+}
+
+.detail-boucle__chiffres {
+    padding: 8px 24px 20px;
+}
+
+/* Carte de l'itinéraire : prend toute la hauteur laissée par le résumé et la liste des arrêts
+   (au moins 260px) ; la liste est limitée à environ 5 arrêts visibles et défile au-delà. */
+.detail-boucle .carte-itineraire {
+    flex: 1 1 auto;
+    min-height: 260px;
+}
+
+/* Liste des arrêts : en-tête (35px) + 5 lignes (41px), défile à l'intérieur au-delà */
+.detail-boucle .tableau-liste {
+    flex: 0 1 auto;
+    min-height: 120px;
+    max-height: 245px;
+}
+
+/* ---------- Ligne d'arrêt (ligneArret.html) ---------- */
+.ligne-arret__numero {
+    font-weight: 600;
+    color: var(--tgv-bleu, #1E3A5F);
+}
+
+.ligne-arret__retour {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: #5B8DC9;
+    color: #FFFFFF;
+    font-size: 11px;
+    line-height: 1;
+}

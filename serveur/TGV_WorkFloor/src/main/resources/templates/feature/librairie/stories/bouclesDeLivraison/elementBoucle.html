@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant boucle de la liste (feature/bouclesDeLivraison/elementBoucle.html),
+  avec les boucles d'exemple de bouclesExemple (LibrairieController).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="active">
+    <div style="width: 300px">
+        <a th:replace="~{feature/bouclesDeLivraison/elementBoucle :: elementBoucle(${bouclesExemple.boucles[0]})}"></a>
+    </div>
+</th:block>
+<code th:fragment="activeCode">&lt;!-- resume : BouclesVue.Resume ; selectionnee = true : boucle affichée à droite --&gt;
+&lt;a th:replace="~{feature/bouclesDeLivraison/elementBoucle :: elementBoucle(${resume})}"&gt;&lt;/a&gt;</code>
+
+<th:block th:fragment="terminee">
+    <div style="width: 300px">
+        <a th:replace="~{feature/bouclesDeLivraison/elementBoucle :: elementBoucle(${bouclesExemple.boucles[1]})}"></a>
+    </div>
+</th:block>
+<code th:fragment="termineeCode">&lt;a th:replace="~{feature/bouclesDeLivraison/elementBoucle :: elementBoucle(${resume})}"&gt;&lt;/a&gt;</code>
+
+<th:block th:fragment="manuelle">
+    <div style="width: 300px">
+        <a th:replace="~{feature/bouclesDeLivraison/elementBoucle :: elementBoucle(${bouclesExemple.boucles[3]})}"></a>
+    </div>
+</th:block>
+<code th:fragment="manuelleCode">&lt;a th:replace="~{feature/bouclesDeLivraison/elementBoucle :: elementBoucle(${resume})}"&gt;&lt;/a&gt;</code>
+
+</body>
+</html>
