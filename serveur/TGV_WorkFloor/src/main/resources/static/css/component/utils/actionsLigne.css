@@ -1,0 +1,14 @@
+/* Composant actions d'une ligne (component/utils/actionsLigne/actionsLigne.html) */
+.actions-ligne {
+    display: inline-flex;
+    gap: 16px;
+}
+
+/* Action indisponible (ligne verrouillée) : même typographie que .lien, grisée, sans soulignement */
+.actions-ligne__desactive {
+    font-size: 14px;
+    font-weight: 500;
+    color: #A3ACB8;
+    white-space: nowrap;
+    cursor: not-allowed;
+}

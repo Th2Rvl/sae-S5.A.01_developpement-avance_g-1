@@ -8,10 +8,11 @@
     ton     : 'neutre' (défaut, ex. « En préparation ») | 'info' (« Prête »)
               | 'attention' (« En cours », « Avec réserves ») | 'succes' (« Conforme »)
     classes : classes HTML supplémentaires
+    icone   : nom d'une icône (component/utils/icon) affichée avant le texte, ex. 'lock' (« Verrouillée »)
   Usage : <span th:replace="~{component/utils/badge/badge :: badge(libelle='Conforme', ton='succes')}"></span>
 -->
 <span th:fragment="badge"
       th:class="'badge badge--' + (${ton} ?: 'neutre') + (${classes} != null ? ' ' + ${classes} : '')"
-      th:text="${libelle}">En préparation</span>
+      ><th:block th:if="${icone != null}"><svg th:replace="~{component/utils/icon/icon :: icon(${icone})}"></svg></th:block><span th:text="${libelle}">En préparation</span></span>
 </body>
 </html>

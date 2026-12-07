@@ -4,7 +4,7 @@
 <!--
   Atome : icône SVG (tracés exportés de la maquette Figma).
   Usage : <svg th:replace="~{component/utils/icon/icon :: icon('truck')}"></svg>
-  Noms disponibles : truck, layoutGrid, users, clipboard, sun, receipt, route, eye, eyeOff
+  Noms disponibles : truck, layoutGrid, users, clipboard, sun, receipt, route, eye, eyeOff, trash, lock, info, package
   Le trait suit `currentColor` : la couleur se règle en CSS (color), la taille via la classe .icon.
 -->
 <th:block th:fragment="icon(name)" th:switch="${name}">
@@ -61,6 +61,30 @@
         <path d="M2.083 10C2.083 10 5 5 10 5C15 5 17.917 10 17.917 10C17.917 10 15 15 10 15C5 15 2.083 10 2.083 10Z"/>
         <path d="M12.5 10C12.5 11.381 11.381 12.5 10 12.5C8.619 12.5 7.5 11.381 7.5 10C7.5 8.619 8.619 7.5 10 7.5C11.381 7.5 12.5 8.619 12.5 10Z"/>
         <path d="M3.333 3.333L16.667 16.667"/>
+    </svg>
+    <svg th:case="'trash'" class="icon icon--24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M4 7H20"/>
+        <path d="M9 7V4H15V7"/>
+        <path d="M6 7L7 20H17L18 7"/>
+    </svg>
+    <svg th:case="'lock'" class="icon icon--12" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 12" fill="none"
+         stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <rect x="2.25" y="5.25" width="7.5" height="5.25" rx="1"/>
+        <path d="M3.75 5.25V3.75C3.75 2.507 4.757 1.5 6 1.5C7.243 1.5 8.25 2.507 8.25 3.75V5.25"/>
+    </svg>
+    <svg th:case="'info'" class="icon icon--16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none"
+         stroke="currentColor" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="8" cy="8" r="6.667"/>
+        <path d="M8 10.667V8"/>
+        <path d="M8 5.333H8.007"/>
+    </svg>
+    <svg th:case="'package'" class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"
+         stroke="currentColor" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M17.5 6.667L10 2.5L2.5 6.667V13.333L10 17.5L17.5 13.333V6.667Z"/>
+        <path d="M2.5 6.667L10 10.833L17.5 6.667"/>
+        <path d="M10 10.833V17.5"/>
+        <path d="M6.25 4.583L13.75 8.75"/>
     </svg>
 </th:block>
 </body>

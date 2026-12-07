@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant statistique (component/utils/statistique/statistique.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="rangee">
+    <dl class="statistiques" style="width: 100%">
+        <div th:replace="~{component/utils/statistique/statistique :: statistique(valeurStat='72,1 km', libelleStat='distance totale')}"></div>
+        <div th:replace="~{component/utils/statistique/statistique :: statistique(valeurStat='7', libelleStat='arrêts')}"></div>
+        <div th:replace="~{component/utils/statistique/statistique :: statistique(valeurStat='12', libelleStat='colis · 2 053 kg')}"></div>
+        <div th:replace="~{component/utils/statistique/statistique :: statistique(valeurStat='Approchée', libelleStat='algorithme maison', texteStat=true)}"></div>
+    </dl>
+</th:block>
+<code th:fragment="rangeeCode">&lt;dl class="statistiques"&gt;
+    &lt;div th:replace="~{component/utils/statistique/statistique :: statistique(valeurStat='72,1 km', libelleStat='distance totale')}"&gt;&lt;/div&gt;
+    &lt;div th:replace="~{component/utils/statistique/statistique :: statistique(valeurStat='Approchée', libelleStat='algorithme maison', texteStat=true)}"&gt;&lt;/div&gt;
+&lt;/dl&gt;</code>
+
+</body>
+</html>

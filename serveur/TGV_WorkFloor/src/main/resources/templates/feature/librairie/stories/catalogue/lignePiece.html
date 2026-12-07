@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant ligne de pièce (feature/catalogue/lignePiece.html),
+  avec les lignes d'exemple de catalogueExemple (LibrairieController) : CAT-101 verrouillée, CAT-102 modifiable.
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="modifiable">
+    <section class="carte" style="width: 100%">
+        <table class="tableau">
+            <tbody>
+                <tr th:replace="~{feature/catalogue/lignePiece :: lignePiece(${catalogueExemple.pieces[1]})}"></tr>
+            </tbody>
+        </table>
+    </section>
+</th:block>
+<code th:fragment="modifiableCode">&lt;!-- piece : ListeCatalogueVue.Ligne, dans le &lt;tbody&gt; du tableauListe --&gt;
+&lt;tr th:replace="~{feature/catalogue/lignePiece :: lignePiece(${piece})}"&gt;&lt;/tr&gt;</code>
+
+<th:block th:fragment="verrouillee">
+    <section class="carte" style="width: 100%">
+        <table class="tableau">
+            <tbody>
+                <tr th:replace="~{feature/catalogue/lignePiece :: lignePiece(${catalogueExemple.pieces[0]})}"></tr>
+            </tbody>
+        </table>
+    </section>
+</th:block>
+<code th:fragment="verrouilleeCode">&lt;!-- pièce sur une commande non livrée : badge « Verrouillée », actions grisées --&gt;
+&lt;tr th:replace="~{feature/catalogue/lignePiece :: lignePiece(${piece})}"&gt;&lt;/tr&gt;</code>
+
+</body>
+</html>

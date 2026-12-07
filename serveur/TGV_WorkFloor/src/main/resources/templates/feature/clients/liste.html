@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Clients : liste (maquette A2, GET /atelier/clients?q=&page=), insérée par app.html.
+  Données : ${liste} (ListeClientsVue) ; message flash ${message} / ${typeMessage} après un POST.
+  Composants utils : entetePage, bandeauInterruption, barreRecherche, tableauListe (+ pagination).
+  Composant propre à la page, dans ce dossier : ligneClient.html.
+-->
+<section th:fragment="contenu" class="contenu-feature">
+    <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Clients', boutonLibelle='Nouveau client', boutonUrl='/atelier/clients/nouveau', boutonIcone='plus')}"></div>
+
+    <th:block th:if="${message != null}">
+        <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type=${typeMessage}, message=${message})}"></div>
+    </th:block>
+
+    <form th:replace="~{component/utils/barreRecherche/barreRecherche :: barreRecherche(urlRecherche='/atelier/clients', libelleRecherche='Rechercher un client', placeholderRecherche='Rechercher par nom ou ville', valeurRecherche=${liste.recherche})}"></form>
+
+    <th:block th:with="colonnes=${ {
+                           {libelle:'Nom', largeur:'214px'},
+                           {libelle:'Adresse de livraison', largeur:'254px'},
+                           {libelle:'Ville', largeur:'175px'},
+                           {libelle:'Téléphone', largeur:'193px'},
+                           {libelle:'Commandes', type:'nombre'},
+                           {libelle:'Actions', type:'actions'} } },
+                       baseUrl=${'/atelier/clients?q=' + #uris.escapeQueryParam(liste.recherche ?: '') + '&page='}">
+        <section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(
+                     colonnes=${colonnes},
+                     lignes=~{feature/clients/liste :: lignesClients},
+                     messageVide=${#lists.isEmpty(liste.clients) ? (liste.recherche == null ? 'Aucun client pour l’instant.' : 'Aucun client ne correspond à « ' + liste.recherche + ' ».') : null},
+                     nomTableau='Liste des clients',
+                     total=${liste.total == 1 ? '1 client' : liste.total + ' clients'},
+                     page=${liste.page}, pages=${liste.pages},
+                     urlPrecedente=${liste.page > 1 ? baseUrl + (liste.page - 1) : null},
+                     urlSuivante=${liste.page < liste.pages ? baseUrl + (liste.page + 1) : null})}">
+            <th:block th:fragment="lignesClients">
+                <th:block th:each="client : ${liste.clients}">
+                    <tr th:replace="~{feature/clients/ligneClient :: ligneClient(${client})}"></tr>
+                </th:block>
+            </th:block>
+        </section>
+    </th:block>
+</section>
+</body>
+</html>

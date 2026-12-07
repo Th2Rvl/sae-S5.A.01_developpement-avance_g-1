@@ -1,0 +1,43 @@
+/* Composant confirmation (component/utils/confirmation/confirmation.html) : valeurs de la maquette A4 */
+.confirmation {
+    width: 100%;
+    max-width: 520px;
+    margin: 64px auto 0;
+    padding: 32px;
+    background: var(--surface, #FFFFFF);
+    border-radius: 28px;
+    box-shadow: 0 4px 8px rgb(16 24 40 / .12);
+}
+
+.confirmation__icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #FBE4E2;
+    color: var(--erreur, #B3261E);
+}
+
+.confirmation__titre {
+    margin: 16px 0 0;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 32px;
+    color: var(--texte, #1A1F24);
+}
+
+.confirmation__message {
+    margin: 16px 0 0;
+    font-size: 16px;
+    line-height: 24px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.confirmation__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin: 24px 0 0;
+}

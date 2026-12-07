@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories de la ligne du tableau des pièces (feature/commandes/lignePiece.html).
+  Les données sont des maps qui imitent les records de CommandesVue / CommandeVue (mêmes noms de champs).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="avecColis">
+    <div class="pieces-commande" style="width: 100%">
+        <table class="tableau" th:with="piece=${ {reference:'P-0412', designation:'Poutre IPN 200 — 3 m', poids:'96 kg', etat:'Fabriquée', etatTon:'succes', colis:'COL-031', urlModification:'/atelier/pieces'} }">
+            <tbody>
+                <tr th:replace="~{feature/commandes/lignePiece :: lignePiece(${piece})}"></tr>
+            </tbody>
+        </table>
+    </div>
+</th:block>
+<code th:fragment="avecColisCode">&lt;!-- piece : CommandeVue.LignePiece, dans le &lt;tbody&gt; d'un &lt;table class="tableau"&gt; --&gt;
+&lt;tr th:replace="~{feature/commandes/lignePiece :: lignePiece(${piece})}"&gt;&lt;/tr&gt;</code>
+
+<th:block th:fragment="sansColis">
+    <div class="pieces-commande" style="width: 100%">
+        <table class="tableau" th:with="piece=${ {reference:'P-0413', designation:'Platine acier 300 × 300', poids:'18 kg', etat:'En fabrication', etatTon:'attention', colis:null, urlModification:'/atelier/pieces'} }">
+            <tbody>
+                <tr th:replace="~{feature/commandes/lignePiece :: lignePiece(${piece})}"></tr>
+            </tbody>
+        </table>
+    </div>
+</th:block>
+<code th:fragment="sansColisCode">&lt;!-- piece : CommandeVue.LignePiece, dans le &lt;tbody&gt; d'un &lt;table class="tableau"&gt; --&gt;
+&lt;tr th:replace="~{feature/commandes/lignePiece :: lignePiece(${piece})}"&gt;&lt;/tr&gt;</code>
+
+</body>
+</html>

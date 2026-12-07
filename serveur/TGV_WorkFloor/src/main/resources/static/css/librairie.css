@@ -172,3 +172,21 @@ body:has(.librairie) {
     background: #F2F4F7;
     border-radius: 8px;
 }
+
+/* Feature dont le contenu se règle sur la hauteur disponible (ex. Boucles : colonnes qui défilent) :
+   hauteur d'un écran de 900px moins le header, comme dans l'application */
+.librairie__feature--hauteur {
+    display: flex;
+    flex-direction: column;
+    height: 835px;
+}
+
+/* Aperçu d'un composant à hauteur fixe (ex. carte d'itinéraire) : il remplit son cadre */
+.librairie__remplir {
+    display: flex;
+    flex-direction: column;
+}
+
+.librairie__remplir > * {
+    flex: 1;
+}

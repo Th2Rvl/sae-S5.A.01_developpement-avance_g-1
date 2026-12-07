@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Pied de liste : nombre d'éléments à gauche, « Page x sur y » à droite avec les liens
+  vers la page précédente et suivante quand ils existent (ex. « 9 clients · Page 1 sur 1 »).
+  À placer sous un <table class="tableau">, dans la même carte.
+  Paramètres nommés :
+    total         : texte de gauche, ex. '9 clients'
+    page, pages   : page courante (à partir de 1) et nombre de pages
+    urlPrecedente, urlSuivante : chemins de l'application avec leurs paramètres
+                    (ex. '/atelier/clients?page=2'), passés au composant lien ; null = pas de lien
+  Usage :
+    <div th:replace="~{component/utils/pagination/pagination :: pagination(total='9 clients', page=1, pages=1)}"></div>
+-->
+<div th:fragment="pagination" class="pagination">
+    <span class="pagination__total" th:text="${total}">9 clients</span>
+    <nav class="pagination__pages" aria-label="Pagination">
+        <th:block th:if="${urlPrecedente != null}">
+            <a th:replace="~{component/utils/lien/lien :: lien(libelle='‹ Précédente', url=${urlPrecedente})}"></a>
+        </th:block>
+        <span th:text="|Page ${page} sur ${pages}|">Page 1 sur 1</span>
+        <th:block th:if="${urlSuivante != null}">
+            <a th:replace="~{component/utils/lien/lien :: lien(libelle='Suivante ›', url=${urlSuivante})}"></a>
+        </th:block>
+    </nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Barre de filtres de la liste des commandes : formulaire GET (client, état, livraison prévue à partir du).
+  Paramètres :
+    filtres : CommandesVue.Filtres (valeurs actuelles : client, etat, dateDebut)
+    clients : liste de CommandesVue.Option (valeur, libelle)
+    etats   : liste de CommandesVue.Option (valeur, libelle)
+-->
+<form th:fragment="filtresCommandes(filtres, clients, etats)" class="filtres-commandes rangee-champs"
+      method="get" th:action="@{/atelier/commandes}">
+    <div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', vide='Tous les clients', options=${clients}, valeur=${filtres.client}, taille='compact', classes='filtres-commandes__client')}"></div>
+    <div th:replace="~{component/utils/select/select :: select(id='etat', nom='etat', libelle='État', vide='Tous les états', options=${etats}, valeur=${filtres.etat}, taille='compact', classes='filtres-commandes__etat')}"></div>
+    <div th:replace="~{component/utils/champ/champ :: champ(id='dateDebut', nom='dateDebut', libelle='Livraison prévue à partir du', type='date', valeur=${filtres.dateDebut}, taille='compact', classes='filtres-commandes__date')}"></div>
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Filtrer', type='submit')}"></button>
+</form>
+</body>
+</html>

@@ -17,7 +17,7 @@ public record TableauDeBordVue(List<Indicateur> indicateurs, Livraison livraison
     public record Livraison(String titre, List<CommandeLivraison> commandes) {
     }
 
-    /** Ligne du tableau des commandes (ligneCommande.html). */
+    /** Ligne du tableau des commandes (composant ligneCommande). */
     public record CommandeLivraison(String reference, String url, String client,
                                     int piecesFabriquees, int piecesTotal,
                                     String etat, String etatTon) {

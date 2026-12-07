@@ -67,6 +67,12 @@
     color: var(--texte-secondaire, #56606B);
 }
 
+/* ---------- Saisie en chasse fixe : coordonnées GPS (Roboto Mono 14px dans la maquette) ---------- */
+.champ.champ--mono input {
+    font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+}
+
 /* ---------- Textes sous le champ ---------- */
 .champ-aide,
 .message-erreur {

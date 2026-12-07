@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant tableau de liste (component/utils/tableauListe/tableauListe.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="simple">
+    <div style="width: 100%; display: flex; flex-direction: column; max-height: 320px"
+         th:with="colonnes=${ { {libelle:'Nom', largeur:'240px'}, {libelle:'Ville'}, {libelle:'Commandes', type:'nombre'}, {libelle:'Actions', type:'actions'} } }">
+        <section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(colonnes=${colonnes}, lignes=~{feature/librairie/stories/utils/tableauListe :: lignesExemple}, nomTableau='Exemple', total='12 clients', page=1, pages=2, urlSuivante='/librairie?page=2')}"></section>
+    </div>
+</th:block>
+<th:block th:fragment="lignesExemple">
+    <tr th:each="i : ${#numbers.sequence(1, 8)}">
+        <td class="tableau__principal" th:text="${'Client ' + i}">Client 1</td>
+        <td class="tableau__secondaire">12000 Rodez</td>
+        <td class="tableau__nombre" th:text="${i % 3}">1</td>
+        <td class="tableau__actions">
+            <span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier='/librairie', urlSupprimer='/librairie')}"></span>
+        </td>
+    </tr>
+</th:block>
+<code th:fragment="simpleCode">&lt;!-- hauteur limitée ici à 320px : l'en-tête reste collé, les lignes défilent dans la carte --&gt;
+&lt;th:block th:with="colonnes=${ { {libelle:'Nom', largeur:'240px'}, {libelle:'Ville'}, {libelle:'Commandes', type:'nombre'}, {libelle:'Actions', type:'actions'} } }"&gt;
+    &lt;section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(colonnes=${colonnes}, lignes=~{feature/clients/liste :: lignesClients}, nomTableau='Liste des clients', total='12 clients', page=1, pages=2, urlSuivante='/atelier/clients?page=2')}"&gt;
+        &lt;th:block th:fragment="lignesClients"&gt; … des &amp;lt;tr&amp;gt; … &lt;/th:block&gt;
+    &lt;/section&gt;
+&lt;/th:block&gt;</code>
+
+<th:block th:fragment="vide">
+    <div style="width: 100%; display: flex; flex-direction: column"
+         th:with="colonnes=${ { {libelle:'Nom'}, {libelle:'Ville'}, {libelle:'Actions', type:'actions'} } }">
+        <section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(colonnes=${colonnes}, messageVide='Aucun client ne correspond à « Millau ».', nomTableau='Exemple', total='0 client', page=1, pages=1)}"></section>
+    </div>
+</th:block>
+<code th:fragment="videCode">&lt;!-- messageVide : à ne passer que si la liste est vide --&gt;
+&lt;section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(colonnes=${colonnes}, lignes=~{::lignesClients}, messageVide=${#lists.isEmpty(liste.clients) ? 'Aucun client.' : null}, total='0 client', page=1, pages=1)}"&gt;&lt;/section&gt;</code>
+
+<th:block th:fragment="encastre">
+    <section class="carte" style="width: 100%; display: flex; flex-direction: column; max-height: 260px"
+             th:with="colonnes=${ { {libelle:'Nom', largeur:'240px'}, {libelle:'Ville'}, {libelle:'Commandes', type:'nombre'}, {libelle:'Actions', type:'actions'} } }">
+        <header th:replace="~{component/utils/carte/carteEntete :: carteEntete(titre='Carte existante', badgeLibelle='En cours', badgeTon='attention')}"></header>
+        <section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(colonnes=${colonnes}, lignes=~{feature/librairie/stories/utils/tableauListe :: lignesExemple}, nomTableau='Exemple', encastre=true)}"></section>
+    </section>
+</th:block>
+<code th:fragment="encastreCode">&lt;!-- dans une carte déjà existante (ex. arrêts d'une boucle) : pas de seconde carte, prend la hauteur restante --&gt;
+&lt;section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(colonnes=${colonnes}, lignes=~{feature/bouclesDeLivraison/detailBoucle :: lignesArrets}, nomTableau='Arrêts de la boucle', encastre=true)}"&gt;&lt;/section&gt;</code>
+
+</body>
+</html>

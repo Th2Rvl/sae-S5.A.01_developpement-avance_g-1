@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant barre de recherche (component/utils/barreRecherche/barreRecherche.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="vide">
+    <form th:replace="~{component/utils/barreRecherche/barreRecherche :: barreRecherche(urlRecherche='/librairie', libelleRecherche='Rechercher un client', placeholderRecherche='Rechercher par nom ou ville', valeurRecherche=null)}"></form>
+</th:block>
+<code th:fragment="videCode">&lt;form th:replace="~{component/utils/barreRecherche/barreRecherche :: barreRecherche(urlRecherche='/atelier/clients', libelleRecherche='Rechercher un client', placeholderRecherche='Rechercher par nom ou ville', valeurRecherche=${liste.recherche})}"&gt;&lt;/form&gt;</code>
+
+<th:block th:fragment="avecRecherche">
+    <form th:replace="~{component/utils/barreRecherche/barreRecherche :: barreRecherche(urlRecherche='/librairie', libelleRecherche='Rechercher une pièce', placeholderRecherche='Rechercher par référence ou désignation', valeurRecherche='Platine', parametresRecherche=${ { {nom:'filtre', valeur:'modifiables'} } })}"></form>
+</th:block>
+<code th:fragment="avecRechercheCode">&lt;!-- parametresRecherche : paramètres gardés par la recherche (ici l'onglet en cours) --&gt;
+&lt;form th:replace="~{component/utils/barreRecherche/barreRecherche :: barreRecherche(urlRecherche='/atelier/catalogue', libelleRecherche='Rechercher une pièce', placeholderRecherche='Rechercher par référence ou désignation', valeurRecherche=${liste.recherche}, parametresRecherche=${ { {nom:'filtre', valeur:liste.filtre} } })}"&gt;&lt;/form&gt;</code>
+
+</body>
+</html>

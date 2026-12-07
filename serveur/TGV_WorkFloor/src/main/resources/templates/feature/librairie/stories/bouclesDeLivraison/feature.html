@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Story de la page entière de la feature Boucles de livraison (fragment « contenu » de liste.html),
+  telle qu'app.html l'affiche entre la navbar et le header.
+  Données d'exemple fournies par LibrairieController (BoucleService) : bouclesExemple (BouclesVue).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="page">
+    <div class="librairie__feature librairie__feature--hauteur" th:with="vue=${bouclesExemple}">
+        <th:block th:replace="~{feature/bouclesDeLivraison/liste :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="pageCode">&lt;!-- app.html l'insère sous le header quand BoucleController renvoie "app"
+     avec feature = "feature/bouclesDeLivraison/liste" et vue = BouclesVue --&gt;
+&lt;th:block th:replace="~{feature/bouclesDeLivraison/liste :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+</body>
+</html>

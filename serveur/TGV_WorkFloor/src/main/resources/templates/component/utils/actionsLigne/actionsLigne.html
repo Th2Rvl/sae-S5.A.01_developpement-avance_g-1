@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Actions d'une ligne de liste : « Modifier » et « Supprimer » (rouge).
+  Paramètres nommés :
+    urlModifier, urlSupprimer : pages de modification et de confirmation de suppression
+    verrouille                : true = actions grisées et inactives (ex. pièce sur une commande non livrée)
+    raisonVerrou              : explication affichée au survol des actions grisées
+  À placer dans une cellule <td class="tableau__actions">.
+  Usage : <span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier='/atelier/clients/8', urlSupprimer='/atelier/clients/8/supprimer')}"></span>
+-->
+<span th:fragment="actionsLigne" class="actions-ligne">
+    <th:block th:unless="${verrouille}">
+        <a th:replace="~{component/utils/lien/lien :: lien(libelle='Modifier', url=${urlModifier})}"></a>
+        <a th:replace="~{component/utils/lien/lien :: lien(libelle='Supprimer', url=${urlSupprimer}, ton='danger')}"></a>
+    </th:block>
+    <th:block th:if="${verrouille}">
+        <span class="actions-ligne__desactive" aria-disabled="true" th:title="${raisonVerrou}">Modifier</span>
+        <span class="actions-ligne__desactive" aria-disabled="true" th:title="${raisonVerrou}">Supprimer</span>
+    </th:block>
+</span>
+</body>
+</html>

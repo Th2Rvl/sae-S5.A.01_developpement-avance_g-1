@@ -14,7 +14,14 @@
     font-weight: 500;
     text-align: left;
     color: var(--texte-secondaire, #56606B);
-    background: var(--fond, #F2F4F7);
+    /* Fond plus foncé que celui de la page (--fond #F2F4F7) pour détacher l'en-tête,
+       et trait de 1px en bas, plus foncé que les séparateurs de lignes.
+       Le trait est un fond (et non une bordure) : il reste visible quand l'en-tête est collé
+       en haut d'une liste qui défile, et il est dessiné exactement comme celui qui le prolonge
+       sous la barre de défilement (voir .tableau-liste__defilement). */
+    background:
+        linear-gradient(#A3ACB8, #A3ACB8) bottom / 100% 1px no-repeat,
+        #E6EAF0;
 }
 
 .tableau td {
@@ -24,7 +31,103 @@
     vertical-align: middle;
 }
 
+/* La première ligne touche le trait de l'en-tête : pas de second trait */
+.tableau thead + tbody tr:first-child td {
+    border-top: 0;
+}
+
 .tableau__vide {
     color: var(--texte-secondaire, #56606B);
     text-align: center;
+}
+
+/* Colonnes alignées à droite : nombres (ex. « Commandes ») et actions (« Modifier », « Supprimer ») */
+.tableau .tableau__nombre,
+.tableau .tableau__actions {
+    text-align: right;
+}
+
+.tableau .tableau__actions {
+    white-space: nowrap;
+}
+
+/* Cellules : texte principal de la ligne (nom, désignation) et texte discret (adresse, matière) */
+.tableau__principal {
+    font-weight: 500;
+}
+
+.tableau__secondaire {
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* ---------- Tableau de liste dans une carte (component/utils/tableauListe) ----------
+   Hauteur naturelle (8 lignes par page) ; sur un écran trop bas, la carte rétrécit
+   et seul le tableau défile à l'intérieur, la page, elle, ne défile jamais. */
+.tableau-liste {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+}
+
+/* Encastré dans une carte (ex. arrêts d'une boucle) : prend la hauteur restante de la carte */
+.tableau-liste--encastre {
+    flex: 1 1 auto;
+}
+
+.tableau-liste__defilement {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    /* Fond de l'en-tête (35px) et son trait (1px, dessiné par-dessus le gris) prolongés sous la colonne
+       de la barre de défilement : sans eux, un coin blanc apparaît à droite de l'en-tête. Le gris couvre
+       toute la hauteur, sous le trait, pour qu'aucun pixel blanc ne passe entre les deux quand l'écran
+       est agrandi (125 %…). Même technique que .tableau th. Fond fixe pendant le défilement. */
+    background:
+        linear-gradient(#A3ACB8, #A3ACB8) 0 34px / 100% 1px no-repeat,
+        linear-gradient(#E6EAF0, #E6EAF0) 0 0 / 100% 35px no-repeat;
+}
+
+/* Barre de défilement : poignée arrondie, sans flèches, qui commence sous l'en-tête (35px).
+   Chrome / Edge : pseudo-éléments ::-webkit-scrollbar (ignorés si scrollbar-color est défini). */
+.tableau-liste__defilement::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.tableau-liste__defilement::-webkit-scrollbar-track {
+    margin-top: 35px;
+    background: transparent;
+}
+
+.tableau-liste__defilement::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background: #C5CCD6;
+    background-clip: padding-box;
+}
+
+.tableau-liste__defilement::-webkit-scrollbar-thumb:hover {
+    background-color: #A3ACB8;
+}
+
+.tableau-liste__defilement::-webkit-scrollbar-button,
+.tableau-liste__defilement::-webkit-scrollbar-corner {
+    display: none;
+    background: transparent;
+}
+
+/* Firefox : pas de ::-webkit-scrollbar, barre fine aux mêmes couleurs */
+@supports not selector(::-webkit-scrollbar) {
+    .tableau-liste__defilement {
+        scrollbar-width: thin;
+        scrollbar-color: #C5CCD6 transparent;
+    }
+}
+
+.tableau-liste__defilement thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    white-space: nowrap;             /* en-tête toujours sur une ligne (35px), aligné sur le fond prolongé */
 }
