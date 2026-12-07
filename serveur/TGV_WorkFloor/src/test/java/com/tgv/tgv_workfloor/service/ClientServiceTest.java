@@ -14,6 +14,8 @@ import com.tgv.tgv_workfloor.dto.ClientFormulaire;
 import com.tgv.tgv_workfloor.dto.ListeClientsVue;
 import com.tgv.tgv_workfloor.exception.ClientIntrouvableException;
 import com.tgv.tgv_workfloor.exception.ClientNonSupprimableException;
+import com.tgv.tgv_workfloor.model.converter.EtatCommandeConverter;
+import com.tgv.tgv_workfloor.model.enums.EtatCommande;
 import com.tgv.tgv_workfloor.repository.ClientRepository;
 
 import jakarta.persistence.EntityManager;
@@ -209,7 +211,8 @@ class ClientServiceTest {
 
     private void commande(int idClient) {
         clientRepository.flush();
-        jdbc.update("INSERT INTO COMMANDE (id_client, date_saisie, date_prevue, etat) "
-                + "VALUES (?, '2026-09-20 10:00:00', '2026-10-01', 'EN_FABRICATION')", idClient);
+        jdbc.update("INSERT INTO COMMANDE (id_client, date_saisie, date_prevue, id_etat_commande) "
+                + "VALUES (?, '2026-09-20 10:00:00', '2026-10-01', ?)", idClient,
+                new EtatCommandeConverter().convertToDatabaseColumn(EtatCommande.EN_FABRICATION));
     }
 }
