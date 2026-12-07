@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Formulaire en ligne « choisir une valeur puis valider » (maquette A7 : « Changer l'état » + « OK ») :
+  champs cachés (composant champsCaches), une liste déroulante (composant select, compact) et un bouton
+  (composant bouton, contour, petit).
+  À placer dans une cellule de tableau ; chaque ligne est son propre formulaire (POST).
+  Paramètres nommés :
+    urlAction     : adresse du POST, ex. '/atelier/pieces/2053/etat'
+    idChamp       : id de la liste, unique dans la page, ex. 'etat-2053'
+    nomChamp      : nom du paramètre envoyé, ex. 'etat'
+    libelleChamp  : libellé lu par les lecteurs d'écran (masqué à l'écran), ex. 'Nouvel état de P-2053'
+    options       : choix de la liste (valeur, libelle), voir le composant select
+    valeur        : choix sélectionné par défaut
+    champsCaches  : paramètres à renvoyer tels quels, liste de maps {nom, valeur}
+                    (ex. l'onglet et la page d'origine, pour y revenir après l'envoi), voir le composant champsCaches
+  Usage : <form th:replace="~{component/utils/changerEtat/changerEtat :: changerEtat(urlAction='/atelier/pieces/2053/etat', idChamp='etat-2053', nomChamp='etat', libelleChamp='Nouvel état de P-2053', options=${piece.choix}, valeur=${piece.etatSuivant})}"></form>
+-->
+<form th:fragment="changerEtat" class="changer-etat" method="post" th:action="@{${urlAction}}">
+    <th:block th:replace="~{component/utils/champsCaches/champsCaches :: champsCaches(champs=${champsCaches})}"></th:block>
+    <div th:replace="~{component/utils/select/select :: select(id=${idChamp}, nom=${nomChamp}, libelle=${libelleChamp}, options=${options}, valeur=${valeur}, taille='compact', classes='changer-etat__champ')}"></div>
+    <button th:replace="~{component/utils/button/bouton :: bouton(libelle='OK', variante='contour', taille='petit', type='submit')}"></button>
+</form>
+</body>
+</html>

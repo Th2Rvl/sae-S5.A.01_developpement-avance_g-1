@@ -48,16 +48,14 @@ public class ClientService {
                         || c.ville().toLowerCase(Locale.FRENCH).contains(filtreMinuscule))
                 .toList();
 
-        int pages = Math.max(1, (resultat.size() + TAILLE_PAGE - 1) / TAILLE_PAGE);
-        int pageCourante = Math.min(Math.max(page, 1), pages);
-        List<ListeClientsVue.Ligne> lignes = resultat.stream()
-                .skip((long) (pageCourante - 1) * TAILLE_PAGE)
-                .limit(TAILLE_PAGE)
+        PageDeListe<ClientExemple> decoupage = PageDeListe.decouper(resultat, page, TAILLE_PAGE);
+        List<ListeClientsVue.Ligne> lignes = decoupage.elements().stream()
                 .map(c -> new ListeClientsVue.Ligne(c.id(), c.nom(), c.adresseNumeroVoie(),
                         c.codePostal() + " " + c.ville(), c.telephone(), c.commandes()))
                 .toList();
 
-        return new ListeClientsVue(lignes, resultat.size(), pageCourante, pages, filtre.isEmpty() ? null : filtre);
+        return new ListeClientsVue(lignes, decoupage.total(), decoupage.page(), decoupage.pages(),
+                filtre.isEmpty() ? null : filtre);
     }
 
     /** Ligne du client (id, nom…), ou ClientIntrouvableException (404). */

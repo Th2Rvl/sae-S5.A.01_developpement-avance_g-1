@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Ligne du tableau du suivi des pièces (maquette A7) : référence, désignation, commande, client, poids,
+  livraison, état (badge) et changement d'état.
+  Composants utils : reference, badge, changerEtat.
+  Paramètres :
+    piece  : SuiviPiecesVue.Ligne
+    onglet : onglet actif de la liste (renvoyé au POST pour y revenir)
+    page   : page affichée (idem)
+-->
+<tr th:fragment="ligneSuiviPiece(piece, onglet, page)">
+    <td><span th:replace="~{component/utils/reference/reference :: reference(texte=${piece.reference}, url=null)}"></span></td>
+    <td th:text="${piece.designation}">Garde-corps 2,5 m</td>
+    <td><a th:replace="~{component/utils/reference/reference :: reference(texte=${piece.commande}, url=${piece.urlCommande})}"></a></td>
+    <td th:text="${piece.client}">Bâti-Rouergue</td>
+    <td class="tableau__nombre" th:text="${piece.poids}">96 kg</td>
+    <td th:text="${piece.livraison}">08/10</td>
+    <td><span th:replace="~{component/utils/badge/badge :: badge(libelle=${piece.etat}, ton=${piece.etatTon})}"></span></td>
+    <td>
+        <form th:replace="~{component/utils/changerEtat/changerEtat :: changerEtat(
+                 urlAction=${'/atelier/pieces/' + piece.id + '/etat'},
+                 idChamp=${'etat-' + piece.id},
+                 nomChamp='etat',
+                 libelleChamp=${'Nouvel état de ' + piece.reference},
+                 options=${piece.choix},
+                 valeur=${piece.etatSuivant},
+                 champsCaches=${ { {nom:'onglet', valeur:onglet}, {nom:'page', valeur:page} } })}"></form>
+    </td>
+</tr>
+</body>
+</html>

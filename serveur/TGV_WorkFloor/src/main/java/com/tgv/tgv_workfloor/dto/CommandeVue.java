@@ -2,7 +2,6 @@ package com.tgv.tgv_workfloor.dto;
 
 import java.util.List;
 
-import com.tgv.tgv_workfloor.dto.CommandesVue.Option;
 
 /**
  * Données affichées par la page Commande et ses pièces (templates/feature/commandes/commande.html).

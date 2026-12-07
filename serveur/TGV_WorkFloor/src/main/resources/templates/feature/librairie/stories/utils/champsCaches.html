@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant champs cachés (component/utils/champsCaches/champsCaches.html).
+  Les champs sont invisibles : l'aperçu les place dans un formulaire et rappelle ce qui est envoyé.
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="simple">
+    <form action="#" class="changer-etat">
+        <th:block th:replace="~{component/utils/champsCaches/champsCaches :: champsCaches(champs=${ { {nom:'onglet', valeur:'A_FAIRE'}, {nom:'page', valeur:2}, {nom:'filtre', valeur:null} } })}"></th:block>
+        <p class="champ-aide">Champs cachés rendus : onglet=A_FAIRE et page=2 (filtre, null, n’est pas rendu).</p>
+    </form>
+</th:block>
+<code th:fragment="simpleCode">&lt;!-- dans un &lt;form&gt; : renvoie l'onglet et la page d'origine ; une valeur null n'est pas rendue --&gt;
+&lt;th:block th:replace="~{component/utils/champsCaches/champsCaches :: champsCaches(champs=${ { {nom:'onglet', valeur:onglet}, {nom:'page', valeur:page} } })}"&gt;&lt;/th:block&gt;</code>
+
+</body>
+</html>

@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.tgv.tgv_workfloor.dto.ListeCatalogueVue;
+import com.tgv.tgv_workfloor.dto.MessageFlash;
 import com.tgv.tgv_workfloor.dto.PieceFormulaire;
 import com.tgv.tgv_workfloor.service.CatalogueService;
 
@@ -68,7 +69,7 @@ public class CatalogueController {
     public String modifier(@PathVariable Integer id, Model model, RedirectAttributes redirection) {
         ListeCatalogueVue.Ligne ligne = catalogueService.trouver(id);
         if (ligne.verrouillee()) {
-            flash(redirection, "erreur", catalogueService.messageVerrouillee(ligne));
+            MessageFlash.erreur(catalogueService.messageVerrouillee(ligne)).ajouterA(redirection);
             return REDIRECTION_LISTE;
         }
         model.addAttribute("piece", catalogueService.formulaire(id));
@@ -86,9 +87,9 @@ public class CatalogueController {
             return pageFormulaire(model, piece.getId() == null ? "Nouvelle pièce" : libellePiece(piece));
         }
         String designation = piece.getDesignation().trim();
-        flash(redirection, "succes", piece.getId() == null
+        MessageFlash.succes(piece.getId() == null
                 ? "Pièce « " + designation + " » ajoutée au catalogue."
-                : "Pièce « " + designation + " » enregistrée.");
+                : "Pièce « " + designation + " » enregistrée.").ajouterA(redirection);
         return REDIRECTION_LISTE;
     }
 
@@ -97,7 +98,7 @@ public class CatalogueController {
     public String confirmerSuppression(@PathVariable Integer id, Model model, RedirectAttributes redirection) {
         ListeCatalogueVue.Ligne piece = catalogueService.trouver(id);
         if (piece.verrouillee()) {
-            flash(redirection, "erreur", catalogueService.messageVerrouillee(piece));
+            MessageFlash.erreur(catalogueService.messageVerrouillee(piece)).ajouterA(redirection);
             return REDIRECTION_LISTE;
         }
         model.addAttribute("piece", piece);
@@ -112,9 +113,9 @@ public class CatalogueController {
     public String supprimer(@PathVariable Integer id, RedirectAttributes redirection) {
         ListeCatalogueVue.Ligne piece = catalogueService.trouver(id);
         if (piece.verrouillee()) {
-            flash(redirection, "erreur", catalogueService.messageVerrouillee(piece));
+            MessageFlash.erreur(catalogueService.messageVerrouillee(piece)).ajouterA(redirection);
         } else {
-            flash(redirection, "succes", "Pièce « " + piece.designation() + " » retirée du catalogue.");
+            MessageFlash.succes("Pièce « " + piece.designation() + " » retirée du catalogue.").ajouterA(redirection);
         }
         return REDIRECTION_LISTE;
     }
@@ -135,10 +136,5 @@ public class CatalogueController {
         model.addAttribute("pageActive", PAGE_ACTIVE);
         model.addAttribute("filAriane", filAriane);
         return "app";
-    }
-
-    private void flash(RedirectAttributes redirection, String type, String message) {
-        redirection.addFlashAttribute("typeMessage", type);
-        redirection.addFlashAttribute("message", message);
     }
 }

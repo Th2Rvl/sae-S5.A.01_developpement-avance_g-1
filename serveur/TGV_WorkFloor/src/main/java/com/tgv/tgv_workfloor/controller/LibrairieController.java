@@ -12,6 +12,7 @@ import com.tgv.tgv_workfloor.dto.ClientFormulaire;
 import com.tgv.tgv_workfloor.dto.PieceFormulaire;
 import com.tgv.tgv_workfloor.service.BoucleService;
 import com.tgv.tgv_workfloor.service.CatalogueService;
+import com.tgv.tgv_workfloor.service.SuiviPieceService;
 
 /** Page de test des composants (style Storybook), réservée au développement. */
 @Controller
@@ -21,10 +22,13 @@ public class LibrairieController {
 
     private final CatalogueService catalogueService;
     private final BoucleService boucleService;
+    private final SuiviPieceService suiviPieceService;
 
-    public LibrairieController(CatalogueService catalogueService, BoucleService boucleService) {
+    public LibrairieController(CatalogueService catalogueService, BoucleService boucleService,
+                               SuiviPieceService suiviPieceService) {
         this.catalogueService = catalogueService;
         this.boucleService = boucleService;
+        this.suiviPieceService = suiviPieceService;
     }
 
     @GetMapping("/librairie")
@@ -36,6 +40,9 @@ public class LibrairieController {
         ajouterCatalogueExemple(model);
         // Boucles de la maquette A9 (la boucle en cours est affichée à droite)
         model.addAttribute("bouclesExemple", boucleService.page(null));
+        // Groupe Suivi des pièces : première page (toutes les pièces) et onglet Livrées
+        model.addAttribute("suiviExemple", suiviPieceService.lister(null, 1));
+        model.addAttribute("suiviLivreesExemple", suiviPieceService.lister("LIVREE", 1));
         return "app";
     }
 
