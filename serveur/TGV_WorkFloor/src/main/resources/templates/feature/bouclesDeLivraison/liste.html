@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Boucles de livraison (maquette A9, GET /atelier/boucles et /atelier/boucles/{id}), insérée par app.html.
+  Données : ${vue} (BouclesVue) : liste des boucles à gauche, boucle choisie à droite.
+  Composants propres à la page, dans ce dossier : elementBoucle.html, detailBoucle.html, ligneArret.html.
+  Charge Leaflet (CDN) pour le composant utils carteItineraire.
+-->
+<section th:fragment="contenu" class="contenu-feature">
+    <link rel="stylesheet" th:href="@{/css/feature/bouclesDeLivraison.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
+    <script th:src="@{/js/component/utils/carteItineraire.js}"></script>
+
+    <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Boucles de livraison')}"></div>
+
+    <div class="boucles">
+        <nav class="boucles__liste" aria-label="Boucles de livraison">
+            <th:block th:each="resume : ${vue.boucles}">
+                <a th:replace="~{feature/bouclesDeLivraison/elementBoucle :: elementBoucle(${resume})}"></a>
+            </th:block>
+            <p th:if="${#lists.isEmpty(vue.boucles)}" class="boucles__vide">Aucune boucle de livraison pour l’instant.</p>
+        </nav>
+
+        <th:block th:if="${vue.boucle != null}">
+            <section th:replace="~{feature/bouclesDeLivraison/detailBoucle :: detailBoucle(${vue.boucle})}"></section>
+        </th:block>
+    </div>
+</section>
+</body>
+</html>

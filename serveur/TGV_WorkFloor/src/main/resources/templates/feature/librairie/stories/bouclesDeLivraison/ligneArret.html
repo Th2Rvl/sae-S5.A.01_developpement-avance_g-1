@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant ligne d'arrêt (feature/bouclesDeLivraison/ligneArret.html),
+  avec la boucle en cours de bouclesExemple (LibrairieController).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="arret">
+    <section class="carte" style="width: 100%">
+        <table class="tableau">
+            <tbody>
+                <tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${bouclesExemple.boucle.arrets[0]})}"></tr>
+            </tbody>
+        </table>
+    </section>
+</th:block>
+<code th:fragment="arretCode">&lt;!-- arret : BouclesVue.Arret, dans le &lt;tbody&gt; du tableauListe des arrêts --&gt;
+&lt;tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${arret})}"&gt;&lt;/tr&gt;</code>
+
+<th:block th:fragment="retour">
+    <section class="carte" style="width: 100%">
+        <table class="tableau">
+            <tbody>
+                <tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${bouclesExemple.boucle.retour})}"></tr>
+            </tbody>
+        </table>
+    </section>
+</th:block>
+<code th:fragment="retourCode">&lt;!-- retour à l'atelier : numero = 0 --&gt;
+&lt;tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${boucle.retour})}"&gt;&lt;/tr&gt;</code>
+
+</body>
+</html>

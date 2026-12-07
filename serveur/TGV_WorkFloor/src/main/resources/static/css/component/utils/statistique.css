@@ -1,0 +1,33 @@
+/* Composant statistique (component/utils/statistique/statistique.html) : maquette A9 */
+.statistiques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 16px;
+    margin: 0;
+}
+
+.statistique {
+    display: flex;
+    flex-direction: column-reverse;   /* valeur au-dessus, libellé dessous (le <dt> reste avant le <dd>) */
+    gap: 2px;
+    min-width: 0;
+}
+
+.statistique__valeur {
+    margin: 0;
+    font-size: 24px;
+    line-height: 32px;
+    color: var(--texte, #1A1F24);
+    white-space: nowrap;
+}
+
+.statistique--texte .statistique__valeur {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.statistique__libelle {
+    font-size: 13px;
+    line-height: 15px;
+    color: var(--texte-secondaire, #56606B);
+}
