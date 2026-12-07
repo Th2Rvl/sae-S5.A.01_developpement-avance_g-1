@@ -14,4 +14,10 @@ spring:
       ddl-auto: validate   # voir le point 4
       naming:              # garde les noms écrits dans @Table/@Column (UTILISATEUR, pas utilisateur) :
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl  # MySQL Linux distingue la casse
-    open-in-view: false  
+    open-in-view: false
+
+# Propriétés propres à l'application (hors "spring:")
+tgv:
+  jwt:
+    secret: ${JWT_SECRET}          # au moins 32 caractères ; pas de valeur par défaut : l'API refuse de démarrer sans
+    duree-validite: 12h            # une journée de tournée
