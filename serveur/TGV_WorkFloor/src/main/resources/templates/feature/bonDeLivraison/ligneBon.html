@@ -27,6 +27,8 @@
                   th:text="${bon.client}">Garage Fabre PL</span>
             <span th:if="${bon.reference != null}"
                   th:replace="~{component/utils/reference/reference :: reference(texte=${bon.reference}, classes='bon-ligne__reference')}"></span>
+            <span th:if="${bon.reference == null}"
+                  class="bon-ligne__reference-absente">Pas encore établi</span>
         </div>
     </td>
     <td class="bon-ligne__heure"

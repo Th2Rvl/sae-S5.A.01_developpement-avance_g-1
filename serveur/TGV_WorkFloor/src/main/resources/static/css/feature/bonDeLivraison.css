@@ -111,8 +111,18 @@
     font-size: 12px;
     line-height: 16px;
     font-weight: 400;
+    color: var(--tgv-bleu, #1E3A5F);
+    text-overflow: ellipsis;
+}
+
+/* Bon pas encore établi : même place que la référence, en gris */
+.bon-ligne__reference-absente {
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 16px;
     color: var(--texte-secondaire, #56606B);
     text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* ---------- Heure ---------- */
@@ -123,6 +133,53 @@
 
 .bon-ligne__heure--vide {
     color: var(--texte-secondaire, #56606B);
+}
+
+/* ---------- Page Bons de livraison (bonDeLivraison.html) ---------- */
+.bons-de-livraison {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px;
+}
+
+/* Titre à gauche, filtre de tournée à droite, alignés sur le bas */
+.bons-de-livraison__entete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.bons-de-livraison__filtre {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    margin: 0;
+}
+
+.bons-de-livraison__select {
+    width: 260px;
+}
+
+/* Liste des bons à gauche, détail du bon sélectionné à droite (556 px chacune) */
+.bons-de-livraison__contenu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1100px) {
+    .bons-de-livraison__contenu {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Aucun bon sélectionné : la liste occupe toute la largeur */
+.bons-de-livraison__contenu--sansDetail {
+    grid-template-columns: 1fr;
 }
 
 /* ---------- Détail d'un bon (detailBon.html) ---------- */
@@ -139,8 +196,10 @@
 
 /* Référence en tête de panneau : même échelle que le nom du client */
 .detail-bon__reference {
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+    color: var(--tgv-bleu, #1E3A5F);
 }
 
 /* Le composant titre garde la sémantique <h3>, la taille suit la densité du panneau */
@@ -219,13 +278,15 @@
 }
 
 .detail-bon__colis-reference {
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--tgv-bleu, #1E3A5F);
 }
 
 .detail-bon__colis-masse {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 500;
-    line-height: 18px;
+    line-height: 20px;
     color: var(--texte, #1A1F24);
 }
 

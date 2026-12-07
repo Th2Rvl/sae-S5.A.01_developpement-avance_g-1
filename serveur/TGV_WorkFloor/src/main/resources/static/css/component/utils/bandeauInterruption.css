@@ -33,18 +33,18 @@
 
 /* ---------- Types : fond clair, texte de la même teinte en plus foncé ---------- */
 .bandeau--succes {
-    --bandeau-fond: #EAF5EE;
-    --bandeau-texte: #14532D;
+    --bandeau-fond: #E1F2E7;
+    --bandeau-texte: #1B6E3F;
 }
 
 .bandeau--erreur {
-    --bandeau-fond: #FBEAE9;
-    --bandeau-texte: #8C1D18;
+    --bandeau-fond: #FBE4E2;
+    --bandeau-texte: #B3261E;
 }
 
 .bandeau--avertissement {
-    --bandeau-fond: #FCF2E6;
-    --bandeau-texte: #7A3306;
+    --bandeau-fond: #FCEBDD;
+    --bandeau-texte: #6E3106;
 }
 
 .bandeau--information {

@@ -44,11 +44,15 @@
         </div>
     </div>
 
+    <hr class="detail-bon__separateur">
+
     <!-- Réserves éventuelles -->
     <th:block th:if="${!#strings.isEmpty(bon.reserves)}">
         <span th:replace="~{component/utils/label/label :: label(libelle='Réserves', classes='detail-bon__intertitre')}"></span>
         <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(message=${bon.reserves}, type='avertissement', classes='detail-bon__reserve')}"></div>
     </th:block>
+
+    <hr class="detail-bon__separateur">
 
     <!-- Colis remis et pièces qu'ils contiennent -->
     <span th:replace="~{component/utils/label/label :: label(libelle=|Colis remis (${#lists.size(bon.colis)})|, classes='detail-bon__intertitre')}"></span>
