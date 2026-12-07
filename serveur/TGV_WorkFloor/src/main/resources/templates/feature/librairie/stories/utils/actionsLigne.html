@@ -18,5 +18,18 @@
 </th:block>
 <code th:fragment="verrouilleesCode">&lt;span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier=…, urlSupprimer=…, verrouille=true, raisonVerrou='Sur la commande CMD-0191, pas encore livrée')}"&gt;&lt;/span&gt;</code>
 
+<th:block th:fragment="modale">
+    <span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier='/librairie', urlSupprimer='/librairie', modaleSupprimer='story-modale-actions', titreSuppression='Supprimer « Scierie Marty » ?')}"></span>
+    <dialog th:replace="~{component/utils/modaleConfirmation/modaleConfirmation :: modaleConfirmation(idModale='story-modale-actions', titreModale='Supprimer ce client ?', messageModale='Cette action est définitive.')}"></dialog>
+</th:block>
+<code th:fragment="modaleCode">&lt;!-- « Supprimer » ouvre la modale de la page (composant modaleConfirmation) au lieu d'un lien --&gt;
+&lt;span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier=…, urlSupprimer=${'/atelier/clients/' + client.id + '/supprimer'}, modaleSupprimer='modale-suppression-client', titreSuppression=${'Supprimer « ' + client.nom + ' » ?'})}"&gt;&lt;/span&gt;</code>
+
+<th:block th:fragment="nonSupprimable">
+    <span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier='/librairie', urlSupprimer='/librairie', modaleSupprimer='story-modale-actions', raisonNonSupprimable='Suppression impossible : 2 commandes lui sont rattachées')}"></span>
+</th:block>
+<code th:fragment="nonSupprimableCode">&lt;!-- seul « Supprimer » est grisé, l'explication s'affiche au survol --&gt;
+&lt;span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier=…, urlSupprimer=…, raisonNonSupprimable='Suppression impossible : 2 commandes lui sont rattachées')}"&gt;&lt;/span&gt;</code>
+
 </body>
 </html>

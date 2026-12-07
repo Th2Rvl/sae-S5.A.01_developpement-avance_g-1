@@ -30,6 +30,8 @@
              {id:'utils', nom:'Utils', chemin:'component/utils', composants:{
                  {id:'actionsLigne', nom:'Actions d’une ligne', variantes:{
                      {id:'actives', nom:'Modifier et Supprimer'},
+                     {id:'modale', nom:'Supprimer ouvre une modale'},
+                     {id:'nonSupprimable', nom:'Suppression impossible'},
                      {id:'verrouillees', nom:'Verrouillées'}
                  }},
                  {id:'badge', nom:'Badge', variantes:{
@@ -110,6 +112,10 @@
                  {id:'lien', nom:'Lien', variantes:{
                      {id:'simple', nom:'Lien simple'},
                      {id:'danger', nom:'Danger'}
+                 }},
+                 {id:'modaleConfirmation', nom:'Modale de confirmation', variantes:{
+                     {id:'ouverte', nom:'Ouverte'},
+                     {id:'declencheur', nom:'Ouverte par un bouton'}
                  }},
                  {id:'noteInfo', nom:'Note d’information', variantes:{
                      {id:'simple', nom:'Simple'}
@@ -221,8 +227,7 @@
              {id:'clients', nom:'Clients', chemin:'feature/clients', composants:{
                  {id:'feature', nom:'Feature complète', variantes:{
                      {id:'liste', nom:'Liste (A2)'},
-                     {id:'formulaire', nom:'Formulaire avec erreur (A3)'},
-                     {id:'suppression', nom:'Confirmation de suppression (A4)'}
+                     {id:'formulaire', nom:'Formulaire avec erreur (A3)'}
                  }},
                  {id:'formulaireClient', nom:'Formulaire client', variantes:{
                      {id:'erreur', nom:'Avec erreur de validation'}
