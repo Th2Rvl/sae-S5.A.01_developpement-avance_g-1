@@ -23,6 +23,12 @@ class TableauDeBordController {
         this.tableauDeBordService = tableauDeBordService;
     }
 
+    /** GET / : la racine du site mène au tableau de bord. */
+    @GetMapping("/")
+    public String racine() {
+        return "redirect:/atelier";
+    }
+
     @GetMapping("/atelier")
     public String afficher(Model model) {
         model.addAttribute("feature", FEATURE);
