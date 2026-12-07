@@ -71,6 +71,13 @@
                      {id:'compact', nom:'Compact (barre de filtres)'},
                      {id:'gps', nom:'Coordonnée GPS (chasse fixe)'}
                  }},
+                 {id:'champsCaches', nom:'Champs cachés', variantes:{
+                     {id:'simple', nom:'Onglet et page renvoyés'}
+                 }},
+                 {id:'changerEtat', nom:'Changer l’état', variantes:{
+                     {id:'suivant', nom:'État suivant proposé'},
+                     {id:'dernier', nom:'Dernier état (livrée)'}
+                 }},
                  {id:'confirmation', nom:'Confirmation', variantes:{
                      {id:'suppression', nom:'Suppression'}
                  }},
@@ -229,7 +236,19 @@
                  }}
              }}
              },
-             catalogue=${ {groupeUtils, groupeClients, groupeCatalogue, groupeTableauDeBord, groupeCommandes} }">
+             groupePieces=${
+             {id:'pieces', nom:'Suivi des pièces', chemin:'feature/pieces', composants:{
+                 {id:'feature', nom:'Feature complète', variantes:{
+                     {id:'liste', nom:'Liste (A7)'},
+                     {id:'message', nom:'Après un changement d’état'}
+                 }},
+                 {id:'ligneSuiviPiece', nom:'Ligne du suivi', variantes:{
+                     {id:'aFaire', nom:'À faire'},
+                     {id:'livree', nom:'Livrée'}
+                 }}
+             }}
+             },
+             catalogue=${ {groupeUtils, groupeClients, groupeCatalogue, groupeTableauDeBord, groupeCommandes, groupePieces} }">
     <link rel="stylesheet" th:href="@{/css/librairie.css}">
     <!-- Feuilles des features présentées (les composants utils sont chargés par app.html) -->
     <link rel="stylesheet" th:href="@{/css/feature/tableauDeBord.css}">

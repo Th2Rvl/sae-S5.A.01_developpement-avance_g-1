@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant ligne du suivi des pièces (feature/pieces/ligneSuiviPiece.html), maquette A7,
+  avec les lignes d'exemple de LibrairieController : suiviExemple (première page) et suiviLivreesExemple (onglet Livrées).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="aFaire">
+    <section class="carte" style="width: 100%">
+        <table class="tableau">
+            <tbody>
+                <tr th:replace="~{feature/pieces/ligneSuiviPiece :: ligneSuiviPiece(${suiviExemple.pieces[0]}, 'TOUTES', 1)}"></tr>
+            </tbody>
+        </table>
+    </section>
+</th:block>
+<code th:fragment="aFaireCode">&lt;!-- piece : SuiviPiecesVue.Ligne, dans le &lt;tbody&gt; du tableauListe ; onglet et page renvoyés au POST --&gt;
+&lt;tr th:replace="~{feature/pieces/ligneSuiviPiece :: ligneSuiviPiece(${piece}, ${liste.etat}, ${liste.page})}"&gt;&lt;/tr&gt;</code>
+
+<th:block th:fragment="livree">
+    <section class="carte" style="width: 100%">
+        <table class="tableau">
+            <tbody>
+                <tr th:replace="~{feature/pieces/ligneSuiviPiece :: ligneSuiviPiece(${suiviLivreesExemple.pieces[0]}, 'LIVREE', 1)}"></tr>
+            </tbody>
+        </table>
+    </section>
+</th:block>
+<code th:fragment="livreeCode">&lt;!-- pièce livrée : badge vert, seul l'état « Livrée » est proposé --&gt;
+&lt;tr th:replace="~{feature/pieces/ligneSuiviPiece :: ligneSuiviPiece(${piece}, ${liste.etat}, ${liste.page})}"&gt;&lt;/tr&gt;</code>
+
+</body>
+</html>

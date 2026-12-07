@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant changer l'état (component/utils/changerEtat/changerEtat.html), maquette A7.
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="suivant">
+    <form th:replace="~{component/utils/changerEtat/changerEtat :: changerEtat(
+             urlAction='/librairie', idChamp='etat-2053', nomChamp='etat', libelleChamp='Nouvel état de P-2053',
+             options=${ { {valeur:'EN_FABRICATION', libelle:'En fabrication'}, {valeur:'FABRIQUEE', libelle:'Fabriquée'}, {valeur:'LIVREE', libelle:'Livrée'} } },
+             valeur='EN_FABRICATION',
+             champsCaches=${ { {nom:'onglet', valeur:'TOUTES'}, {nom:'page', valeur:1} } })}"></form>
+</th:block>
+<code th:fragment="suivantCode">&lt;!-- pièce « À faire » : les états à venir sont proposés, le suivant est sélectionné --&gt;
+&lt;form th:replace="~{component/utils/changerEtat/changerEtat :: changerEtat(urlAction=${'/atelier/pieces/' + piece.id + '/etat'}, idChamp=${'etat-' + piece.id}, nomChamp='etat', libelleChamp=${'Nouvel état de ' + piece.reference}, options=${piece.choix}, valeur=${piece.etatSuivant}, champsCaches=${ { {nom:'onglet', valeur:onglet}, {nom:'page', valeur:page} } })}"&gt;&lt;/form&gt;</code>
+
+<th:block th:fragment="dernier">
+    <form th:replace="~{component/utils/changerEtat/changerEtat :: changerEtat(
+             urlAction='/librairie', idChamp='etat-2031', nomChamp='etat', libelleChamp='Nouvel état de P-2031',
+             options=${ { {valeur:'LIVREE', libelle:'Livrée'} } }, valeur='LIVREE', champsCaches=null)}"></form>
+</th:block>
+<code th:fragment="dernierCode">&lt;!-- pièce livrée : seul son état actuel est proposé --&gt;
+&lt;form th:replace="~{component/utils/changerEtat/changerEtat :: changerEtat(urlAction='/atelier/pieces/2031/etat', idChamp='etat-2031', nomChamp='etat', libelleChamp='Nouvel état de P-2031', options=${piece.choix}, valeur=${piece.etatSuivant})}"&gt;&lt;/form&gt;</code>
+
+</body>
+</html>

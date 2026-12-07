@@ -17,13 +17,10 @@
     </th:block>
 
     <!-- Recherche à gauche, onglets à droite ; la recherche garde l'onglet, les onglets gardent la recherche -->
-    <div class="catalogue__outils"
-         th:with="urlOnglet=${'/atelier/catalogue?q=' + #uris.escapeQueryParam(liste.recherche ?: '') + '&filtre='}">
+    <div class="catalogue__outils">
         <form th:replace="~{component/utils/barreRecherche/barreRecherche :: barreRecherche(urlRecherche='/atelier/catalogue', libelleRecherche='Rechercher une pièce', placeholderRecherche='Rechercher par référence ou désignation', valeurRecherche=${liste.recherche}, parametresRecherche=${ { {nom:'filtre', valeur:(liste.filtre == 'toutes' ? null : liste.filtre)} } })}"></form>
-        <nav th:replace="~{component/utils/ongletsFiltre/ongletsFiltre :: ongletsFiltre(nomOnglets='Filtrer les pièces', onglets=${ {
-                 {libelle:'Toutes', nombre:liste.nbToutes, url:urlOnglet + 'toutes', actif:(liste.filtre == 'toutes')},
-                 {libelle:'Modifiables', nombre:liste.nbModifiables, url:urlOnglet + 'modifiables', actif:(liste.filtre == 'modifiables')},
-                 {libelle:'Sur commande en cours', nombre:liste.nbSurCommande, url:urlOnglet + 'commande', actif:(liste.filtre == 'commande')} } })}"></nav>
+        <!-- Onglets construits par CatalogueService : chacun garde la recherche en cours -->
+        <nav th:replace="~{component/utils/ongletsFiltre/ongletsFiltre :: ongletsFiltre(nomOnglets='Filtrer les pièces', onglets=${liste.onglets})}"></nav>
     </div>
 
     <th:block th:with="colonnes=${ {

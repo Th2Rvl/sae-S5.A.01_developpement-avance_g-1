@@ -1,0 +1,25 @@
+/* Composant « changer l'état » (component/utils/changerEtat/changerEtat.html) : maquette A7 */
+.changer-etat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.changer-etat__champ {
+    width: 194px;
+}
+
+/* Liste de 36px, comme le bouton « OK » (le format compact des filtres fait 40px) */
+.changer-etat .champ.champ--compact select {
+    height: 36px;
+}
+
+/* Libellé lu par les lecteurs d'écran, masqué à l'écran (la colonne « Changer l'état » le porte déjà) */
+.changer-etat .champ-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}

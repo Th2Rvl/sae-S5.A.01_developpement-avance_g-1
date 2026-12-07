@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
 import com.tgv.tgv_workfloor.dto.PieceFormulaire;
 import com.tgv.tgv_workfloor.service.CatalogueService;
+import com.tgv.tgv_workfloor.service.SuiviPieceService;
 
 /** Page de test des composants (style Storybook), réservée au développement. */
 @Controller
@@ -19,9 +20,11 @@ public class LibrairieController {
     private static final String FEATURE = "feature/librairie/librairie";
 
     private final CatalogueService catalogueService;
+    private final SuiviPieceService suiviPieceService;
 
-    public LibrairieController(CatalogueService catalogueService) {
+    public LibrairieController(CatalogueService catalogueService, SuiviPieceService suiviPieceService) {
         this.catalogueService = catalogueService;
+        this.suiviPieceService = suiviPieceService;
     }
 
     @GetMapping("/librairie")
@@ -31,6 +34,9 @@ public class LibrairieController {
         model.addAttribute("masquerNavigation", true);
         ajouterClientExemple(model);
         ajouterCatalogueExemple(model);
+        // Groupe Suivi des pièces : première page (toutes les pièces) et onglet Livrées
+        model.addAttribute("suiviExemple", suiviPieceService.lister(null, 1));
+        model.addAttribute("suiviLivreesExemple", suiviPieceService.lister("LIVREE", 1));
         return "app";
     }
 

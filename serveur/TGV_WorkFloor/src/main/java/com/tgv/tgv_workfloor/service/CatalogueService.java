@@ -8,8 +8,10 @@ import java.util.Locale;
 import java.util.function.Predicate;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.util.UriComponentsBuilder;
 
 import com.tgv.tgv_workfloor.dto.ListeCatalogueVue;
+import com.tgv.tgv_workfloor.dto.Onglet;
 import com.tgv.tgv_workfloor.dto.PieceFormulaire;
 import com.tgv.tgv_workfloor.exception.PieceIntrouvableException;
 
@@ -27,6 +29,8 @@ public class CatalogueService {
     public static final String FILTRE_TOUTES = "toutes";
     public static final String FILTRE_MODIFIABLES = "modifiables";
     public static final String FILTRE_COMMANDE = "commande";
+
+    private static final String URL_LISTE = "/atelier/catalogue";
 
     /** Pièces de la maquette A10, triées par référence. */
     private static final List<PieceExemple> PIECES = List.of(
@@ -67,16 +71,27 @@ public class CatalogueService {
         List<PieceExemple> resultat = trouvees.stream().filter(condition).toList();
         long nbSurCommande = trouvees.stream().filter(p -> p.commande() != null).count();
 
-        int pages = Math.max(1, (resultat.size() + TAILLE_PAGE - 1) / TAILLE_PAGE);
-        int pageCourante = Math.min(Math.max(page, 1), pages);
-        List<ListeCatalogueVue.Ligne> lignes = resultat.stream()
-                .skip((long) (pageCourante - 1) * TAILLE_PAGE)
-                .limit(TAILLE_PAGE)
-                .map(CatalogueService::ligne)
-                .toList();
+        PageDeListe<PieceExemple> decoupage = PageDeListe.decouper(resultat, page, TAILLE_PAGE);
+        List<ListeCatalogueVue.Ligne> lignes = decoupage.elements().stream().map(CatalogueService::ligne).toList();
 
-        return new ListeCatalogueVue(lignes, resultat.size(), pageCourante, pages, texte.isEmpty() ? null : texte,
-                filtreActif, trouvees.size(), trouvees.size() - nbSurCommande, nbSurCommande);
+        String rechercheGardee = texte.isEmpty() ? null : texte;
+        List<Onglet> onglets = List.of(
+                onglet("Toutes", trouvees.size(), rechercheGardee, FILTRE_TOUTES, filtreActif),
+                onglet("Modifiables", trouvees.size() - nbSurCommande, rechercheGardee, FILTRE_MODIFIABLES, filtreActif),
+                onglet("Sur commande en cours", nbSurCommande, rechercheGardee, FILTRE_COMMANDE, filtreActif));
+
+        return new ListeCatalogueVue(lignes, decoupage.total(), decoupage.page(), decoupage.pages(), rechercheGardee,
+                filtreActif, onglets);
+    }
+
+    /** Onglet de filtre : il garde la recherche en cours et mène à la première page de la liste filtrée. */
+    private static Onglet onglet(String libelle, long nombre, String recherche, String filtre, String filtreActif) {
+        String url = UriComponentsBuilder.fromPath(URL_LISTE)
+                .queryParamIfPresent("q", java.util.Optional.ofNullable(recherche))
+                .queryParam("filtre", filtre)
+                .encode()
+                .toUriString();
+        return new Onglet(libelle, nombre, url, filtre.equals(filtreActif));
     }
 
     /** Ligne de la pièce, ou PieceIntrouvableException (404). */

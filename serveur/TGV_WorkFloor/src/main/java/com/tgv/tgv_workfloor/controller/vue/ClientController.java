@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
+import com.tgv.tgv_workfloor.dto.MessageFlash;
 import com.tgv.tgv_workfloor.dto.ListeClientsVue;
 import com.tgv.tgv_workfloor.service.ClientService;
 
@@ -78,7 +79,7 @@ public class ClientController {
         if (erreurs.hasErrors()) {
             return pageFormulaire(model, client.getId() == null ? "Nouveau client" : libelleClient(client));
         }
-        flash(redirection, "succes", "Client « " + client.getNom().trim() + " » enregistré.");
+        MessageFlash.succes("Client « " + client.getNom().trim() + " » enregistré.").ajouterA(redirection);
         return REDIRECTION_LISTE;
     }
 
@@ -87,7 +88,7 @@ public class ClientController {
     public String confirmerSuppression(@PathVariable Integer id, Model model, RedirectAttributes redirection) {
         ListeClientsVue.Ligne client = clientService.trouver(id);
         if (client.commandes() > 0) {
-            flash(redirection, "erreur", clientService.messageNonSupprimable(client));
+            MessageFlash.erreur(clientService.messageNonSupprimable(client)).ajouterA(redirection);
             return REDIRECTION_LISTE;
         }
         model.addAttribute("client", client);
@@ -100,7 +101,7 @@ public class ClientController {
      */
     @PostMapping("/{id}/supprimer")
     public String supprimer(@PathVariable Integer id, RedirectAttributes redirection) {
-        flash(redirection, "succes", "Client « " + clientService.trouver(id).nom() + " » supprimé.");
+        MessageFlash.succes("Client « " + clientService.trouver(id).nom() + " » supprimé.").ajouterA(redirection);
         return REDIRECTION_LISTE;
     }
 
@@ -119,10 +120,5 @@ public class ClientController {
         model.addAttribute("pageActive", PAGE_ACTIVE);
         model.addAttribute("filAriane", filAriane);
         return "app";
-    }
-
-    private void flash(RedirectAttributes redirection, String type, String message) {
-        redirection.addFlashAttribute("typeMessage", type);
-        redirection.addFlashAttribute("message", message);
     }
 }
