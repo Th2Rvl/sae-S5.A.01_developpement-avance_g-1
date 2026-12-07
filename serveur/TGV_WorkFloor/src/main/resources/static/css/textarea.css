@@ -1,0 +1,37 @@
+/* Composant textarea (component/utils/textArea/textarea.html) : valeurs de la maquette Figma.
+   Conteneur, aide et erreur : voir component/utils/champ.css ; libellé : voir label.css. */
+
+.champ textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 79px;                /* hauteur de la maquette (3 lignes) */
+    padding: 10px 11px;              /* + 1px de bordure = texte à 12px du bord */
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.2;
+    color: var(--texte, #1A1F24);
+    background: var(--surface, #FFFFFF);
+    border: 1px solid var(--contour, #79828D);
+    border-radius: 4px;
+    resize: vertical;
+}
+
+.champ textarea::placeholder {
+    color: #757575;
+}
+
+.champ textarea:focus-visible {
+    outline: 2px solid var(--tgv-orange-vif, #F28C28);
+    outline-offset: 2px;
+}
+
+.champ textarea:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* Erreur : contour rouge 2px ; le padding baisse d'1px pour que le texte ne bouge pas */
+.champ textarea.champ-erreur {
+    padding: 9px 10px;
+    border: 2px solid var(--erreur, #B3261E);
+}

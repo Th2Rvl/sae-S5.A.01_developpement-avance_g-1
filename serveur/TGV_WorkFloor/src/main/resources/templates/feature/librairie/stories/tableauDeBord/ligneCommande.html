@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant ligne de commande (component/utils/tableauCommandes/ligneCommande.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+  Les données sont des maps qui imitent les records de TableauDeBordVue (mêmes noms de champs).
+-->
+
+<th:block th:fragment="enPreparation">
+    <div class="livraison-commandes" style="width: 667px">
+        <table class="tableau" th:with="commande=${ {reference:'CMD-0191', url:'/atelier/commandes/191', client:'Bâti-Rouergue', piecesFabriquees:1, piecesTotal:3, etat:'En préparation', etatTon:'neutre'} }">
+            <tbody>
+                <tr th:replace="~{component/utils/tableauCommandes/ligneCommande :: ligneCommande(${commande}, false)}"></tr>
+            </tbody>
+        </table>
+    </div>
+</th:block>
+<code th:fragment="enPreparationCode">&lt;!-- commande : TableauDeBordVue.CommandeLivraison, dans le &lt;tbody&gt; d'un &lt;table class="tableau"&gt; --&gt;
+&lt;tr th:replace="~{component/utils/tableauCommandes/ligneCommande :: ligneCommande(${commande}, false)}"&gt;&lt;/tr&gt;</code>
+
+<th:block th:fragment="prete">
+    <div class="livraison-commandes" style="width: 667px">
+        <table class="tableau" th:with="commande=${ {reference:'CMD-0193', url:'/atelier/commandes/193', client:'SARL Vabre Agri', piecesFabriquees:2, piecesTotal:2, etat:'Prête', etatTon:'info'} }">
+            <tbody>
+                <tr th:replace="~{component/utils/tableauCommandes/ligneCommande :: ligneCommande(${commande}, false)}"></tr>
+            </tbody>
+        </table>
+    </div>
+</th:block>
+<code th:fragment="preteCode">&lt;!-- commande : TableauDeBordVue.CommandeLivraison, dans le &lt;tbody&gt; d'un &lt;table class="tableau"&gt; --&gt;
+&lt;tr th:replace="~{component/utils/tableauCommandes/ligneCommande :: ligneCommande(${commande}, false)}"&gt;&lt;/tr&gt;</code>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+/* Composant note d'information (component/utils/noteInfo/noteInfo.html) : maquette A10 */
+.note-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.note-info .icon {
+    margin-top: 1px;
+}

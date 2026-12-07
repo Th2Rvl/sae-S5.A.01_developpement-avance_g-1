@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant bon reçu (feature/tableauDeBord/bonRecu.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+  Les données sont des maps qui imitent les records de TableauDeBordVue (mêmes noms de champs).
+-->
+
+<th:block th:fragment="conforme">
+    <ul class="tournee-en-cours__bons" style="width: 405px" th:with="bon=${ {reference:'BL-…-03', url:'/atelier/bons', client:'Hydro Aveyron', statut:'Conforme', statutTon:'succes'} }">
+        <li th:replace="~{feature/tableauDeBord/bonRecu :: bonRecu(${bon})}"></li>
+    </ul>
+</th:block>
+<code th:fragment="conformeCode">&lt;!-- bon : TableauDeBordVue.BonRecu, dans une &lt;ul class="tournee-en-cours__bons"&gt; --&gt;
+&lt;li th:replace="~{feature/tableauDeBord/bonRecu :: bonRecu(${bon})}"&gt;&lt;/li&gt;</code>
+
+<th:block th:fragment="reserves">
+    <ul class="tournee-en-cours__bons" style="width: 405px" th:with="bon=${ {reference:'BL-…-02', url:'/atelier/bons', client:'Métallerie Causse', statut:'Avec réserves', statutTon:'attention'} }">
+        <li th:replace="~{feature/tableauDeBord/bonRecu :: bonRecu(${bon})}"></li>
+    </ul>
+</th:block>
+<code th:fragment="reservesCode">&lt;!-- bon : TableauDeBordVue.BonRecu, dans une &lt;ul class="tournee-en-cours__bons"&gt; --&gt;
+&lt;li th:replace="~{feature/tableauDeBord/bonRecu :: bonRecu(${bon})}"&gt;&lt;/li&gt;</code>
+
+</body>
+</html>

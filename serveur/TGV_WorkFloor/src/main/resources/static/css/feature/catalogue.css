@@ -1,0 +1,17 @@
+/* Feature Catalogue des pièces (templates/feature/catalogue/) : maquette A10 (liste) ;
+   formulaire et suppression sur le modèle des clients (A3, A4).
+   La mise en page vient des composants utils ; ne reste ici que ce qui est propre au catalogue. */
+
+/* Recherche à gauche, onglets de filtre à droite, sur la même ligne (liste.html) */
+.catalogue__outils {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Formulaire (formulairePiece.html) : référence étroite, désignation large */
+.formulaire-piece__reference {
+    grid-template-columns: 200px 1fr;
+}

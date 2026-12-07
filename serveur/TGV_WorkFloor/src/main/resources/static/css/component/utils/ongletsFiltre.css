@@ -1,0 +1,46 @@
+/* Composant onglets de filtre (component/utils/ongletsFiltre/ongletsFiltre.html) : maquette A10 */
+.onglets-filtre {
+    display: flex;
+    gap: 8px;
+}
+
+.onglet-filtre {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border: 1px solid var(--contour, #79828D);
+    border-radius: 999px;
+    background: var(--surface, #FFFFFF);
+    color: var(--tgv-bleu, #1E3A5F);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.onglet-filtre:hover {
+    background: #EEF2F7;
+}
+
+.onglet-filtre:focus-visible {
+    outline: 2px solid var(--tgv-orange-vif, #F28C28);
+    outline-offset: 2px;
+}
+
+.onglet-filtre__nombre {
+    color: var(--texte-secondaire, #56606B);
+    font-weight: 400;
+}
+
+.onglet-filtre--actif,
+.onglet-filtre--actif:hover {
+    border-color: var(--tgv-bleu, #1E3A5F);
+    background: var(--tgv-bleu, #1E3A5F);
+    color: #FFFFFF;
+}
+
+.onglet-filtre--actif .onglet-filtre__nombre {
+    color: #C9D4E3;
+}

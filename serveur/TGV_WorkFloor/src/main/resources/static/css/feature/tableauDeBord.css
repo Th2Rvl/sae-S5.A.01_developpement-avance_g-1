@@ -1,0 +1,140 @@
+/* Feature Tableau de bord (templates/feature/tableauDeBord/) : mise en page et composants propres à la page */
+
+.tableau-de-bord {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 32px;
+}
+
+/* ---------- Indicateurs (kpi.html) ---------- */
+.tableau-de-bord__kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.kpi {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px;
+    color: inherit;
+    text-decoration: none;
+    transition: box-shadow .15s ease;
+}
+
+.kpi:hover {
+    box-shadow: 0 4px 8px rgb(16 24 40 / .12);
+}
+
+.kpi:focus-visible {
+    outline: 2px solid var(--tgv-orange-vif, #F28C28);
+    outline-offset: 2px;
+}
+
+.kpi__libelle,
+.kpi__detail {
+    font-size: 13px;
+    line-height: 15px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.kpi__libelle {
+    font-weight: 500;
+}
+
+.kpi__valeur {
+    font-size: 28px;
+    line-height: 36px;
+    color: var(--texte, #1A1F24);
+}
+
+/* ---------- Cartes du bas : 667px / 445px dans la maquette ---------- */
+.tableau-de-bord__sections {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1100px) {
+    .tableau-de-bord__sections {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Livraison du jeudi (livraisonCommandes.html, composant tableauCommandes) ---------- */
+.livraison-commandes .tableau th:nth-child(1) { width: 126px; }
+.livraison-commandes .tableau th:nth-child(2) { width: 190px; }
+.livraison-commandes .tableau th:nth-child(3) { width: 190px; }
+
+.avancement {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avancement .jauge {
+    width: 130px;
+    flex-shrink: 0;
+}
+
+.avancement__texte {
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* ---------- Tournée en cours (tourneeEnCours.html, bonRecu.html) ---------- */
+.tournee-en-cours__corps {
+    padding: 4px 20px 20px;
+}
+
+.tournee-en-cours__intertitre {
+    margin: 20px 0 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.tournee-en-cours__bons {
+    margin: 0 0 16px;
+    padding: 0;
+    list-style: none;
+}
+
+.tournee-en-cours__vide {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.bon-recu {
+    border-top: 1px solid var(--separateur, #DCE1E8);
+}
+
+.bon-recu__lien {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 60px;
+    font-size: 14px;
+    color: var(--texte, #1A1F24);
+    text-decoration: none;
+}
+
+.bon-recu__lien:hover .bon-recu__client {
+    text-decoration: underline;
+}
+
+.bon-recu__lien:focus-visible {
+    outline: 2px solid var(--tgv-orange-vif, #F28C28);
+    outline-offset: -2px;
+}
+
+.bon-recu__client {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

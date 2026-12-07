@@ -1,0 +1,7 @@
+/* Composant en-tête de page (component/utils/entetePage/entetePage.html) */
+.entete-page {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}

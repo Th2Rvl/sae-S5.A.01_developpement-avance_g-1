@@ -1,0 +1,8 @@
+/* Feature Clients (templates/feature/clients/) : maquettes A2 (liste), A3 (formulaire), A4 (suppression).
+   La mise en page vient des composants utils (tableauListe, barreRecherche, actionsLigne, formulaire) ;
+   ne reste ici que ce qui est propre aux clients. */
+
+/* Formulaire (formulaireClient.html) : code postal étroit, ville large */
+.formulaire-client__code-postal {
+    grid-template-columns: 160px 1fr;
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Story de la feature Tableau de bord entière (feature/tableauDeBord/tableauDeBord.html, fragment « contenu »),
+  telle qu'app.html l'affiche entre la navbar et le header.
+  Les données sont des maps qui imitent TableauDeBordVue (mêmes noms de champs).
+-->
+
+<th:block th:fragment="complete">
+    <div class="librairie__feature" th:with="tableauDeBord=${ {indicateurs:{ {libelle:'Tournée du jour', valeur:'3 / 7', detail:'arrêts livrés · 72,1 km', url:'/atelier/bons'}, {libelle:'Pièces à faire', valeur:'6', detail:'dont 4 pour le 08/10', url:'/atelier/pieces'}, {libelle:'En fabrication', valeur:'8', detail:'sur 4 commandes', url:'/atelier/pieces'}, {libelle:'Fabriquées, à livrer', valeur:'5', detail:'prêtes pour le 08/10', url:'/atelier/pieces'} }, livraison:{titre:'Livraison du jeudi 8 octobre', commandes:{ {reference:'CMD-0191', url:'/atelier/commandes/191', client:'Bâti-Rouergue', piecesFabriquees:1, piecesTotal:3, etat:'En préparation', etatTon:'neutre'}, {reference:'CMD-0192', url:'/atelier/commandes/192', client:'Chaudronnerie Puech', piecesFabriquees:0, piecesTotal:2, etat:'En préparation', etatTon:'neutre'}, {reference:'CMD-0193', url:'/atelier/commandes/193', client:'SARL Vabre Agri', piecesFabriquees:2, piecesTotal:2, etat:'Prête', etatTon:'info'}, {reference:'CMD-0194', url:'/atelier/commandes/194', client:'Ateliers du Lévézou', piecesFabriquees:2, piecesTotal:4, etat:'En préparation', etatTon:'neutre'} }}, tournee:{statut:'En cours', statutTon:'attention', progression:'Arrêt 3 sur 7 · Hydro Aveyron, Rodez', arretsLivres:3, arretsTotal:7, bons:{ {reference:'BL-…-03', url:'/atelier/bons', client:'Hydro Aveyron', statut:'Conforme', statutTon:'succes'}, {reference:'BL-…-02', url:'/atelier/bons', client:'Métallerie Causse', statut:'Avec réserves', statutTon:'attention'}, {reference:'BL-…-01', url:'/atelier/bons', client:'Garage Fabre PL', statut:'Conforme', statutTon:'succes'} }, urlBoucle:'/atelier/boucles'}} }">
+        <th:block th:replace="~{feature/tableauDeBord/tableauDeBord :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="completeCode">&lt;!-- Feature entière : app.html l'insère sous le header quand le contrôleur renvoie "app" avec
+     feature = "feature/tableauDeBord/tableauDeBord" et tableauDeBord = TableauDeBordVue --&gt;
+&lt;th:block th:replace="~{feature/tableauDeBord/tableauDeBord :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+<th:block th:fragment="sansTournee">
+    <div class="librairie__feature" th:with="tableauDeBord=${ {indicateurs:{ {libelle:'Tournée du jour', valeur:'3 / 7', detail:'arrêts livrés · 72,1 km', url:'/atelier/bons'}, {libelle:'Pièces à faire', valeur:'6', detail:'dont 4 pour le 08/10', url:'/atelier/pieces'}, {libelle:'En fabrication', valeur:'8', detail:'sur 4 commandes', url:'/atelier/pieces'}, {libelle:'Fabriquées, à livrer', valeur:'5', detail:'prêtes pour le 08/10', url:'/atelier/pieces'} }, livraison:{titre:'Livraison du jeudi 8 octobre', commandes:{ {reference:'CMD-0191', url:'/atelier/commandes/191', client:'Bâti-Rouergue', piecesFabriquees:1, piecesTotal:3, etat:'En préparation', etatTon:'neutre'}, {reference:'CMD-0192', url:'/atelier/commandes/192', client:'Chaudronnerie Puech', piecesFabriquees:0, piecesTotal:2, etat:'En préparation', etatTon:'neutre'}, {reference:'CMD-0193', url:'/atelier/commandes/193', client:'SARL Vabre Agri', piecesFabriquees:2, piecesTotal:2, etat:'Prête', etatTon:'info'}, {reference:'CMD-0194', url:'/atelier/commandes/194', client:'Ateliers du Lévézou', piecesFabriquees:2, piecesTotal:4, etat:'En préparation', etatTon:'neutre'} }}, tournee:null} }">
+        <th:block th:replace="~{feature/tableauDeBord/tableauDeBord :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="sansTourneeCode">&lt;!-- Feature entière : app.html l'insère sous le header quand le contrôleur renvoie "app" avec
+     feature = "feature/tableauDeBord/tableauDeBord" et tableauDeBord = TableauDeBordVue --&gt;
+&lt;th:block th:replace="~{feature/tableauDeBord/tableauDeBord :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+</body>
+</html>

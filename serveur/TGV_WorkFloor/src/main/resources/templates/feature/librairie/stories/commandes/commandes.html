@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories de la page « Liste des commandes » (feature/commandes/commandes.html, fragment « contenu »).
+  Les données sont des maps qui imitent les records de CommandesVue / CommandeVue (mêmes noms de champs).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="liste">
+    <div class="librairie__feature" th:with="commandes=${ {filtres:{client:null, etat:null, dateDebut:null}, clients:{ {valeur:'1', libelle:'Ateliers du Lévézou'}, {valeur:'2', libelle:'SARL Vabre Agri'}, {valeur:'4', libelle:'Bâti-Rouergue'} }, etats:{ {valeur:'EN_PREPARATION', libelle:'En préparation'}, {valeur:'PRETE', libelle:'Prête'}, {valeur:'EN_LIVRAISON', libelle:'En livraison'}, {valeur:'LIVREE', libelle:'Livrée'} }, commandes:{ {reference:'CMD-0194', url:'/atelier/commandes/194', client:'Ateliers du Lévézou', livraisonPrevue:'08/10/2026', piecesFabriquees:2, piecesTotal:4, poids:'610 kg', etat:'En préparation', etatTon:'neutre'}, {reference:'CMD-0193', url:'/atelier/commandes/193', client:'SARL Vabre Agri', livraisonPrevue:'08/10/2026', piecesFabriquees:2, piecesTotal:2, poids:'380 kg', etat:'Prête', etatTon:'info'}, {reference:'CMD-0190', url:'/atelier/commandes/190', client:'Ateliers du Lévézou', livraisonPrevue:'01/10/2026', piecesFabriquees:3, piecesTotal:3, poids:'580 kg', etat:'En livraison', etatTon:'attention'}, {reference:'CMD-0188', url:'/atelier/commandes/188', client:'Hydro Aveyron', livraisonPrevue:'01/10/2026', piecesFabriquees:4, piecesTotal:4, poids:'291 kg', etat:'Livrée', etatTon:'succes'} }, pagination:{page:1, totalPages:2, total:11, urlPrecedente:null, urlSuivante:'/atelier/commandes?page=2'}} }">
+        <th:block th:replace="~{feature/commandes/commandes :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="listeCode">&lt;!-- feature = "feature/commandes/commandes", commandes = CommandesVue --&gt;
+&lt;th:block th:replace="~{feature/commandes/commandes :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+<th:block th:fragment="vide">
+    <div class="librairie__feature" th:with="commandes=${ {filtres:{client:null, etat:null, dateDebut:null}, clients:{ {valeur:'1', libelle:'Ateliers du Lévézou'}, {valeur:'2', libelle:'SARL Vabre Agri'}, {valeur:'4', libelle:'Bâti-Rouergue'} }, etats:{ {valeur:'EN_PREPARATION', libelle:'En préparation'}, {valeur:'PRETE', libelle:'Prête'}, {valeur:'EN_LIVRAISON', libelle:'En livraison'}, {valeur:'LIVREE', libelle:'Livrée'} }, commandes:{}, pagination:{page:1, totalPages:1, total:0, urlPrecedente:null, urlSuivante:null}} }">
+        <th:block th:replace="~{feature/commandes/commandes :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="videCode">&lt;!-- feature = "feature/commandes/commandes", commandes = CommandesVue --&gt;
+&lt;th:block th:replace="~{feature/commandes/commandes :: contenu}"&gt;&lt;/th:block&gt;</code>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Carte « Tournée en cours » : progression des arrêts, derniers bons reçus, lien vers la carte.
+  Paramètre tournee : TableauDeBordVue.Tournee
+-->
+<section th:fragment="tourneeEnCours(tournee)" class="carte tournee-en-cours">
+    <header th:replace="~{component/utils/carte/carteEntete :: carteEntete(titre='Tournée en cours', sousTitre=${tournee.progression}, badgeLibelle=${tournee.statut}, badgeTon=${tournee.statutTon})}"></header>
+
+    <div class="tournee-en-cours__corps">
+        <span th:replace="~{component/utils/jauge/jauge :: jauge(valeur=${tournee.arretsLivres}, max=${tournee.arretsTotal}, libelle='Arrêts livrés')}"></span>
+
+        <p class="tournee-en-cours__intertitre">Derniers bons reçus</p>
+        <ul class="tournee-en-cours__bons">
+            <th:block th:each="bon : ${tournee.bons}">
+                <li th:replace="~{feature/tableauDeBord/bonRecu :: bonRecu(${bon})}"></li>
+            </th:block>
+        </ul>
+        <p th:if="${#lists.isEmpty(tournee.bons)}" class="tournee-en-cours__vide">Aucun bon reçu pour l'instant.</p>
+
+        <a th:replace="~{component/utils/button/bouton :: bouton(libelle='Voir la boucle sur la carte', variante='contour', pleineLargeur=true, url=${tournee.urlBoucle})}"></a>
+    </div>
+</section>
+</body>
+</html>

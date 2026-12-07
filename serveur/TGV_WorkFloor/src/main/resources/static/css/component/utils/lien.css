@@ -1,0 +1,27 @@
+/* Composant lien (component/utils/lien/lien.html) : valeurs de la maquette Figma */
+.lien {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--tgv-bleu, #1E3A5F);
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+.lien:hover {
+    color: var(--texte, #1A1F24);
+}
+
+.lien:focus-visible {
+    outline: 2px solid var(--tgv-orange-vif, #F28C28);
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
+/* Action destructrice (ex. « Supprimer » dans la liste des clients) */
+.lien--danger {
+    color: var(--erreur, #B3261E);
+}
+
+.lien--danger:hover {
+    color: #8C1D18;
+}

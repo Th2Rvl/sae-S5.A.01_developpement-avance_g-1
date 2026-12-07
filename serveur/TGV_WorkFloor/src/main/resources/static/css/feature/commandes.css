@@ -1,0 +1,108 @@
+/* Feature Commandes (templates/feature/commandes/) : mise en page et composants propres aux deux pages
+   « Liste des commandes » (commandes.html) et « Commande et ses pièces » (commande.html) */
+
+/* ---------- Bandeau de titre du détail : titre + référence + badge d'état (commande.html) ---------- */
+.commande__entete {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.commande__reference {
+    font-size: 28px;
+    line-height: 40px;
+}
+
+/* ---------- Rangée « champs compacts alignés en bas + bouton » (filtresCommandes.html) ---------- */
+.rangee-champs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* ---------- Barre de filtres (filtresCommandes.html) : largeurs des champs ---------- */
+.filtres-commandes__client {
+    width: 240px;
+}
+
+.filtres-commandes__etat,
+.filtres-commandes__date {
+    width: 200px;
+}
+
+/* ---------- Tableau des commandes : le nom du client reste sur une ligne ---------- */
+.tableau-commandes td:nth-child(2) {
+    white-space: nowrap;
+}
+
+/* ---------- Détail : formulaire à gauche, pièces à droite (commande.html) ---------- */
+.commande__corps {
+    display: grid;
+    grid-template-columns: minmax(320px, 370px) 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+@media (max-width: 1100px) {
+    .commande__corps {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Carte « Informations » (formulaireCommande.html) ---------- */
+.formulaire-commande {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+.formulaire-commande__champs {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.formulaire-commande__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ---------- Carte « Pièces » (piecesCommande.html, lignePiece.html) ---------- */
+.pieces-commande__entete {
+    align-items: center;
+    padding-bottom: 12px;
+}
+
+.pieces-commande__poids {
+    margin: 0;
+    font-size: 14px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.pieces-commande__poids strong {
+    font-weight: 500;
+    color: var(--texte, #1A1F24);
+}
+
+.pieces-commande .tableau th:nth-child(1) { width: 110px; }
+.pieces-commande .tableau th:nth-child(3) { width: 90px; }
+.pieces-commande .tableau th:nth-child(4) { width: 150px; }
+.pieces-commande .tableau th:nth-child(5) { width: 110px; }
+.pieces-commande .tableau th:nth-child(6) { width: 100px; }
+
+.piece__sans-colis {
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* En-tête de colonne sans libellé visible (colonne des actions) */
+.visuellement-cache {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

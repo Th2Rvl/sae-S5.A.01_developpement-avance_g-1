@@ -1,0 +1,16 @@
+/* Composant jauge (component/utils/jauge/jauge.html) : valeurs de la maquette Figma */
+.jauge {
+    display: block;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--separateur, #DCE1E8);
+    overflow: hidden;
+}
+
+.jauge__remplissage {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: var(--tgv-bleu, #1E3A5F);
+}

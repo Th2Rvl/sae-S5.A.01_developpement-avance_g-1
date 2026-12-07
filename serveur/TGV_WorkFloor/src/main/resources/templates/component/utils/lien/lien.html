@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Lien texte souligné (ex. « Toutes les commandes »).
+  Paramètres nommés :
+    libelle : texte du lien
+    url     : chemin de l'application (ex. '/atelier/commandes'), passé à @{...}
+    ton     : null (bleu) | 'danger' (rouge, ex. « Supprimer »)
+    classes : classes HTML supplémentaires
+  Usage : <a th:replace="~{component/utils/lien/lien :: lien(libelle='Toutes les commandes', url='/atelier/commandes')}"></a>
+-->
+<a th:fragment="lien"
+   th:href="@{${url}}"
+   th:class="'lien' + (${ton} == 'danger' ? ' lien--danger' : '') + (${classes} != null ? ' ' + ${classes} : '')"
+   th:text="${libelle}">Toutes les commandes</a>
+</body>
+</html>

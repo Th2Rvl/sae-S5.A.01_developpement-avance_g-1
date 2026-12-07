@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant champ (component/utils/champ/champ.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="simple">
+    <div style="width: 336px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='nom', nom='nom', libelle='Nom ou raison sociale', placeholder='Scierie Marty')}"></div>
+    </div>
+</th:block>
+<code th:fragment="simpleCode">&lt;div th:replace="~{component/utils/champ/champ :: champ(id='nom', nom='nom', libelle='Nom ou raison sociale', placeholder='Scierie Marty')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="types">
+    <div style="width: 200px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='telephone', nom='telephone', libelle='Téléphone', type='tel', placeholder='05 65 42 18 90')}"></div>
+    </div>
+    <div style="width: 200px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='email', nom='email', libelle='E-mail', type='email', placeholder='contact@exemple.fr')}"></div>
+    </div>
+    <div style="width: 120px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='latitude', nom='latitude', libelle='Latitude', type='number', min='-90', max='90', step='0.0001')}"></div>
+    </div>
+</th:block>
+<code th:fragment="typesCode">&lt;div th:replace="~{component/utils/champ/champ :: champ(id='telephone', nom='telephone', libelle='Téléphone', type='tel', placeholder='05 65 42 18 90')}"&gt;&lt;/div&gt;
+&lt;div th:replace="~{component/utils/champ/champ :: champ(id='email', nom='email', libelle='E-mail', type='email', placeholder='contact@exemple.fr')}"&gt;&lt;/div&gt;
+&lt;div th:replace="~{component/utils/champ/champ :: champ(id='latitude', nom='latitude', libelle='Latitude', type='number', min='-90', max='90', step='0.0001')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="facultatif">
+    <div style="width: 336px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='email', nom='email', libelle='E-mail', type='email', facultatif=true, valeur='contact@exemple.fr')}"></div>
+    </div>
+</th:block>
+<code th:fragment="facultatifCode">&lt;div th:replace="~{component/utils/champ/champ :: champ(id='email', nom='email', libelle='E-mail', type='email', facultatif=true, valeur='contact@exemple.fr')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="aide">
+    <div style="width: 336px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='codePostal', nom='codePostal', libelle='Code postal', maxlength=5, aide='5 chiffres, sans espace.')}"></div>
+    </div>
+</th:block>
+<code th:fragment="aideCode">&lt;div th:replace="~{component/utils/champ/champ :: champ(id='codePostal', nom='codePostal', libelle='Code postal', maxlength=5, aide='5 chiffres, sans espace.')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="erreur">
+    <div style="width: 336px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='telephone', nom='telephone', libelle='Téléphone', type='tel', obligatoire=true, valeur='05 65 42', erreur='Numéro invalide : 10 chiffres attendus.')}"></div>
+    </div>
+</th:block>
+<code th:fragment="erreurCode">&lt;div th:replace="~{component/utils/champ/champ :: champ(id='telephone', nom='telephone', libelle='Téléphone', type='tel', obligatoire=true, valeur='05 65 42', erreur='Numéro invalide : 10 chiffres attendus.')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="desactive">
+    <div style="width: 336px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='reference', nom='reference', libelle='Référence', valeur='CLI-0017', desactive=true)}"></div>
+    </div>
+</th:block>
+<code th:fragment="desactiveCode">&lt;div th:replace="~{component/utils/champ/champ :: champ(id='reference', nom='reference', libelle='Référence', valeur='CLI-0017', desactive=true)}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="compact">
+    <div style="width: 360px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='recherche', nom='q', type='search', placeholder='Rechercher par nom ou ville', taille='compact')}"></div>
+    </div>
+    <div style="width: 200px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='depuis', nom='depuis', type='date', libelle='Livraison prévue à partir du', valeur='2026-10-01', taille='compact')}"></div>
+    </div>
+</th:block>
+<code th:fragment="compactCode">&lt;!-- barre de filtres et de recherche : 40px, texte 14px, libellé 13px gris --&gt;
+&lt;div th:replace="~{component/utils/champ/champ :: champ(id='recherche', nom='q', type='search', placeholder='Rechercher par nom ou ville', taille='compact')}"&gt;&lt;/div&gt;
+&lt;div th:replace="~{component/utils/champ/champ :: champ(id='depuis', nom='depuis', type='date', libelle='Livraison prévue à partir du', valeur='2026-10-01', taille='compact')}"&gt;&lt;/div&gt;</code>
+
+
+<th:block th:fragment="gps">
+    <div style="width: 338px">
+        <div th:replace="~{component/utils/champ/champ :: champ(id='latitudeExemple', nom='latitude', libelle='Latitude', secondaire=true, valeur='44.3561', classes='champ--mono')}"></div>
+    </div>
+</th:block>
+<code th:fragment="gpsCode">&lt;!-- sous-libellé discret et saisie en chasse fixe (coordonnées GPS) --&gt;
+&lt;div th:replace="~{component/utils/champ/champ :: champ(id='latitude', nom='latitude', libelle='Latitude', secondaire=true, valeur='44.3561', classes='champ--mono')}"&gt;&lt;/div&gt;</code>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Titre (header) de l'interface Atelier.
+  Paramètres :
+    texte      : contenu du titre (obligatoire)
+    niveau     : 1 à 4 (1 par défaut) ; rend une vraie balise <h1>…<h4>
+                 pour garder une hiérarchie correcte dans la page
+    sousTitre  : ligne secondaire sous le titre (facultative)
+    classes    : classes HTML supplémentaires
+  Les niveaux au-delà de 4 sont rendus en <h4>.
+  Usage : <div th:replace="~{component/utils/titre/titre :: titre(texte='Tableau de bord', sousTitre='Tournées du jeudi')}"></div>
+-->
+<th:block th:fragment="titre"
+          th:with="niveauTitre=${#strings.toString(niveau != null ? niveau : 1)}">
+
+    <h1 th:if="${niveauTitre == '1'}" th:class="'titre titre--1' + (${classes} != null ? ' ' + ${classes} : '')">
+        <span class="titre__texte" th:text="${texte}">Titre</span>
+        <span th:if="${sousTitre}" class="titre__sous-titre" th:text="${sousTitre}">Sous-titre</span>
+    </h1>
+
+    <h2 th:if="${niveauTitre == '2'}" th:class="'titre titre--2' + (${classes} != null ? ' ' + ${classes} : '')">
+        <span class="titre__texte" th:text="${texte}">Titre</span>
+        <span th:if="${sousTitre}" class="titre__sous-titre" th:text="${sousTitre}">Sous-titre</span>
+    </h2>
+
+    <h3 th:if="${niveauTitre == '3'}" th:class="'titre titre--3' + (${classes} != null ? ' ' + ${classes} : '')">
+        <span class="titre__texte" th:text="${texte}">Titre</span>
+        <span th:if="${sousTitre}" class="titre__sous-titre" th:text="${sousTitre}">Sous-titre</span>
+    </h3>
+
+    <h4 th:if="${niveauTitre != '1' and niveauTitre != '2' and niveauTitre != '3'}"
+        th:class="'titre titre--4' + (${classes} != null ? ' ' + ${classes} : '')">
+        <span class="titre__texte" th:text="${texte}">Titre</span>
+        <span th:if="${sousTitre}" class="titre__sous-titre" th:text="${sousTitre}">Sous-titre</span>
+    </h4>
+
+</th:block>
+</body>
+</html>

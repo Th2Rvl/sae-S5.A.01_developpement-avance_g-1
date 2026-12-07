@@ -8,6 +8,10 @@
             const actif = lien.getAttribute('href') === cible;
             lien.classList.toggle('librairie-menu__lien--actif', actif);
             if (actif) {
+                // déplie le composant et le groupe qui contiennent la variante affichée
+                for (let d = lien.closest('details'); d; d = d.parentElement.closest('details')) {
+                    d.open = true;
+                }
                 lien.setAttribute('aria-current', 'page');
             } else {
                 lien.removeAttribute('aria-current');

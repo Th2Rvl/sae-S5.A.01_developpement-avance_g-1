@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant jauge (component/utils/jauge/jauge.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="valeurs">
+    <div style="width: 130px; display: flex; flex-direction: column; gap: 16px">
+        <span th:replace="~{component/utils/jauge/jauge :: jauge(valeur=0, max=2, libelle='Pièces fabriquées')}"></span>
+        <span th:replace="~{component/utils/jauge/jauge :: jauge(valeur=1, max=3, libelle='Pièces fabriquées')}"></span>
+        <span th:replace="~{component/utils/jauge/jauge :: jauge(valeur=2, max=4, libelle='Pièces fabriquées')}"></span>
+        <span th:replace="~{component/utils/jauge/jauge :: jauge(valeur=2, max=2, libelle='Pièces fabriquées')}"></span>
+    </div>
+</th:block>
+<code th:fragment="valeursCode">&lt;span th:replace="~{component/utils/jauge/jauge :: jauge(valeur=1, max=3, libelle='Pièces fabriquées')}"&gt;&lt;/span&gt;</code>
+
+<th:block th:fragment="pleineLargeur">
+    <div style="width: 405px">
+        <span th:replace="~{component/utils/jauge/jauge :: jauge(valeur=3, max=7, libelle='Arrêts livrés')}"></span>
+    </div>
+</th:block>
+<code th:fragment="pleineLargeurCode">&lt;!-- la jauge prend la largeur de son conteneur --&gt;
+&lt;span th:replace="~{component/utils/jauge/jauge :: jauge(valeur=3, max=7, libelle='Arrêts livrés')}"&gt;&lt;/span&gt;</code>
+
+</body>
+</html>

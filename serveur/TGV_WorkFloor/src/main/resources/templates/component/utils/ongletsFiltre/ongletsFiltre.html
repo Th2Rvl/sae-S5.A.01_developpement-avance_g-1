@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Onglets de filtre d'une liste (maquette A10 : « Toutes 9 », « Modifiables 5 »…) : de simples liens GET,
+  le filtre reste dans l'URL et la page est partageable.
+  Paramètres nommés :
+    onglets     : liste de maps {libelle, nombre?, url, actif}
+    nomOnglets  : nom lu par les lecteurs d'écran (aria-label)
+  Usage : <nav th:replace="~{component/utils/ongletsFiltre/ongletsFiltre :: ongletsFiltre(onglets=${onglets}, nomOnglets='Filtrer les pièces')}"></nav>
+-->
+<nav th:fragment="ongletsFiltre" class="onglets-filtre" th:attr="aria-label=${nomOnglets}">
+    <a th:each="onglet : ${onglets}"
+       th:href="@{${onglet['url']}}"
+       th:class="'onglet-filtre' + (${onglet['actif']} ? ' onglet-filtre--actif' : '')"
+       th:attr="aria-current=${onglet['actif']} ? 'page' : null">
+        <span th:text="${onglet['libelle']}">Toutes</span>
+        <span th:if="${onglet['nombre'] != null}" class="onglet-filtre__nombre" th:text="${onglet['nombre']}">9</span>
+    </a>
+</nav>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Carte indicateur du tableau de bord, cliquable vers la page détaillée.
+  Paramètre indicateur : TableauDeBordVue.Indicateur (libelle, valeur, detail, url)
+-->
+<a th:fragment="kpi(indicateur)" class="carte kpi" th:href="@{${indicateur.url}}">
+    <span class="kpi__libelle" th:text="${indicateur.libelle}">Tournée du jour</span>
+    <span class="kpi__valeur" th:text="${indicateur.valeur}">3 / 7</span>
+    <span class="kpi__detail" th:text="${indicateur.detail}">arrêts livrés · 72,1 km</span>
+</a>
+</body>
+</html>

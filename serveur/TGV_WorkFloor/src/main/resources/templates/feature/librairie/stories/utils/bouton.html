@@ -63,5 +63,14 @@
 </th:block>
 <code th:fragment="submitCode">&lt;button th:replace="~{component/utils/button/bouton :: bouton(libelle='Enregistrer', type='submit', id='btn-enregistrer', classes='ma-classe')}"&gt;&lt;/button&gt;</code>
 
+
+<th:block th:fragment="lien">
+    <div style="width: 405px">
+        <a th:replace="~{component/utils/button/bouton :: bouton(libelle='Voir la boucle sur la carte', variante='contour', pleineLargeur=true, url='/atelier/boucles')}"></a>
+    </div>
+</th:block>
+<code th:fragment="lienCode">&lt;!-- avec url : rendu en lien &lt;a&gt;, même apparence --&gt;
+&lt;a th:replace="~{component/utils/button/bouton :: bouton(libelle='Voir la boucle sur la carte', variante='contour', pleineLargeur=true, url='/atelier/boucles')}"&gt;&lt;/a&gt;</code>
+
 </body>
 </html>

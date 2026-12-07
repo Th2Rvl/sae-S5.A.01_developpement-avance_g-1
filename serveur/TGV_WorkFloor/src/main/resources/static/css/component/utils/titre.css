@@ -1,0 +1,46 @@
+/* Composant titre (component/utils/titre/titre.html) : valeurs de la maquette Figma */
+
+/* ---------- Base ---------- */
+.titre {
+    margin: 0;
+    font-family: Roboto, system-ui, sans-serif;
+    color: var(--texte, #1A1F24);
+}
+
+.titre__texte {
+    display: block;
+}
+
+.titre__sous-titre {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* ---------- Niveaux ---------- */
+.titre--1 {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 40px;
+}
+
+.titre--2 {
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 30px;
+}
+
+.titre--3 {
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 26px;
+}
+
+.titre--4 {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 22px;
+}

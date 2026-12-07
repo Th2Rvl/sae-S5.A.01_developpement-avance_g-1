@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant badge (component/utils/badge/badge.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="tons">
+    <span th:replace="~{component/utils/badge/badge :: badge(libelle='En préparation', ton='neutre')}"></span>
+    <span th:replace="~{component/utils/badge/badge :: badge(libelle='Prête', ton='info')}"></span>
+    <span th:replace="~{component/utils/badge/badge :: badge(libelle='En cours', ton='attention')}"></span>
+    <span th:replace="~{component/utils/badge/badge :: badge(libelle='Avec réserves', ton='attention')}"></span>
+    <span th:replace="~{component/utils/badge/badge :: badge(libelle='Conforme', ton='succes')}"></span>
+</th:block>
+<code th:fragment="tonsCode">&lt;span th:replace="~{component/utils/badge/badge :: badge(libelle='En préparation', ton='neutre')}"&gt;&lt;/span&gt;
+&lt;span th:replace="~{component/utils/badge/badge :: badge(libelle='Prête', ton='info')}"&gt;&lt;/span&gt;
+&lt;span th:replace="~{component/utils/badge/badge :: badge(libelle='En cours', ton='attention')}"&gt;&lt;/span&gt;
+&lt;span th:replace="~{component/utils/badge/badge :: badge(libelle='Conforme', ton='succes')}"&gt;&lt;/span&gt;</code>
+
+<th:block th:fragment="icone">
+    <span th:replace="~{component/utils/badge/badge :: badge(libelle='Verrouillée', ton='neutre', icone='lock')}"></span>
+    <span th:replace="~{component/utils/badge/badge :: badge(libelle='Modifiable', ton='succes')}"></span>
+</th:block>
+<code th:fragment="iconeCode">&lt;span th:replace="~{component/utils/badge/badge :: badge(libelle='Verrouillée', ton='neutre', icone='lock')}"&gt;&lt;/span&gt;</code>
+
+</body>
+</html>
