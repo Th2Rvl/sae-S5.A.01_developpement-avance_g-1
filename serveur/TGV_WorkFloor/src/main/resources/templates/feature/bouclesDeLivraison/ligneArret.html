@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Ligne du tableau des arrêts d'une boucle (maquette A9) : numéro, client, ville, trajet depuis l'arrêt précédent,
+  distance cumulée, nombre de colis. Le retour à l'atelier (numero = 0) a une flèche à la place du numéro
+  et « — » pour les colis.
+  Paramètre arret : BouclesVue.Arret (numero, libelle, ville, trajet, cumul, colis)
+-->
+<tr th:fragment="ligneArret(arret)" th:class="${arret.numero == 0} ? 'ligne-arret ligne-arret--retour' : 'ligne-arret'">
+    <td>
+        <span th:if="${arret.numero > 0}" class="ligne-arret__numero" th:text="${arret.numero}">1</span>
+        <span th:if="${arret.numero == 0}" class="ligne-arret__retour" title="Retour à l’atelier" aria-label="Retour">↩</span>
+    </td>
+    <td th:text="${arret.libelle}">Garage Fabre PL</td>
+    <td class="tableau__secondaire" th:text="${arret.ville}">Sébazac-Concourès</td>
+    <td class="tableau__nombre" th:text="${arret.trajet}">8,2 km</td>
+    <td class="tableau__nombre tableau__secondaire" th:text="${arret.cumul}">8,2 km</td>
+    <td class="tableau__nombre" th:text="${arret.numero > 0 ? arret.colis : '—'}">1</td>
+</tr>
+</body>
+</html>

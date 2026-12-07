@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant carte d'itinéraire (component/utils/carteItineraire/carteItineraire.html).
+  Leaflet est chargé par librairie.html. Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="itineraire">
+    <div class="librairie__remplir" style="width: 100%; height: 320px"
+         th:with="depart=${ {libelle:'Atelier T.G.V, Rodez', lat:44.3422, lon:2.5537} },
+                  points=${ { {numero:1, libelle:'Garage Fabre PL', lat:44.4053, lon:2.6030},
+                              {numero:2, libelle:'Métallerie Causse', lat:44.3660, lon:2.5938},
+                              {numero:3, libelle:'Hydro Aveyron', lat:44.3510, lon:2.5745},
+                              {numero:4, libelle:'Scierie Marty', lat:44.3640, lon:2.5010} } }">
+        <div th:replace="~{component/utils/carteItineraire/carteItineraire :: carteItineraire(pointsCarte=${points}, departCarte=${depart}, nomCarte='Carte de l’itinéraire')}"></div>
+    </div>
+</th:block>
+<code th:fragment="itineraireCode">&lt;!-- à charger une fois dans la page : leaflet.min.css, leaflet.min.js (cdnjs) puis /js/component/utils/carteItineraire.js --&gt;
+&lt;div th:replace="~{component/utils/carteItineraire/carteItineraire :: carteItineraire(pointsCarte=${boucle.arrets}, departCarte=${boucle.atelier}, nomCarte='Carte de l’itinéraire')}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="sansCarte">
+    <div style="width: 100%">
+        <div class="carte-itineraire">
+            <ol class="carte-itineraire__points">
+                <li>Départ : Atelier T.G.V, Rodez</li>
+                <li>1. Garage Fabre PL</li>
+                <li>2. Métallerie Causse</li>
+            </ol>
+        </div>
+    </div>
+</th:block>
+<code th:fragment="sansCarteCode">&lt;!-- sans JavaScript ou sans Leaflet (hors ligne) : la liste ordonnée des points reste affichée --&gt;</code>
+
+</body>
+</html>

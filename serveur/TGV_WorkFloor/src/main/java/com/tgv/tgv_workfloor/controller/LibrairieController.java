@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
 import com.tgv.tgv_workfloor.dto.PieceFormulaire;
+import com.tgv.tgv_workfloor.service.BoucleService;
 import com.tgv.tgv_workfloor.service.CatalogueService;
 
 /** Page de test des composants (style Storybook), réservée au développement. */
@@ -19,9 +20,11 @@ public class LibrairieController {
     private static final String FEATURE = "feature/librairie/librairie";
 
     private final CatalogueService catalogueService;
+    private final BoucleService boucleService;
 
-    public LibrairieController(CatalogueService catalogueService) {
+    public LibrairieController(CatalogueService catalogueService, BoucleService boucleService) {
         this.catalogueService = catalogueService;
+        this.boucleService = boucleService;
     }
 
     @GetMapping("/librairie")
@@ -31,6 +34,8 @@ public class LibrairieController {
         model.addAttribute("masquerNavigation", true);
         ajouterClientExemple(model);
         ajouterCatalogueExemple(model);
+        // Boucles de la maquette A9 (la boucle en cours est affichée à droite)
+        model.addAttribute("bouclesExemple", boucleService.page(null));
         return "app";
     }
 

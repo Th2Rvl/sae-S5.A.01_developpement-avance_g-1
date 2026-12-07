@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Boucle dans la liste de gauche (maquette A9) : date, badge de statut, distance et nombre d'arrêts,
+  méthode de calcul de l'ordre des arrêts. La boucle affichée à droite est encadrée.
+  Composant utils : badge.
+  Paramètre resume : BouclesVue.Resume (id, date, statut, distance, nbArrets, methode, selectionnee)
+-->
+<a th:fragment="elementBoucle(resume)"
+   th:href="@{/atelier/boucles/{id}(id=${resume.id})}"
+   th:class="'carte element-boucle' + (${resume.selectionnee} ? ' element-boucle--active' : '')"
+   th:attr="aria-current=${resume.selectionnee} ? 'page' : null">
+    <span class="element-boucle__entete">
+        <span class="element-boucle__date" th:text="${resume.date}">Jeudi 1 octobre 2026</span>
+        <span th:replace="~{component/utils/badge/badge :: badge(libelle=${resume.statut.libelle}, ton=${resume.statut.ton}, icone=null)}"></span>
+    </span>
+    <span class="element-boucle__chiffres"
+          th:text="${resume.distance + ' · ' + resume.nbArrets + (resume.nbArrets > 1 ? ' arrêts' : ' arrêt')}">72,1 km · 7 arrêts</span>
+    <span class="element-boucle__methode" th:text="${resume.methode}">Approchée — algorithme maison</span>
+</a>
+</body>
+</html>

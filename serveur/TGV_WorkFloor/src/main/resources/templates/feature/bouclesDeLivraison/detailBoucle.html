@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Boucle choisie (maquette A9) : titre et statut, chiffres clés, carte de l'itinéraire, tableau des arrêts
+  (le tableau défile dans la carte si l'écran est trop bas).
+  Composants utils : carteEntete, statistique, carteItineraire, tableauListe (encastré).
+  Composant propre à la page : ligneArret.html.
+  Paramètre boucle : BouclesVue.Detail
+-->
+<section th:fragment="detailBoucle(boucle)" class="carte detail-boucle" th:attr="aria-label=${boucle.titre}">
+    <header th:replace="~{component/utils/carte/carteEntete :: carteEntete(titre=${boucle.titre}, badgeLibelle=${boucle.statut.libelle}, badgeTon=${boucle.statut.ton})}"></header>
+
+    <dl class="statistiques detail-boucle__chiffres">
+        <div th:replace="~{component/utils/statistique/statistique :: statistique(valeurStat=${boucle.distance}, libelleStat='distance totale')}"></div>
+        <div th:replace="~{component/utils/statistique/statistique :: statistique(valeurStat=${boucle.nbArrets}, libelleStat=${boucle.nbArrets > 1 ? 'arrêts' : 'arrêt'})}"></div>
+        <div th:replace="~{component/utils/statistique/statistique :: statistique(valeurStat=${boucle.nbColis}, libelleStat=${'colis · ' + boucle.poids})}"></div>
+        <div th:replace="~{component/utils/statistique/statistique :: statistique(valeurStat=${boucle.precision}, libelleStat=${boucle.outil}, texteStat=true)}"></div>
+    </dl>
+
+    <div th:replace="~{component/utils/carteItineraire/carteItineraire :: carteItineraire(pointsCarte=${boucle.arrets}, departCarte=${boucle.atelier}, nomCarte='Carte de l’itinéraire')}"></div>
+
+    <th:block th:with="colonnes=${ {
+                           {libelle:'Arrêt', largeur:'60px'},
+                           {libelle:'Client', largeur:'227px'},
+                           {libelle:'Ville'},
+                           {libelle:'Trajet', type:'nombre', largeur:'110px'},
+                           {libelle:'Cumul', type:'nombre', largeur:'112px'},
+                           {libelle:'Colis', type:'nombre', largeur:'100px'} } }">
+        <section th:replace="~{component/utils/tableauListe/tableauListe :: tableauListe(colonnes=${colonnes}, lignes=~{feature/bouclesDeLivraison/detailBoucle :: lignesArrets}, nomTableau='Arrêts de la boucle', encastre=true)}">
+            <th:block th:fragment="lignesArrets">
+                <th:block th:each="arret : ${boucle.arrets}">
+                    <tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${arret})}"></tr>
+                </th:block>
+                <tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${boucle.retour})}"></tr>
+            </th:block>
+        </section>
+    </th:block>
+</section>
+</body>
+</html>
