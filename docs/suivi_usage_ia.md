@@ -52,3 +52,35 @@
   refactoring vérifié par les tests et la librairie de composants.
 * **Vigilance (-) :** les choix de conception (DTO communs, enum enrichie) restent à valider par l'équipe avant le
   commit ; le connecteur Figma n'étant pas connecté, la maquette a été lue visuellement.
+
+---
+
+# Suivi de l'usage de l'IA - Session du 7 décembre 2026 (suite)
+
+## 1. Contexte & Outillage IA (`IA001`)
+
+* **Projet :** SAE S5.A.01 - Gestion de tournée de livraison (T.G.V)
+* **Périmètre :** Interface Atelier, back-end des US03 (création d'une commande) et US04 (modification et suppression)
+* **Outil IA utilisé :** Claude Code (Claude Opus 5.5), application de bureau
+* **Rôle de l'IA :** Développement du back-end et des tests (aucun commit ni push par l'IA)
+
+## 2. Résumé de la session (`IA002`)
+
+* **Tâches réalisées :**
+  * Branchement des pages Commandes (A5, A6) sur MySQL : `CommandeService` lit les commandes, clients et
+    exemplaires via JPA (nouveau `ClientRepository`, requêtes de recherche et de suppression).
+  * US03 / US04 : création, modification et suppression (POST puis redirection, message, confirmation sur une page
+    à part), règles « livraison un jeudi, pas dans le passé » et « commande non partie en livraison ».
+  * Migration `V5__commande_remarque.sql` pour la remarque de la commande.
+  * Libellés et tons des états portés par `EtatCommande` et `EtatExemplaire` (suppression du doublon `EtatPiece`).
+  * Tests : `CommandeServiceTest` (H2) et `CommandeControllerTest` réécrit (52 tests au vert).
+* **Durée :** environ 1 h 30
+* **Volume d'échange estimé :** non mesuré précisément
+
+## 3. Bilan d'usage (Évaluation +/-)
+
+* **Points forts (+) :** respect du modèle existant (entités, repositories, tests du tableau de bord), règles métier
+  couvertes par des tests sur base H2.
+* **Vigilance (-) :** la migration V5 n'a pas été appliquée sur la base locale (Flyway l'appliquera au démarrage) ;
+  l'ajout de pièces à une commande reste à faire (catalogue / suivi des pièces).
+

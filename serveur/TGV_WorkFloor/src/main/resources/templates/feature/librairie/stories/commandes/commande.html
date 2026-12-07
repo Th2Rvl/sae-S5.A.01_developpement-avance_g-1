@@ -23,5 +23,13 @@
 <code th:fragment="creationCode">&lt;!-- feature = "feature/commandes/commande", commande = CommandeVue --&gt;
 &lt;th:block th:replace="~{feature/commandes/commande :: contenu}"&gt;&lt;/th:block&gt;</code>
 
+<th:block th:fragment="suppression">
+    <div class="librairie__feature" th:with="commande=${ {reference:'CMD-0191', client:'Bâti-Rouergue', url:'/atelier/commandes/191'} }">
+        <th:block th:replace="~{feature/commandes/supprimer :: contenu}"></th:block>
+    </div>
+</th:block>
+<code th:fragment="suppressionCode">&lt;!-- US04 : feature = "feature/commandes/supprimer", commande = CommandesVue.LigneCommande --&gt;
+&lt;th:block th:replace="~{feature/commandes/supprimer :: contenu}"&gt;&lt;/th:block&gt;</code>
+
 </body>
 </html>

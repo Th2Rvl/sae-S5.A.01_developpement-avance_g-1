@@ -1,17 +1,23 @@
 package com.tgv.tgv_workfloor.controller;
 
 import static org.hamcrest.Matchers.containsString;
-import static org.hamcrest.Matchers.not;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
-import com.tgv.tgv_workfloor.controller.vue.CommandeController;
-import com.tgv.tgv_workfloor.security.SecurityConfig;
-import com.tgv.tgv_workfloor.service.CommandeService;
-import com.tgv.tgv_workfloor.service.UtilisateurDetailsService;
+import java.util.List;
+import java.util.Optional;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
@@ -20,113 +26,175 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
+import com.tgv.tgv_workfloor.controller.vue.CommandeController;
+import com.tgv.tgv_workfloor.dto.CommandeVue;
+import com.tgv.tgv_workfloor.dto.CommandeVue.Formulaire;
+import com.tgv.tgv_workfloor.dto.CommandeVue.Pieces;
+import com.tgv.tgv_workfloor.dto.CommandesVue;
+import com.tgv.tgv_workfloor.dto.CommandesVue.Filtres;
+import com.tgv.tgv_workfloor.dto.CommandesVue.LigneCommande;
+import com.tgv.tgv_workfloor.dto.CommandesVue.Pagination;
+import com.tgv.tgv_workfloor.dto.Option;
+import com.tgv.tgv_workfloor.dto.SaisieCommande;
+import com.tgv.tgv_workfloor.exception.CommandeRefuseeException;
+import com.tgv.tgv_workfloor.security.SecurityConfig;
+import com.tgv.tgv_workfloor.service.CommandeService;
+import com.tgv.tgv_workfloor.service.UtilisateurDetailsService;
+
+/**
+ * Pages Commandes (A5, A6) et leurs écritures (US03 création, US04 modification et suppression) :
+ * le service est simulé, ses règles sont testées par CommandeServiceTest.
+ */
 @WebMvcTest(CommandeController.class)
-@Import({SecurityConfig.class, CommandeService.class})
+@Import(SecurityConfig.class)
 @WithMockUser
 class CommandeControllerTest {
+
+    private static final List<Option> CLIENTS = List.of(new Option("2", "Bâti-Rouergue"));
+    private static final LigneCommande CMD_191 = new LigneCommande("CMD-0191", "/atelier/commandes/191",
+            "Bâti-Rouergue", "01/10/2026", 1, 3, "210 kg", "En préparation", "neutre");
 
     @Autowired
     private MockMvc mockMvc;
 
     @MockitoBean
+    private CommandeService commandeService;
+
+    @MockitoBean
     private UtilisateurDetailsService utilisateurDetailsService;
 
+    private static CommandeVue detail191(String message) {
+        Formulaire formulaire = new Formulaire(CLIENTS, "2", "45 avenue de Rodez, 12510 Olemps", "2026-10-01",
+                message, "/atelier/commandes/191", "/atelier/commandes/191/suppression");
+        return new CommandeVue("CMD-0191", "En préparation", "neutre", formulaire, new Pieces("210 kg", List.of()));
+    }
+
+    // ---------------------------------------------------------------- Lecture
+
     @Test
-    void afficherListe_sansFiltre_afficheLaPremierePageDeNeufCommandes() throws Exception {
-        mockMvc.perform(get("/atelier/commandes"))
+    void afficherListe_transmetLesFiltresAuServiceEtAfficheLesCommandes() throws Exception {
+        when(commandeService.lister("2", "PRETE_A_LIVRER", null, 1)).thenReturn(new CommandesVue(
+                new Filtres("2", "PRETE_A_LIVRER", null), CLIENTS, List.of(), List.of(CMD_191),
+                new Pagination(1, 1, 1, null, null)));
+
+        mockMvc.perform(get("/atelier/commandes").param("client", "2").param("etat", "PRETE_A_LIVRER"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("app"))
                 .andExpect(model().attribute("feature", "feature/commandes/commandes"))
-                .andExpect(content().string(containsString("CMD-0194")))
-                .andExpect(content().string(containsString("CMD-0186")))
-                .andExpect(content().string(not(containsString("CMD-0185"))))
-                .andExpect(content().string(containsString("11 commandes")))
-                .andExpect(content().string(containsString("Page 1 sur 2")))
-                .andExpect(content().string(containsString("/atelier/commandes?page=2")));
+                .andExpect(content().string(containsString("CMD-0191")))
+                .andExpect(content().string(containsString("Page 1 sur 1")));
     }
 
     @Test
-    void afficherListe_pageDeux_afficheLesDernieresCommandesEtLePrecedent() throws Exception {
-        mockMvc.perform(get("/atelier/commandes").param("page", "2"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("CMD-0184")))
-                .andExpect(content().string(not(containsString("CMD-0194"))))
-                .andExpect(content().string(containsString("Page 2 sur 2")))
-                .andExpect(content().string(containsString("/atelier/commandes?page=1")));
-    }
+    void afficherDetail_commandeConnue_afficheLeFormulaireEtLaSuppression() throws Exception {
+        when(commandeService.obtenir(191)).thenReturn(Optional.of(detail191(null)));
 
-    @Test
-    void afficherListe_pageHorsBornes_estRamenee() throws Exception {
-        mockMvc.perform(get("/atelier/commandes").param("page", "99"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Page 2 sur 2")));
-        mockMvc.perform(get("/atelier/commandes").param("page", "0"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Page 1 sur 2")));
-    }
-
-    @Test
-    void afficherListe_pagination_conserveLesFiltres() throws Exception {
-        mockMvc.perform(get("/atelier/commandes").param("dateDebut", "2026-10-01"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("dateDebut=2026-10-01&amp;page=2")));
-    }
-
-    @Test
-    void afficherListe_filtreParEtat_neGardeQueLesCommandesDeCetEtat() throws Exception {
-        mockMvc.perform(get("/atelier/commandes").param("etat", "PRETE"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("CMD-0193")))
-                .andExpect(content().string(not(containsString("CMD-0194"))))
-                .andExpect(content().string(containsString("1 commande<")));
-    }
-
-    @Test
-    void afficherListe_filtresVides_sontIgnores() throws Exception {
-        mockMvc.perform(get("/atelier/commandes").param("client", "").param("etat", "").param("dateDebut", ""))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("11 commandes")));
-    }
-
-    @Test
-    void afficherListe_filtreParDate_ecarteLesLivraisonsAnterieures() throws Exception {
-        mockMvc.perform(get("/atelier/commandes").param("dateDebut", "2026-10-08"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("4 commandes")))
-                .andExpect(content().string(not(containsString("CMD-0190"))));
-    }
-
-    @Test
-    void afficherListe_sansResultat_afficheLeMessageVide() throws Exception {
-        mockMvc.perform(get("/atelier/commandes").param("client", "8").param("etat", "PRETE"))
-                .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Aucune commande ne correspond aux filtres.")));
-    }
-
-    @Test
-    void afficherDetail_commandeConnue_afficheLeFormulaireEtLaCartePieces() throws Exception {
         mockMvc.perform(get("/atelier/commandes/191"))
                 .andExpect(status().isOk())
                 .andExpect(model().attribute("feature", "feature/commandes/commande"))
-                .andExpect(content().string(containsString("CMD-0191")))
-                .andExpect(content().string(containsString("Pièces (0)")))
-                .andExpect(content().string(containsString("Poids total")))
-                .andExpect(content().string(containsString("Supprimer la commande…")));
-    }
-
-    @Test
-    void afficherCreation_afficheLeFormulaireVideSansSuppression() throws Exception {
-        mockMvc.perform(get("/atelier/commandes/nouvelle"))
-                .andExpect(status().isOk())
-                .andExpect(model().attribute("feature", "feature/commandes/commande"))
                 .andExpect(content().string(containsString("Enregistrer la commande")))
-                .andExpect(content().string(not(containsString("Supprimer la commande"))))
-                .andExpect(content().string(not(containsString("CMD-"))));
+                .andExpect(content().string(containsString("/atelier/commandes/191/suppression")));
     }
 
     @Test
     void afficherDetail_commandeInconnue_renvoie404() throws Exception {
-        mockMvc.perform(get("/atelier/commandes/9999"))
-                .andExpect(status().isNotFound());
+        when(commandeService.obtenir(999)).thenReturn(Optional.empty());
+
+        mockMvc.perform(get("/atelier/commandes/999")).andExpect(status().isNotFound());
+    }
+
+    // ---------------------------------------------------------------- Création (US03)
+
+    @Test
+    void creer_saisieValide_redirigeVersLaCommandeAvecUnMessage() throws Exception {
+        when(commandeService.creer(new SaisieCommande("2", "2026-10-01", "Sonner")))
+                .thenReturn(CMD_191);
+
+        mockMvc.perform(post("/atelier/commandes").with(csrf())
+                        .param("client", "2").param("livraisonPrevue", "2026-10-01").param("remarque", "Sonner"))
+                .andExpect(redirectedUrl("/atelier/commandes/191"))
+                .andExpect(flash().attribute("typeMessage", "succes"))
+                .andExpect(flash().attribute("message", "Commande CMD-0191 créée."));
+    }
+
+    @Test
+    void creer_saisieRefusee_reafficheLeFormulaireAvecLesErreurs() throws Exception {
+        SaisieCommande saisie = new SaisieCommande("", "2026-10-02", null);
+        when(commandeService.creer(saisie)).thenThrow(new CommandeRefuseeException(
+                List.of("Choisissez un client.", "Les livraisons ont lieu le jeudi : choisissez un jeudi.")));
+        when(commandeService.saisieRefusee(null, saisie)).thenReturn(new CommandeVue(null, null, null,
+                new Formulaire(CLIENTS, "", null, "2026-10-02", null, "/atelier/commandes", null),
+                new Pieces("0 kg", List.of())));
+
+        mockMvc.perform(post("/atelier/commandes").with(csrf())
+                        .param("client", "").param("livraisonPrevue", "2026-10-02"))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("typeMessage", "erreur"))
+                .andExpect(content().string(containsString("Choisissez un client.")))
+                .andExpect(content().string(containsString("2026-10-02")));
+    }
+
+    // ---------------------------------------------------------------- Modification et suppression (US04)
+
+    @Test
+    void modifier_saisieValide_redirigeVersLaCommandeAvecUnMessage() throws Exception {
+        when(commandeService.modifier(eq(191), any())).thenReturn(CMD_191);
+
+        mockMvc.perform(post("/atelier/commandes/191").with(csrf())
+                        .param("client", "2").param("livraisonPrevue", "2026-10-08"))
+                .andExpect(redirectedUrl("/atelier/commandes/191"))
+                .andExpect(flash().attribute("message", "Commande CMD-0191 enregistrée."));
+        verify(commandeService).modifier(191, new SaisieCommande("2", "2026-10-08", null));
+    }
+
+    @Test
+    void modifier_commandeEnLivraison_reafficheLaCommandeAvecLErreur() throws Exception {
+        when(commandeService.modifier(eq(191), any())).thenThrow(new CommandeRefuseeException(
+                "La commande CMD-0191 est « en livraison » : elle ne peut plus être modifiée."));
+        when(commandeService.saisieRefusee(eq(191), any())).thenReturn(detail191(null));
+
+        mockMvc.perform(post("/atelier/commandes/191").with(csrf())
+                        .param("client", "2").param("livraisonPrevue", "2026-10-01"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("elle ne peut plus être modifiée")));
+    }
+
+    @Test
+    void confirmerSuppression_afficheLaPageDeConfirmation() throws Exception {
+        when(commandeService.confirmerSuppression(191)).thenReturn(CMD_191);
+
+        mockMvc.perform(get("/atelier/commandes/191/suppression"))
+                .andExpect(status().isOk())
+                .andExpect(model().attribute("feature", "feature/commandes/supprimer"))
+                .andExpect(content().string(containsString("Supprimer la commande CMD-0191 ?")))
+                .andExpect(content().string(containsString("Supprimer définitivement")));
+    }
+
+    @Test
+    void confirmerSuppression_commandeEnLivraison_revientAuDetailAvecLErreur() throws Exception {
+        when(commandeService.confirmerSuppression(183)).thenThrow(new CommandeRefuseeException(
+                "La commande CMD-0183 est « en livraison » : elle ne peut plus être supprimée."));
+
+        mockMvc.perform(get("/atelier/commandes/183/suppression"))
+                .andExpect(redirectedUrl("/atelier/commandes/183"))
+                .andExpect(flash().attribute("typeMessage", "erreur"));
+    }
+
+    @Test
+    void supprimer_revientALaListeAvecUnMessage() throws Exception {
+        when(commandeService.supprimer(191)).thenReturn("CMD-0191");
+
+        mockMvc.perform(post("/atelier/commandes/191/suppression").with(csrf()))
+                .andExpect(redirectedUrl("/atelier/commandes"))
+                .andExpect(flash().attribute("message", "Commande CMD-0191 supprimée."));
+    }
+
+    @Test
+    void supprimer_commandeEnLivraison_revientAuDetailAvecLErreur() throws Exception {
+        when(commandeService.supprimer(183)).thenThrow(new CommandeRefuseeException("refusée"));
+
+        mockMvc.perform(post("/atelier/commandes/183/suppression").with(csrf()))
+                .andExpect(redirectedUrl("/atelier/commandes/183"))
+                .andExpect(flash().attribute("typeMessage", "erreur"));
     }
 }

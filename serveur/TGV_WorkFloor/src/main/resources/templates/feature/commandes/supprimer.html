@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Commandes : confirmation de suppression (US04, GET /atelier/commandes/{id}/suppression),
+  insérée par app.html. Même page que la maquette A4 (pas de fenêtre modale), composant confirmation.
+  Données : ${commande} (CommandesVue.LigneCommande). Le POST est traité par CommandeController.supprimer.
+-->
+<section th:fragment="contenu" class="contenu-feature">
+    <section th:replace="~{component/utils/confirmation/confirmation :: confirmation(titre=${'Supprimer la commande ' + commande.reference + ' ?'}, message=${'La commande de ' + commande.client + ', ses pièces et ses colis seront supprimés. Cette action est définitive.'}, urlAction=${commande.url + '/suppression'}, urlAnnuler=${commande.url})}"></section>
+</section>
+</body>
+</html>

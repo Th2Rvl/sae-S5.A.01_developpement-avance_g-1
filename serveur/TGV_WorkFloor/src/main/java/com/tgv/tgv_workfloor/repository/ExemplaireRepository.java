@@ -5,6 +5,7 @@ import java.util.Collection;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -38,4 +39,16 @@ public interface ExemplaireRepository extends JpaRepository<Exemplaire, Integer>
             group by e.commande.id""")
     List<AvancementCommande> avancementDesCommandes(@Param("idsCommandes") Collection<Integer> idsCommandes,
                                                     @Param("etatsFaits") Collection<EtatExemplaire> etatsFaits);
+
+    /** Exemplaires des commandes, avec leur pièce du catalogue et leur colis éventuel, dans l'ordre de saisie. */
+    @Query("""
+            select e from Exemplaire e join fetch e.piece left join fetch e.colis
+            where e.commande.id in :idsCommandes
+            order by e.id""")
+    List<Exemplaire> findAvecPieceByCommandeIdIn(@Param("idsCommandes") Collection<Integer> idsCommandes);
+
+    /** Supprime les exemplaires d'une commande (suppression d'une commande, US04). */
+    @Modifying(flushAutomatically = true, clearAutomatically = true)   // les entités déjà chargées sont oubliées
+    @Query("delete from Exemplaire x where x.commande.id = :idCommande")
+    int supprimerDeLaCommande(@Param("idCommande") Integer idCommande);
 }

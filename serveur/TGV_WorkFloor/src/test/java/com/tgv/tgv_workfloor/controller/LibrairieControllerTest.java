@@ -24,8 +24,7 @@ import org.springframework.test.web.servlet.MockMvc;
  * features présentées. Une erreur dans un composant ou une story fait échouer ce test.
  */
 @WebMvcTest(LibrairieController.class)
-@Import({SecurityConfig.class, CatalogueService.class, BoucleService.class, SuiviPieceService.class,
-        CommandeService.class})
+@Import({SecurityConfig.class, CatalogueService.class, BoucleService.class, SuiviPieceService.class})
 @WithMockUser
 class LibrairieControllerTest {
 
@@ -34,6 +33,10 @@ class LibrairieControllerTest {
 
     @MockitoBean
     private UtilisateurDetailsService utilisateurDetailsService;
+
+    /** Utilisé par SuiviPieceService (commandes lues en base) : simulé. */
+    @MockitoBean
+    private CommandeService commandeService;
 
     @Test
     void afficher_rendToutesLesStories() throws Exception {

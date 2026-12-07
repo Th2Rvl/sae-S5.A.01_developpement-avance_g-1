@@ -211,14 +211,9 @@ public class TableauDeBordService {
     private record Badge(String libelle, String ton) {
     }
 
+    /** Libellé et ton portés par l'énumération, communs à la liste des commandes. */
     private static Badge badge(EtatCommande etat) {
-        return switch (etat) {
-            case EN_FABRICATION -> new Badge("En préparation", "neutre");
-            case PRETE_A_LIVRER -> new Badge("Prête", "info");
-            case EN_COURS_LIVRAISON -> new Badge("En livraison", "attention");
-            case LIVREE -> new Badge("Livrée", "succes");
-            case PARTIELLEMENT_LIVREE -> new Badge("Partiellement livrée", "attention");
-        };
+        return new Badge(etat.getLibelle(), etat.getTon());
     }
 
     private static Badge badge(StatutTournee statut) {

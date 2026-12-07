@@ -5,7 +5,7 @@ import java.util.List;
 
 /**
  * Données de la page Suivi de l'état des pièces (templates/feature/pieces/pieces.html, maquette A7).
- * page est numérotée à partir de 1 ; etat est l'onglet actif : 'TOUTES' ou le nom d'un EtatPiece.
+ * page est numérotée à partir de 1 ; etat est l'onglet actif : 'TOUTES' ou le nom d'un EtatExemplaire.
  * Les « ton » correspondent aux variantes du composant badge : 'neutre', 'info', 'attention' ou 'succes'.
  */
 public record SuiviPiecesVue(List<Ligne> pieces, long total, int page, int pages, String etat, List<Onglet> onglets) {

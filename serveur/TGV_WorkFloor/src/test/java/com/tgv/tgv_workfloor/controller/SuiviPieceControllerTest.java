@@ -27,7 +27,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 /** Page Suivi de l'état des pièces (maquette A7) : onglets, pagination et changement d'état. */
 @WebMvcTest(SuiviPieceController.class)
-@Import({SecurityConfig.class, SuiviPieceService.class, CommandeService.class})
+@Import({SecurityConfig.class, SuiviPieceService.class})
 @WithMockUser
 class SuiviPieceControllerTest {
 
@@ -36,6 +36,10 @@ class SuiviPieceControllerTest {
 
     @MockitoBean
     private UtilisateurDetailsService utilisateurDetailsService;
+
+    /** Commandes lues en base : simulées ici, une pièce s'affiche alors avec la seule référence de sa commande. */
+    @MockitoBean
+    private CommandeService commandeService;
 
     @Test
     void lister_sansFiltre_afficheLaPremierePageDeToutesLesPieces() throws Exception {
