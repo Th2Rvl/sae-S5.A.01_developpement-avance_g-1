@@ -1,10 +1,10 @@
 package com.tgv.tgv_workfloor.model;
 
+import com.tgv.tgv_workfloor.model.converter.RoleConverter;
 import com.tgv.tgv_workfloor.model.enums.Role;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -32,8 +32,8 @@ public class Utilisateur {
     @Column(name = "prenom", nullable = false, length = 100)
     private String prenom;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "role", nullable = false)
+    @Convert(converter = RoleConverter.class)
+    @Column(name = "id_role", nullable = false)
     private Role role;
 
     @Column(name = "actif", nullable = false)

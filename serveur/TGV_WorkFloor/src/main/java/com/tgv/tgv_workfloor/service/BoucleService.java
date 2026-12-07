@@ -97,16 +97,16 @@ public class BoucleService {
         BouclesVue.Point pointDepart = new BouclesVue.Point(depart.getNom(), decimal(depart.getLatitude()),
                 decimal(depart.getLongitude()));
 
-        // La dernière étape est normalement le retour à un atelier ; sinon on revient à l'atelier de départ.
+        // Une étape ATELIER est un retour à l'atelier de départ (migration V5) ; la dernière est le retour de fin
+        // de boucle. S'il n'est pas enregistré, la boucle revient quand même à l'atelier de départ.
         boolean retourEnregistre = !etapes.isEmpty() && etapes.getLast().getType() == TypeEtape.ATELIER;
         List<Etape> arrets = retourEnregistre ? etapes.subList(0, etapes.size() - 1) : etapes;
-        Atelier atelierRetour = retourEnregistre ? etapes.getLast().getAtelier() : depart;
 
         // Points dans l'ordre : départ, arrêts, retour ; puis les trajets estimés entre deux points.
         List<Double[]> points = new ArrayList<>();
         points.add(new Double[] {pointDepart.lat(), pointDepart.lon()});
-        arrets.forEach(e -> points.add(position(e)));
-        points.add(new Double[] {decimal(atelierRetour.getLatitude()), decimal(atelierRetour.getLongitude())});
+        arrets.forEach(e -> points.add(position(e, depart)));
+        points.add(new Double[] {pointDepart.lat(), pointDepart.lon()});
         double[] trajets = trajetsEstimes(points, tournee.getDistanceKm());
 
         List<BouclesVue.Arret> lignes = new ArrayList<>();
@@ -122,8 +122,8 @@ public class BoucleService {
                         trajet(trajets, i), cumul(trajets, cumul),
                         colisParEtape.getOrDefault(etape.getId(), 0L).intValue(), position[0], position[1]));
             } else {
-                // passage intermédiaire par un atelier (rechargement) : ligne sans numéro ni colis
-                lignes.add(new BouclesVue.Arret(0, "Passage à l’atelier", ville(etape.getAtelier()),
+                // passage intermédiaire par l'atelier (rechargement) : ligne sans numéro ni colis
+                lignes.add(new BouclesVue.Arret(0, "Passage à l’atelier", ville(depart),
                         trajet(trajets, i), cumul(trajets, cumul), 0, position[0], position[1]));
             }
         }
@@ -131,7 +131,7 @@ public class BoucleService {
         if (!arrets.isEmpty()) {
             cumul += trajets == null ? 0 : trajets[arrets.size()];
             Double[] position = points.getLast();
-            retour = new BouclesVue.Arret(0, "Retour atelier", ville(atelierRetour),
+            retour = new BouclesVue.Arret(0, "Retour atelier", ville(depart),
                     trajet(trajets, arrets.size()), cumul(trajets, cumul), 0, position[0], position[1]);
         }
 
@@ -178,10 +178,11 @@ public class BoucleService {
         return 2 * RAYON_TERRE_KM * Math.asin(Math.sqrt(h));
     }
 
-    private static Double[] position(Etape etape) {
+    /** Position d'une étape : celle du client, ou celle de l'atelier de départ pour une étape ATELIER. */
+    private static Double[] position(Etape etape, Atelier depart) {
         return etape.getType() == TypeEtape.CLIENT
                 ? new Double[] {decimal(etape.getClient().getLatitude()), decimal(etape.getClient().getLongitude())}
-                : new Double[] {decimal(etape.getAtelier().getLatitude()), decimal(etape.getAtelier().getLongitude())};
+                : new Double[] {decimal(depart.getLatitude()), decimal(depart.getLongitude())};
     }
 
     private static String trajet(double[] trajets, int index) {

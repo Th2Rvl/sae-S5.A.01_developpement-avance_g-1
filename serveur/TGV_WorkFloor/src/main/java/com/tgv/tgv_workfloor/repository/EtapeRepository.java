@@ -18,8 +18,8 @@ public interface EtapeRepository extends JpaRepository<Etape, Integer> {
     @EntityGraph(attributePaths = "client")
     List<Etape> findByTourneeIdAndTypeOrderByOrdre(Integer idTournee, TypeEtape type);
 
-    /** Toutes les étapes d'une tournée dans l'ordre (arrêts clients et passages à l'atelier), avec client et atelier. */
-    @EntityGraph(attributePaths = {"client", "atelier"})
+    /** Toutes les étapes d'une tournée dans l'ordre (arrêts clients et retours à l'atelier), avec le client. */
+    @EntityGraph(attributePaths = "client")
     List<Etape> findByTourneeIdOrderByOrdre(Integer idTournee);
 
     /** Nombre d'étapes d'un type (ex. CLIENT : les arrêts) de chacune des tournées. */
