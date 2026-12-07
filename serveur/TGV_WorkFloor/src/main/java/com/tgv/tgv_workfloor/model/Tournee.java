@@ -3,13 +3,14 @@ package com.tgv.tgv_workfloor.model;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+import com.tgv.tgv_workfloor.model.converter.AlgorithmeTourneeConverter;
 import com.tgv.tgv_workfloor.model.enums.AlgorithmeTournee;
+import com.tgv.tgv_workfloor.model.converter.StatutTourneeConverter;
 import com.tgv.tgv_workfloor.model.enums.StatutTournee;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -44,13 +45,13 @@ public class Tournee {
     @Column(name = "date_tournee", nullable = false)
     private LocalDate dateTournee;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "statut", nullable = false)
+    @Convert(converter = StatutTourneeConverter.class)
+    @Column(name = "id_statut_tournee", nullable = false)
     private StatutTournee statut;
 
     /** Null tant que la boucle n'est pas calculée. */
-    @Enumerated(EnumType.STRING)
-    @Column(name = "algorithme")
+    @Convert(converter = AlgorithmeTourneeConverter.class)
+    @Column(name = "id_algorithme")
     private AlgorithmeTournee algorithme;
 
     @Column(name = "temps_calcul_ms")
