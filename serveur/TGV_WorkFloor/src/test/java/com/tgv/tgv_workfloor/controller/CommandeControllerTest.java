@@ -63,9 +63,9 @@ class CommandeControllerTest {
     @MockitoBean
     private UtilisateurDetailsService utilisateurDetailsService;
 
-    private static CommandeVue detail191(String message) {
+    private static CommandeVue detail191() {
         Formulaire formulaire = new Formulaire(CLIENTS, "2", "45 avenue de Rodez, 12510 Olemps", "2026-10-01",
-                message, "/atelier/commandes/191", "/atelier/commandes/191/suppression");
+                "/atelier/commandes/191", "/atelier/commandes/191/suppression");
         return new CommandeVue("CMD-0191", "En préparation", "neutre", formulaire, new Pieces("210 kg", List.of()));
     }
 
@@ -87,7 +87,7 @@ class CommandeControllerTest {
 
     @Test
     void afficherDetail_commandeConnue_afficheLeFormulaireEtLaSuppression() throws Exception {
-        when(commandeService.obtenir(191)).thenReturn(Optional.of(detail191(null)));
+        when(commandeService.obtenir(191)).thenReturn(Optional.of(detail191()));
 
         mockMvc.perform(get("/atelier/commandes/191"))
                 .andExpect(status().isOk())
@@ -107,11 +107,11 @@ class CommandeControllerTest {
 
     @Test
     void creer_saisieValide_redirigeVersLaCommandeAvecUnMessage() throws Exception {
-        when(commandeService.creer(new SaisieCommande("2", "2026-10-01", "Sonner")))
+        when(commandeService.creer(new SaisieCommande("2", "2026-10-01")))
                 .thenReturn(CMD_191);
 
         mockMvc.perform(post("/atelier/commandes").with(csrf())
-                        .param("client", "2").param("livraisonPrevue", "2026-10-01").param("remarque", "Sonner"))
+                        .param("client", "2").param("livraisonPrevue", "2026-10-01"))
                 .andExpect(redirectedUrl("/atelier/commandes/191"))
                 .andExpect(flash().attribute("typeMessage", "succes"))
                 .andExpect(flash().attribute("message", "Commande CMD-0191 créée."));
@@ -119,11 +119,11 @@ class CommandeControllerTest {
 
     @Test
     void creer_saisieRefusee_reafficheLeFormulaireAvecLesErreurs() throws Exception {
-        SaisieCommande saisie = new SaisieCommande("", "2026-10-02", null);
+        SaisieCommande saisie = new SaisieCommande("", "2026-10-02");
         when(commandeService.creer(saisie)).thenThrow(new CommandeRefuseeException(
                 List.of("Choisissez un client.", "Les livraisons ont lieu le jeudi : choisissez un jeudi.")));
         when(commandeService.saisieRefusee(null, saisie)).thenReturn(new CommandeVue(null, null, null,
-                new Formulaire(CLIENTS, "", null, "2026-10-02", null, "/atelier/commandes", null),
+                new Formulaire(CLIENTS, "", null, "2026-10-02", "/atelier/commandes", null),
                 new Pieces("0 kg", List.of())));
 
         mockMvc.perform(post("/atelier/commandes").with(csrf())
@@ -144,14 +144,14 @@ class CommandeControllerTest {
                         .param("client", "2").param("livraisonPrevue", "2026-10-08"))
                 .andExpect(redirectedUrl("/atelier/commandes/191"))
                 .andExpect(flash().attribute("message", "Commande CMD-0191 enregistrée."));
-        verify(commandeService).modifier(191, new SaisieCommande("2", "2026-10-08", null));
+        verify(commandeService).modifier(191, new SaisieCommande("2", "2026-10-08"));
     }
 
     @Test
     void modifier_commandeEnLivraison_reafficheLaCommandeAvecLErreur() throws Exception {
         when(commandeService.modifier(eq(191), any())).thenThrow(new CommandeRefuseeException(
                 "La commande CMD-0191 est « en livraison » : elle ne peut plus être modifiée."));
-        when(commandeService.saisieRefusee(eq(191), any())).thenReturn(detail191(null));
+        when(commandeService.saisieRefusee(eq(191), any())).thenReturn(detail191());
 
         mockMvc.perform(post("/atelier/commandes/191").with(csrf())
                         .param("client", "2").param("livraisonPrevue", "2026-10-01"))

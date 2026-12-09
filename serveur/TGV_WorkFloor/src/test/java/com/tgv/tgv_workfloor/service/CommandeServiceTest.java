@@ -158,14 +158,13 @@ class CommandeServiceTest {
 
     @Test
     void creer_saisieValide_enregistreUneCommandeEnPreparation() {
-        LigneCommande creee = service.creer(new SaisieCommande("3", "2026-10-08", "  Accès par l'arrière.  "));
+        LigneCommande creee = service.creer(new SaisieCommande("3", "2026-10-08"));
 
         Map<String, Object> ligne = jdbc.queryForMap(
-                "SELECT id_client, date_prevue, remarque, etat, date_saisie FROM COMMANDE WHERE id_commande = ?",
+                "SELECT id_client, date_prevue, etat, date_saisie FROM COMMANDE WHERE id_commande = ?",
                 Integer.valueOf(creee.url().substring(creee.url().lastIndexOf('/') + 1)));
         assertThat(ligne.get("ID_CLIENT")).isEqualTo(3);
         assertThat(ligne.get("DATE_PREVUE").toString()).isEqualTo("2026-10-08");
-        assertThat(ligne.get("REMARQUE")).isEqualTo("Accès par l'arrière.");
         assertThat(ligne.get("ETAT")).isEqualTo("EN_FABRICATION");
         assertThat(ligne.get("DATE_SAISIE").toString()).startsWith("2026-09-28 10:00");
         assertThat(creee.client()).isEqualTo("Hydro Aveyron");
@@ -174,45 +173,43 @@ class CommandeServiceTest {
 
     @Test
     void creer_saisieInvalide_rassembleToutesLesErreurs() {
-        assertThatThrownBy(() -> service.creer(new SaisieCommande("", "2026-10-02", null)))
+        assertThatThrownBy(() -> service.creer(new SaisieCommande("", "2026-10-02")))
                 .isInstanceOf(CommandeRefuseeException.class)
                 .extracting(e -> ((CommandeRefuseeException) e).getErreurs())
                 .asList()
                 .containsExactly("Choisissez un client.", "Les livraisons ont lieu le jeudi : choisissez un jeudi.");
 
-        assertThatThrownBy(() -> service.creer(new SaisieCommande("1", "2026-09-24", null)))
+        assertThatThrownBy(() -> service.creer(new SaisieCommande("1", "2026-09-24")))
                 .hasMessage("La date de livraison prévue est déjà passée.");
-        assertThatThrownBy(() -> service.creer(new SaisieCommande("1", null, null)))
+        assertThatThrownBy(() -> service.creer(new SaisieCommande("1", null)))
                 .hasMessage("La date de livraison prévue est obligatoire.");
-        assertThatThrownBy(() -> service.creer(new SaisieCommande("1", "01/10/2026", null)))
+        assertThatThrownBy(() -> service.creer(new SaisieCommande("1", "01/10/2026")))
                 .hasMessage("La date de livraison prévue est invalide.");
-        assertThatThrownBy(() -> service.creer(new SaisieCommande("99", "2026-10-01", "x".repeat(501))))
-                .hasMessage("Choisissez un client. La remarque ne doit pas dépasser 500 caractères.");
+        assertThatThrownBy(() -> service.creer(new SaisieCommande("99", "2026-10-01")))
+                .hasMessage("Choisissez un client.");
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM COMMANDE", Integer.class)).isEqualTo(3);
     }
 
     @Test
     void saisieRefusee_conserveLesValeursSaisies() {
-        CommandeVue vue = service.saisieRefusee(null, new SaisieCommande("2", "2026-10-02", "Sonner"));
+        CommandeVue vue = service.saisieRefusee(null, new SaisieCommande("2", "2026-10-02"));
 
         assertThat(vue.formulaire().client()).isEqualTo("2");
         assertThat(vue.formulaire().adresseClient()).isEqualTo("1 rue, 12000 Luc-la-Primaube");
         assertThat(vue.formulaire().livraisonPrevue()).isEqualTo("2026-10-02");
-        assertThat(vue.formulaire().remarque()).isEqualTo("Sonner");
     }
 
     // ---------------------------------------------------------------- Modification et suppression (US04)
 
     @Test
-    void modifier_commandeEnPreparation_enregistreClientDateEtRemarque() {
-        LigneCommande modifiee = service.modifier(191, new SaisieCommande("2", "2026-10-08", "Appeler avant"));
+    void modifier_commandeEnPreparation_enregistreClientEtDate() {
+        LigneCommande modifiee = service.modifier(191, new SaisieCommande("2", "2026-10-08"));
         entityManager.flush();
 
         Map<String, Object> ligne = jdbc.queryForMap(
-                "SELECT id_client, date_prevue, remarque, etat FROM COMMANDE WHERE id_commande = 191");
+                "SELECT id_client, date_prevue, etat FROM COMMANDE WHERE id_commande = 191");
         assertThat(ligne.get("ID_CLIENT")).isEqualTo(2);
         assertThat(ligne.get("DATE_PREVUE").toString()).isEqualTo("2026-10-08");
-        assertThat(ligne.get("REMARQUE")).isEqualTo("Appeler avant");
         assertThat(ligne.get("ETAT")).isEqualTo("EN_FABRICATION");
         assertThat(modifiee.reference()).isEqualTo("CMD-0191");
     }
@@ -221,19 +218,19 @@ class CommandeServiceTest {
     void modifier_dateDejaPasseeInchangee_estAcceptee() {
         commande(190, 1, "2026-09-24", "EN_FABRICATION");
 
-        service.modifier(190, new SaisieCommande("1", "2026-09-24", "Livraison en retard"));
+        service.modifier(190, new SaisieCommande("2", "2026-09-24"));
         entityManager.flush();
 
-        assertThat(jdbc.queryForObject("SELECT remarque FROM COMMANDE WHERE id_commande = 190", String.class))
-                .isEqualTo("Livraison en retard");
+        assertThat(jdbc.queryForObject("SELECT id_client FROM COMMANDE WHERE id_commande = 190", Integer.class))
+                .isEqualTo(2);
     }
 
     @Test
     void modifier_commandeEnLivraison_estRefusee() {
-        assertThatThrownBy(() -> service.modifier(183, new SaisieCommande("3", "2026-10-01", null)))
+        assertThatThrownBy(() -> service.modifier(183, new SaisieCommande("3", "2026-10-01")))
                 .isInstanceOf(CommandeRefuseeException.class)
                 .hasMessage("La commande CMD-0183 est « en livraison » : elle ne peut plus être modifiée.");
-        assertThatThrownBy(() -> service.modifier(999, new SaisieCommande("3", "2026-10-01", null)))
+        assertThatThrownBy(() -> service.modifier(999, new SaisieCommande("3", "2026-10-01")))
                 .isInstanceOf(CommandeIntrouvableException.class);
     }
 

@@ -3,7 +3,7 @@ package com.tgv.tgv_workfloor.exception;
 import java.util.List;
 
 /**
- * Enregistrement ou suppression d'une commande refusé : saisie invalide (client, date, remarque) ou commande
+ * Enregistrement ou suppression d'une commande refusé : saisie invalide (client, date) ou commande
  * déjà partie en livraison. Les messages sont affichés tels quels dans le bandeau d'erreur de la page.
  */
 public class CommandeRefuseeException extends RuntimeException {

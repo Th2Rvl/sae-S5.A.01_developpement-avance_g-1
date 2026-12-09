@@ -8,7 +8,7 @@
 -->
 
 <th:block th:fragment="detail">
-    <div class="librairie__feature" th:with="commande=${ {reference:'CMD-0191', etat:'En préparation', etatTon:'neutre', formulaire:{clients:{ {valeur:'1', libelle:'Ateliers du Lévézou'}, {valeur:'2', libelle:'SARL Vabre Agri'}, {valeur:'4', libelle:'Bâti-Rouergue'} }, client:'4', adresseClient:'Avenue de Rodez, 12510 Olemps', livraisonPrevue:'2026-10-08', remarque:'Accès chantier par l’arrière du bâtiment.', urlEnregistrement:'/atelier/commandes', urlSuppression:'/atelier/commandes/191/suppression'}, pieces:{poidsTotal:'114 kg', lignes:{ {reference:'P-0412', designation:'Poutre IPN 200 — 3 m', poids:'96 kg', etat:'Fabriquée', etatTon:'info', colis:'COL-031', urlModification:'/atelier/pieces'}, {reference:'P-0413', designation:'Platine acier 300 × 300', poids:'18 kg', etat:'En fabrication', etatTon:'attention', colis:null, urlModification:'/atelier/pieces'} }}} }">
+    <div class="librairie__feature" th:with="commande=${ {reference:'CMD-0191', etat:'En préparation', etatTon:'neutre', formulaire:{clients:{ {valeur:'1', libelle:'Ateliers du Lévézou'}, {valeur:'2', libelle:'SARL Vabre Agri'}, {valeur:'4', libelle:'Bâti-Rouergue'} }, client:'4', adresseClient:'Avenue de Rodez, 12510 Olemps', livraisonPrevue:'2026-10-08', urlEnregistrement:'/atelier/commandes', urlSuppression:'/atelier/commandes/191/suppression'}, pieces:{poidsTotal:'114 kg', lignes:{ {reference:'P-0412', designation:'Poutre IPN 200 — 3 m', poids:'96 kg', etat:'Fabriquée', etatTon:'info', colis:'COL-031', urlModification:'/atelier/pieces'}, {reference:'P-0413', designation:'Platine acier 300 × 300', poids:'18 kg', etat:'En fabrication', etatTon:'attention', colis:null, urlModification:'/atelier/pieces'} }}} }">
         <th:block th:replace="~{feature/commandes/commande :: contenu}"></th:block>
     </div>
 </th:block>
@@ -16,7 +16,7 @@
 &lt;th:block th:replace="~{feature/commandes/commande :: contenu}"&gt;&lt;/th:block&gt;</code>
 
 <th:block th:fragment="creation">
-    <div class="librairie__feature" th:with="commande=${ {reference:null, etat:null, etatTon:null, formulaire:{clients:{ {valeur:'1', libelle:'Ateliers du Lévézou'}, {valeur:'2', libelle:'SARL Vabre Agri'}, {valeur:'4', libelle:'Bâti-Rouergue'} }, client:null, adresseClient:null, livraisonPrevue:null, remarque:null, urlEnregistrement:'/atelier/commandes', urlSuppression:null}, pieces:{poidsTotal:'0 kg', lignes:{}}} }">
+    <div class="librairie__feature" th:with="commande=${ {reference:null, etat:null, etatTon:null, formulaire:{clients:{ {valeur:'1', libelle:'Ateliers du Lévézou'}, {valeur:'2', libelle:'SARL Vabre Agri'}, {valeur:'4', libelle:'Bâti-Rouergue'} }, client:null, adresseClient:null, livraisonPrevue:null, urlEnregistrement:'/atelier/commandes', urlSuppression:null}, pieces:{poidsTotal:'0 kg', lignes:{}}} }">
         <th:block th:replace="~{feature/commandes/commande :: contenu}"></th:block>
     </div>
 </th:block>

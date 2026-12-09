@@ -13,7 +13,7 @@ public record CommandeVue(String reference, String etat, String etatTon,
 
     /** Carte « Informations » (formulaireCommande.html) ; livraisonPrevue au format AAAA-MM-JJ. */
     public record Formulaire(List<Option> clients, String client, String adresseClient,
-                             String livraisonPrevue, String remarque,
+                             String livraisonPrevue,
                              String urlEnregistrement, String urlSuppression) {
     }
 

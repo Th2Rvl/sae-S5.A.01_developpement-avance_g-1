@@ -58,7 +58,6 @@ import com.tgv.tgv_workfloor.repository.ExemplaireRepository;
 public class CommandeService {
 
     static final int COMMANDES_PAR_PAGE = 9;
-    static final int REMARQUE_MAX = 500;
 
     private static final String URL_LISTE = "/atelier/commandes";
     private static final String URL_PIECES = "/atelier/pieces";
@@ -123,7 +122,7 @@ public class CommandeService {
 
     /** Commande vide pour la page de création ; la livraison est proposée au jeudi suivant. */
     public CommandeVue nouvelle() {
-        Formulaire formulaire = new Formulaire(optionsClients(), null, null, prochainJeudi().toString(), null,
+        Formulaire formulaire = new Formulaire(optionsClients(), null, null, prochainJeudi().toString(),
                 URL_LISTE, null);
         return new CommandeVue(null, null, null, formulaire, new Pieces(poids(BigDecimal.ZERO), List.of()));
     }
@@ -136,7 +135,7 @@ public class CommandeService {
     public CommandeVue saisieRefusee(Integer id, SaisieCommande saisie) {
         if (id == null) {
             Formulaire formulaire = new Formulaire(optionsClients(), saisie.client(), adresseDuClient(saisie.client()),
-                    saisie.livraisonPrevue(), saisie.remarque(), URL_LISTE, null);
+                    saisie.livraisonPrevue(), URL_LISTE, null);
             return new CommandeVue(null, null, null, formulaire, new Pieces(poids(BigDecimal.ZERO), List.of()));
         }
         return versDetail(trouver(id), saisie);
@@ -149,16 +148,16 @@ public class CommandeService {
     public LigneCommande creer(SaisieCommande saisie) {
         SaisieValide valide = verifier(saisie, null);
         Commande commande = commandeRepository.save(new Commande(valide.client(), LocalDateTime.now(horloge),
-                valide.datePrevue(), valide.remarque()));
+                valide.datePrevue()));
         return versLigne(commande, List.of());
     }
 
-    /** US04 : modifie le client, la livraison prévue et la remarque d'une commande pas encore partie en livraison. */
+    /** US04 : modifie le client et la livraison prévue d'une commande pas encore partie en livraison. */
     @Transactional
     public LigneCommande modifier(int id, SaisieCommande saisie) {
         Commande commande = trouverModifiable(id, "modifiée");
         SaisieValide valide = verifier(saisie, commande.getDatePrevue());
-        commande.modifier(valide.client(), valide.datePrevue(), valide.remarque());
+        commande.modifier(valide.client(), valide.datePrevue());
         return versLigne(commande, exemplairesDe(List.of(commande)).getOrDefault(id, List.of()));
     }
 
@@ -185,7 +184,7 @@ public class CommandeService {
     // ---------------------------------------------------------------- Vérifications
 
     /** Saisie vérifiée, prête à être enregistrée. */
-    private record SaisieValide(Client client, LocalDate datePrevue, String remarque) {
+    private record SaisieValide(Client client, LocalDate datePrevue) {
     }
 
     /**
@@ -219,15 +218,10 @@ public class CommandeService {
             erreurs.add("La date de livraison prévue est déjà passée.");
         }
 
-        String remarque = StringUtils.hasText(saisie.remarque()) ? saisie.remarque().trim() : null;
-        if (remarque != null && remarque.length() > REMARQUE_MAX) {
-            erreurs.add("La remarque ne doit pas dépasser " + REMARQUE_MAX + " caractères.");
-        }
-
         if (!erreurs.isEmpty()) {
             throw new CommandeRefuseeException(erreurs);
         }
-        return new SaisieValide(client, datePrevue, remarque);
+        return new SaisieValide(client, datePrevue);
     }
 
     private Commande trouver(int id) {
@@ -260,7 +254,6 @@ public class CommandeService {
         Formulaire formulaire = new Formulaire(optionsClients(), client,
                 saisie != null ? adresseDuClient(client) : adresse(c.getClient()),
                 saisie != null ? saisie.livraisonPrevue() : c.getDatePrevue().toString(),
-                saisie != null ? saisie.remarque() : c.getRemarque(),
                 url, c.getEtat().estModifiable() ? url + "/suppression" : null);
 
         List<Exemplaire> exemplaires = exemplairesDe(List.of(c)).getOrDefault(c.getId(), List.of());

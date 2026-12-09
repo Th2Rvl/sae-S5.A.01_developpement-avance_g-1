@@ -71,9 +71,8 @@ public class CommandeController {
     @PostMapping("/atelier/commandes")
     public String creer(@RequestParam(required = false) String client,
                         @RequestParam(required = false) String livraisonPrevue,
-                        @RequestParam(required = false) String remarque,
                         Model model, RedirectAttributes redirection) {
-        SaisieCommande saisie = new SaisieCommande(client, livraisonPrevue, remarque);
+        SaisieCommande saisie = new SaisieCommande(client, livraisonPrevue);
         try {
             LigneCommande commande = commandeService.creer(saisie);
             MessageFlash.succes("Commande " + commande.reference() + " créée.").ajouterA(redirection);
@@ -90,9 +89,8 @@ public class CommandeController {
     public String modifier(@PathVariable int id,
                            @RequestParam(required = false) String client,
                            @RequestParam(required = false) String livraisonPrevue,
-                           @RequestParam(required = false) String remarque,
                            Model model, RedirectAttributes redirection) {
-        SaisieCommande saisie = new SaisieCommande(client, livraisonPrevue, remarque);
+        SaisieCommande saisie = new SaisieCommande(client, livraisonPrevue);
         try {
             LigneCommande commande = commandeService.modifier(id, saisie);
             MessageFlash.succes("Commande " + commande.reference() + " enregistrée.").ajouterA(redirection);

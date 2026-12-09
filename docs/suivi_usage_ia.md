@@ -71,7 +71,8 @@
     exemplaires via JPA (nouveau `ClientRepository`, requêtes de recherche et de suppression).
   * US03 / US04 : création, modification et suppression (POST puis redirection, message, confirmation sur une page
     à part), règles « livraison un jeudi, pas dans le passé » et « commande non partie en livraison ».
-  * Migration `V5__commande_remarque.sql` pour la remarque de la commande.
+  * Migration `V5__commande_remarque.sql` (remarque de la commande), puis `V6__suppression_commande_remarque.sql` qui
+    la retire : le champ ne correspond pas à la maquette A6 ; formulaire, DTO, service et tests ajustés.
   * Libellés et tons des états portés par `EtatCommande` et `EtatExemplaire` (suppression du doublon `EtatPiece`).
   * Tests : `CommandeServiceTest` (H2) et `CommandeControllerTest` réécrit (52 tests au vert).
 * **Durée :** environ 1 h 30
@@ -81,6 +82,6 @@
 
 * **Points forts (+) :** respect du modèle existant (entités, repositories, tests du tableau de bord), règles métier
   couvertes par des tests sur base H2.
-* **Vigilance (-) :** la migration V5 n'a pas été appliquée sur la base locale (Flyway l'appliquera au démarrage) ;
+* **Vigilance (-) :** les migrations V5 et V6 n'ont pas été appliquées sur la base locale (Flyway les appliquera au démarrage) ;
   l'ajout de pièces à une commande reste à faire (catalogue / suivi des pièces).
 

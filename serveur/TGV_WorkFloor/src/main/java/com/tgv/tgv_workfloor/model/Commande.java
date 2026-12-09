@@ -17,7 +17,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-/** Commande d'un client (table COMMANDE, migrations V1 et V5). */
+/** Commande d'un client (table COMMANDE, migration V1). */
 @Entity
 @Table(name = "COMMANDE")
 public class Commande {
@@ -38,10 +38,6 @@ public class Commande {
     @Column(name = "date_prevue", nullable = false)
     private LocalDate datePrevue;
 
-    /** Remarque facultative pour la livraison (migration V5), ex. « Accès chantier par l'arrière du bâtiment. » */
-    @Column(name = "remarque", length = 500)
-    private String remarque;
-
     @Enumerated(EnumType.STRING)
     @Column(name = "etat", nullable = false)
     private EtatCommande etat;
@@ -51,19 +47,17 @@ public class Commande {
     }
 
     /** Nouvelle commande (US03) : elle part en fabrication. */
-    public Commande(Client client, LocalDateTime dateSaisie, LocalDate datePrevue, String remarque) {
+    public Commande(Client client, LocalDateTime dateSaisie, LocalDate datePrevue) {
         this.client = client;
         this.dateSaisie = dateSaisie;
         this.datePrevue = datePrevue;
-        this.remarque = remarque;
         this.etat = EtatCommande.EN_FABRICATION;
     }
 
-    /** Modification (US04) : client, livraison prévue et remarque ; la date de saisie et l'état ne changent pas. */
-    public void modifier(Client client, LocalDate datePrevue, String remarque) {
+    /** Modification (US04) : client et livraison prévue ; la date de saisie et l'état ne changent pas. */
+    public void modifier(Client client, LocalDate datePrevue) {
         this.client = client;
         this.datePrevue = datePrevue;
-        this.remarque = remarque;
     }
 
     public Integer getId() {
@@ -80,10 +74,6 @@ public class Commande {
 
     public LocalDate getDatePrevue() {
         return datePrevue;
-    }
-
-    public String getRemarque() {
-        return remarque;
     }
 
     public EtatCommande getEtat() {
