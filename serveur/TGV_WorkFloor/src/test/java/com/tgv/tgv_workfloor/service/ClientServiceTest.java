@@ -2,12 +2,20 @@ package com.tgv.tgv_workfloor.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import java.math.BigDecimal;
+import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
@@ -40,6 +48,10 @@ class ClientServiceTest {
 
     @Autowired
     private EntityManager entityManager;
+
+    /** Géocodage simulé : par défaut, aucune adresse n'est trouvée (Optional vide). */
+    @MockitoBean
+    private GeocodageService geocodage;
 
     @Test
     void lister_trieParNomEtCompteLesCommandes() {
@@ -101,13 +113,39 @@ class ClientServiceTest {
     void enregistrer_creation_nettoieLesSaisies() {
         ClientFormulaire formulaire = formulaire(null, "  Scierie   Marty ", "0565421890", " ");
 
-        String nom = service.enregistrer(formulaire);
+        String nom = service.enregistrer(formulaire).nom();
 
         assertThat(nom).isEqualTo("Scierie Marty");
         ListeClientsVue.Ligne ligne = service.lister("marty", 1).clients().getFirst();
         assertThat(ligne.telephone()).isEqualTo("05 65 42 18 90");
         assertThat(ligne.ville()).isEqualTo("12510 Druelle");
         assertThat(service.formulaire(ligne.id()).getEmail()).isNull();
+    }
+
+    @Test
+    void enregistrer_creation_enregistreLaPositionDeLAdresse() {
+        when(geocodage.localiser("12 rue des Forges", "12850", "Onet-le-Château"))
+                .thenReturn(Optional.of(new GeocodageService.Coordonnees(new BigDecimal("44.366001"), new BigDecimal("2.593805"))));
+        ClientFormulaire formulaire = formulaire(null, "Métallerie Causse", "0565774420", null);
+        formulaire.setAdresseNumeroVoie("12 rue des Forges");
+        formulaire.setCodePostal("12850");
+        formulaire.setVille("Onet-le-Château");
+
+        boolean localise = service.enregistrer(formulaire).localise();
+        relireDepuisLaBase();
+
+        assertThat(localise).isTrue();
+        int id = service.lister("causse", 1).clients().getFirst().id();
+        assertThat(clientRepository.findById(id).orElseThrow().getLatitude()).isEqualByComparingTo("44.366001");
+        assertThat(clientRepository.findById(id).orElseThrow().getLongitude()).isEqualByComparingTo("2.593805");
+    }
+
+    @Test
+    void enregistrer_adresseIntrouvable_enregistreSansPosition() {
+        boolean localise = service.enregistrer(formulaire(null, "Scierie Marty", "0565421890", null)).localise();
+
+        assertThat(localise).isFalse();
+        assertThat(service.lister("marty", 1).clients()).hasSize(1);
     }
 
     @Test
@@ -136,6 +174,8 @@ class ClientServiceTest {
 
         assertThat(service.trouver(id).telephone()).isEqualTo("05 65 00 00 01");
         assertThat(clientRepository.findById(id).orElseThrow().getLatitude()).isEqualByComparingTo("44.364");
+        // position déjà connue et adresse inchangée : pas de nouvelle demande au géocodeur
+        verify(geocodage, never()).localiser(any(), any(), any());
     }
 
     @Test
