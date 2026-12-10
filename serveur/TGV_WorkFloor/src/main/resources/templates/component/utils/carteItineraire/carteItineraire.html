@@ -3,13 +3,16 @@
 <body>
 <!--
   Carte d'un itinéraire (maquette A9, carte Leaflet / OpenStreetMap) : départ de l'atelier (carré orange),
-  arrêts numérotés dans l'ordre (ronds bleus), trajet en ligne droite d'un point à l'autre, retour à l'atelier.
+  arrêts numérotés dans l'ordre (ronds bleus), trajet par les routes d'un point à l'autre, retour à l'atelier.
+  Le tracé routier vient du service de calcul d'itinéraire de la Géoplateforme IGN (data.geopf.fr) ;
+  s'il ne répond pas, les points restent reliés en ligne droite.
   Les points sont écrits dans une liste ordonnée : static/js/component/utils/carteItineraire.js la lit
   et dessine la carte par-dessus ; sans JavaScript (ou sans Leaflet), la liste reste lisible.
   Paramètres nommés :
     pointsCarte  : arrêts dans l'ordre, objets ou maps {numero, libelle, lat, lon}
     departCarte  : point de départ et de retour {libelle, lat, lon} (l'atelier)
     nomCarte     : nom lu par les lecteurs d'écran (aria-label)
+    traceCarte   : 'routes' (défaut) | 'direct' = lignes droites, sans appel au service d'itinéraire
   À charger une fois dans la page qui l'utilise, avant le composant :
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -17,7 +20,7 @@
   Usage : <div th:replace="~{component/utils/carteItineraire/carteItineraire :: carteItineraire(pointsCarte=${boucle.arrets}, departCarte=${boucle.atelier}, nomCarte='Carte de la boucle')}"></div>
 -->
 <div th:fragment="carteItineraire" class="carte-itineraire" data-carte-itineraire
-     role="region" th:attr="aria-label=${nomCarte}">
+     role="region" th:attr="aria-label=${nomCarte}, data-trace=${traceCarte}">
     <ol class="carte-itineraire__points">
         <li th:if="${departCarte != null}" data-type="depart"
             th:attr="data-lat=${departCarte.lat}, data-lon=${departCarte.lon}"

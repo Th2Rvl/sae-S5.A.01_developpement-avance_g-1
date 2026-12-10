@@ -2,12 +2,12 @@ package com.tgv.tgv_workfloor.model;
 
 import java.time.LocalDateTime;
 
+import com.tgv.tgv_workfloor.model.converter.TypeEtapeConverter;
 import com.tgv.tgv_workfloor.model.enums.TypeEtape;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -16,7 +16,10 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-/** Arrêt d'une boucle : chez un client ou retour à un atelier (table ETAPE, migration V1). */
+/**
+ * Arrêt d'une boucle : chez un client ou retour à l'atelier (table ETAPE, migrations V1 et V5).
+ * Une étape ATELIER est le retour à l'atelier de départ de sa tournée ({@link Tournee#getAtelierDepart()}).
+ */
 @Entity
 @Table(name = "ETAPE")
 public class Etape {
@@ -33,19 +36,14 @@ public class Etape {
     @Column(name = "ordre", nullable = false)
     private Integer ordre;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "type_etape", nullable = false)
+    @Convert(converter = TypeEtapeConverter.class)
+    @Column(name = "id_type_etape", nullable = false)
     private TypeEtape type;
 
     /** Renseigné pour une étape CLIENT. */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_client")
     private Client client;
-
-    /** Renseigné pour une étape ATELIER. */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_atelier")
-    private Atelier atelier;
 
     /** Renseignée par l'application mobile au passage du livreur. */
     @Column(name = "heure_passage")
@@ -73,10 +71,6 @@ public class Etape {
 
     public Client getClient() {
         return client;
-    }
-
-    public Atelier getAtelier() {
-        return atelier;
     }
 
     public LocalDateTime getHeurePassage() {

@@ -14,17 +14,18 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.tgv.tgv_workfloor.dto.ClientEnregistre;
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
 import com.tgv.tgv_workfloor.dto.MessageFlash;
-import com.tgv.tgv_workfloor.dto.ListeClientsVue;
+import com.tgv.tgv_workfloor.exception.ClientNonSupprimableException;
 import com.tgv.tgv_workfloor.service.ClientService;
 
 import jakarta.validation.Valid;
 
 /**
- * Pages Clients de l'interface Atelier (maquettes A2, A3, A4), affichées dans le layout app.html.
- * Vues sur données statiques (ClientService) : les POST valident le formulaire et affichent
- * le message de la maquette, sans rien enregistrer ni supprimer.
+ * Pages Clients de l'interface Atelier (maquettes A2, A3), affichées dans le layout app.html ;
+ * la suppression (A4) se confirme dans une modale de la liste.
+ * Les clients sont lus, enregistrés et supprimés en base par ClientService.
  */
 @Controller
 @RequestMapping("/atelier/clients")
@@ -32,7 +33,6 @@ public class ClientController {
 
     private static final String LISTE = "feature/clients/liste";
     private static final String FORMULAIRE = "feature/clients/formulaire";
-    private static final String SUPPRESSION = "feature/clients/supprimer";
     private static final String PAGE_ACTIVE = "clients";
     private static final String REDIRECTION_LISTE = "redirect:/atelier/clients";
 
@@ -70,8 +70,9 @@ public class ClientController {
     }
 
     /**
-     * A3 : validation du formulaire ; en cas d'erreur, il est réaffiché avec les messages.
-     * TODO : enregistrer le client quand l'entité existera.
+     * A3 : validation puis enregistrement (création si id est vide, sinon modification ; 404 si le client
+     * n'existe plus). En cas d'erreur de saisie, le formulaire est réaffiché avec les messages.
+     * Si l'adresse n'a pas pu être localisée, le message d'enregistrement devient un avertissement.
      */
     @PostMapping
     public String enregistrer(@Valid @ModelAttribute("client") ClientFormulaire client,
@@ -79,29 +80,30 @@ public class ClientController {
         if (erreurs.hasErrors()) {
             return pageFormulaire(model, client.getId() == null ? "Nouveau client" : libelleClient(client));
         }
-        MessageFlash.succes("Client « " + client.getNom().trim() + " » enregistré.").ajouterA(redirection);
+        boolean creation = client.getId() == null;
+        ClientEnregistre resultat = clientService.enregistrer(client);
+        String message = "Client « " + resultat.nom() + " » " + (creation ? "ajouté" : "enregistré");
+        if (resultat.localise()) {
+            MessageFlash.succes(message + ".").ajouterA(redirection);
+        } else {
+            MessageFlash.avertissement(message + ", mais son adresse n’a pas pu être localisée : "
+                    + "vérifiez-la, sans quoi il ne pourra pas être placé sur la carte des boucles.").ajouterA(redirection);
+        }
         return REDIRECTION_LISTE;
     }
 
-    /** A4 : page de confirmation (pas de fenêtre modale) ; refusée si le client a des commandes. */
-    @GetMapping("/{id}/supprimer")
-    public String confirmerSuppression(@PathVariable Integer id, Model model, RedirectAttributes redirection) {
-        ListeClientsVue.Ligne client = clientService.trouver(id);
-        if (client.commandes() > 0) {
-            MessageFlash.erreur(clientService.messageNonSupprimable(client)).ajouterA(redirection);
-            return REDIRECTION_LISTE;
-        }
-        model.addAttribute("client", client);
-        return page(model, SUPPRESSION, List.of(ATELIER, CLIENTS, Map.of("libelle", "Supprimer")));
-    }
-
     /**
-     * A4 : suppression confirmée, retour à la liste.
-     * TODO : supprimer le client quand l'entité existera.
+     * A4 : suppression confirmée dans la modale de la liste, retour à la liste. Refusée (message d'erreur)
+     * si des commandes sont rattachées au client (ex. ajoutées entre l'affichage de la liste et l'envoi).
      */
     @PostMapping("/{id}/supprimer")
     public String supprimer(@PathVariable Integer id, RedirectAttributes redirection) {
-        MessageFlash.succes("Client « " + clientService.trouver(id).nom() + " » supprimé.").ajouterA(redirection);
+        try {
+            String nom = clientService.supprimer(id);
+            MessageFlash.succes("Client « " + nom + " » supprimé.").ajouterA(redirection);
+        } catch (ClientNonSupprimableException e) {
+            MessageFlash.erreur(e.getMessage()).ajouterA(redirection);
+        }
         return REDIRECTION_LISTE;
     }
 

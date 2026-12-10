@@ -22,6 +22,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -37,6 +38,7 @@ import com.tgv.tgv_workfloor.dto.CommandesVue.Pagination;
 import com.tgv.tgv_workfloor.dto.Option;
 import com.tgv.tgv_workfloor.dto.SaisieCommande;
 import com.tgv.tgv_workfloor.exception.CommandeRefuseeException;
+import com.tgv.tgv_workfloor.config.JwtConfig;
 import com.tgv.tgv_workfloor.security.SecurityConfig;
 import com.tgv.tgv_workfloor.service.CommandeService;
 import com.tgv.tgv_workfloor.service.UtilisateurDetailsService;
@@ -46,7 +48,8 @@ import com.tgv.tgv_workfloor.service.UtilisateurDetailsService;
  * le service est simulé, ses règles sont testées par CommandeServiceTest.
  */
 @WebMvcTest(CommandeController.class)
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, JwtConfig.class})   // JwtConfig : décodeur JWT exigé par la chaîne /api/**
+@ActiveProfiles("test")                             // fournit tgv.jwt.secret (application-test.yaml)
 @WithMockUser
 class CommandeControllerTest {
 

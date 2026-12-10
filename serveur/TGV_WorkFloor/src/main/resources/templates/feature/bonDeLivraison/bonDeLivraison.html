@@ -2,16 +2,17 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
 <!--
-  Feature Bons de livraison (GET /atelier/bons), insérée par app.html sous le header,
-  à droite de la navbar.
+  Feature Bons de livraison, insérée par app.html sous le header, à droite de la navbar.
+  Routes : GET /atelier/bons (filtre ?tournee=) et GET /atelier/bons/{reference}
+  (bon cliqué dans la liste, affiché dans le panneau de droite).
   Donnée : ${bonsDeLivraison} (BonsDeLivraisonVue), fournie par BonsDeLivraisonController :
-    bons                : liste de BonLigne (liste de gauche)
+    bons                : liste de BonLigne (liste de gauche), url = fiche du bon
     bonSelectionne      : BonDetail (panneau de droite), null si aucun bon
     tournees            : liste de TourneeOption pour la liste déroulante
     tourneeSelectionnee : valeur de la tournée affichée
   La page ne fait qu'assembler les composants de la feature :
-    listeBons.html → carte du tableau des bons
-    detailBon.html → panneau de détail du bon sélectionné
+    listeBons.html → carte du tableau des bons (chaque ligne mène à sa fiche)
+    detailBon.html → panneau de détail du bon sélectionné (bouton d'impression)
   et les composants utils titre, select et bouton pour l'en-tête.
   Usage :
     <section th:replace="~{feature/bonDeLivraison/bonDeLivraison :: contenu}"></section>
@@ -35,6 +36,8 @@
             <section th:replace="~{feature/bonDeLivraison/detailBon :: detailBon(${bonsDeLivraison.bonSelectionne})}"></section>
         </th:block>
     </div>
+
+    <script th:src="@{/js/feature/bonDeLivraison.js}" defer></script>
 </section>
 </body>
 </html>

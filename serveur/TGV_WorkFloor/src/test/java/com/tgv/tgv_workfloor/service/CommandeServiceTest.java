@@ -27,6 +27,8 @@ import com.tgv.tgv_workfloor.dto.Option;
 import com.tgv.tgv_workfloor.dto.SaisieCommande;
 import com.tgv.tgv_workfloor.exception.CommandeIntrouvableException;
 import com.tgv.tgv_workfloor.exception.CommandeRefuseeException;
+import com.tgv.tgv_workfloor.model.enums.EtatCommande;
+import com.tgv.tgv_workfloor.model.enums.EtatExemplaire;
 
 import jakarta.persistence.EntityManager;
 
@@ -161,11 +163,11 @@ class CommandeServiceTest {
         LigneCommande creee = service.creer(new SaisieCommande("3", "2026-10-08"));
 
         Map<String, Object> ligne = jdbc.queryForMap(
-                "SELECT id_client, date_prevue, etat, date_saisie FROM COMMANDE WHERE id_commande = ?",
+                "SELECT id_client, date_prevue, id_etat_commande, date_saisie FROM COMMANDE WHERE id_commande = ?",
                 Integer.valueOf(creee.url().substring(creee.url().lastIndexOf('/') + 1)));
         assertThat(ligne.get("ID_CLIENT")).isEqualTo(3);
         assertThat(ligne.get("DATE_PREVUE").toString()).isEqualTo("2026-10-08");
-        assertThat(ligne.get("ETAT")).isEqualTo("EN_FABRICATION");
+        assertThat(ligne.get("ID_ETAT_COMMANDE")).isEqualTo(identifiant(EtatCommande.EN_FABRICATION));
         assertThat(ligne.get("DATE_SAISIE").toString()).startsWith("2026-09-28 10:00");
         assertThat(creee.client()).isEqualTo("Hydro Aveyron");
         assertThat(creee.etat()).isEqualTo("En préparation");
@@ -207,10 +209,10 @@ class CommandeServiceTest {
         entityManager.flush();
 
         Map<String, Object> ligne = jdbc.queryForMap(
-                "SELECT id_client, date_prevue, etat FROM COMMANDE WHERE id_commande = 191");
+                "SELECT id_client, date_prevue, id_etat_commande FROM COMMANDE WHERE id_commande = 191");
         assertThat(ligne.get("ID_CLIENT")).isEqualTo(2);
         assertThat(ligne.get("DATE_PREVUE").toString()).isEqualTo("2026-10-08");
-        assertThat(ligne.get("ETAT")).isEqualTo("EN_FABRICATION");
+        assertThat(ligne.get("ID_ETAT_COMMANDE")).isEqualTo(identifiant(EtatCommande.EN_FABRICATION));
         assertThat(modifiee.reference()).isEqualTo("CMD-0191");
     }
 
@@ -261,13 +263,19 @@ class CommandeServiceTest {
                 + "adresse_ville) VALUES (?, ?, '0565000000', '1 rue', '12000', ?)", id, nom, ville);
     }
 
+    /** Identifiant en base d'un état : position de l'enum + 1 (voir IdentifiantEnumConverter, migration V5). */
+    private static int identifiant(Enum<?> etat) {
+        return etat.ordinal() + 1;
+    }
+
     private void commande(int id, int idClient, String datePrevue, String etat) {
-        jdbc.update("INSERT INTO COMMANDE (id_commande, id_client, date_saisie, date_prevue, etat) "
-                + "VALUES (?, ?, '2026-09-20 10:00:00', ?, ?)", id, idClient, datePrevue, etat);
+        jdbc.update("INSERT INTO COMMANDE (id_commande, id_client, date_saisie, date_prevue, id_etat_commande) "
+                + "VALUES (?, ?, '2026-09-20 10:00:00', ?, ?)", id, idClient, datePrevue,
+                identifiant(EtatCommande.valueOf(etat)));
     }
 
     private void exemplaire(int id, int idCommande, String etat) {
-        jdbc.update("INSERT INTO EXEMPLAIRE (id_exemplaire, id_commande, id_piece_catalogue, etat) VALUES (?, ?, 1, ?)",
-                id, idCommande, etat);
+        jdbc.update("INSERT INTO EXEMPLAIRE (id_exemplaire, id_commande, id_piece_catalogue, id_etat_exemplaire) "
+                + "VALUES (?, ?, 1, ?)", id, idCommande, identifiant(EtatExemplaire.valueOf(etat)));
     }
 }

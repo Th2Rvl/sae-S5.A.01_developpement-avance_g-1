@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Fenêtre modale de confirmation d'une suppression (contenu de la carte A4, dans un <dialog>).
+  Une seule modale par page : chaque bouton qui l'ouvre (composant actionsLigne, ou tout élément portant
+  data-modale-ouvrir) y écrit son titre et l'URL du POST (static/js/component/utils/modale.js).
+  Le bouton de confirmation envoie un formulaire POST (jeton CSRF ajouté par th:action).
+  « Annuler », la touche Échap ou un clic à côté ferment la modale sans rien envoyer.
+  Paramètres nommés :
+    idModale         : id du <dialog>, repris par data-modale-ouvrir sur les boutons qui l'ouvrent
+    titreModale      : titre par défaut (remplacé à l'ouverture par data-modale-titre)
+    messageModale    : conséquences de l'action (remplacé à l'ouverture par data-modale-message s'il est fourni)
+    libelleConfirmer : texte du bouton rouge ('Supprimer définitivement' par défaut)
+    ouverteModale    : true = affichée ouverte dans la page (librairie de composants)
+  Usage :
+    <dialog th:replace="~{component/utils/modaleConfirmation/modaleConfirmation :: modaleConfirmation(idModale='modale-suppression-client', titreModale='Supprimer ce client ?', messageModale='Cette action est définitive.')}"></dialog>
+-->
+<dialog th:fragment="modaleConfirmation" class="modale" th:id="${idModale}"
+        th:attr="aria-labelledby=${idModale + '-titre'}, open=${ouverteModale} ? 'open' : null">
+    <form class="confirmation modale__boite" th:action="@{/}" method="post" data-modale-formulaire>
+        <span class="confirmation__icone">
+            <svg th:replace="~{component/utils/icon/icon :: icon('trash')}"></svg>
+        </span>
+        <h2 th:id="${idModale + '-titre'}" class="confirmation__titre" data-modale-titre
+            th:text="${titreModale}">Supprimer « Menuiserie Andrieu » ?</h2>
+        <p class="confirmation__message" data-modale-message th:text="${messageModale}">Cette action est définitive.</p>
+        <div class="confirmation__actions">
+            <button type="button" class="btn btn--texte" data-modale-fermer><span>Annuler</span></button>
+            <button th:replace="~{component/utils/button/bouton :: bouton(libelle=${libelleConfirmer} ?: 'Supprimer définitivement', variante='danger', type='submit')}"></button>
+        </div>
+    </form>
+</dialog>
+</body>
+</html>

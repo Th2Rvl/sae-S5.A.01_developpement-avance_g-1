@@ -21,4 +21,15 @@ public interface ColisRepository extends JpaRepository<Colis, Integer> {
     @Modifying(flushAutomatically = true, clearAutomatically = true)   // les entités déjà chargées sont oubliées
     @Query("delete from Colis x where x.commande.id = :idCommande")
     int supprimerDeLaCommande(@Param("idCommande") Integer idCommande);
+
+    /** Nombre de colis d'une tournée (chargés dans le camion). */
+    long countByTourneeId(Integer idTournee);
+
+    /** Nombre de colis à livrer à chaque étape d'une tournée. */
+    @Query("""
+            select new com.tgv.tgv_workfloor.repository.NombreParIdentifiant(c.etape.id, count(c))
+            from Colis c
+            where c.tournee.id = :idTournee and c.etape is not null
+            group by c.etape.id""")
+    List<NombreParIdentifiant> compterParEtape(@Param("idTournee") Integer idTournee);
 }

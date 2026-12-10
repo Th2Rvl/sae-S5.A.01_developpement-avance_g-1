@@ -1,6 +1,7 @@
 package com.tgv.tgv_workfloor.repository;
 
 import java.time.LocalDate;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
@@ -35,4 +36,15 @@ public interface CommandeRepository extends JpaRepository<Commande, Integer> {
     /** Une commande avec son client (détail A6). */
     @Query("select c from Commande c join fetch c.client where c.id = :id")
     Optional<Commande> findAvecClientById(@Param("id") Integer id);
+
+    /** Nombre de commandes de chacun des clients ; un client sans commande n'apparaît pas dans le résultat. */
+    @Query("""
+            select new com.tgv.tgv_workfloor.repository.NombreDeCommandes(c.client.id, count(c))
+            from Commande c
+            where c.client.id in :idsClients
+            group by c.client.id""")
+    List<NombreDeCommandes> compterParClient(@Param("idsClients") Collection<Integer> idsClients);
+
+    /** Nombre de commandes d'un client (une commande empêche sa suppression : clé étrangère RESTRICT). */
+    long countByClientId(Integer idClient);
 }

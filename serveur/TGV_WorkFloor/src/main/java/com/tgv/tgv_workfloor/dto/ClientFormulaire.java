@@ -26,8 +26,10 @@ public class ClientFormulaire {
     @Size(max = 255, message = "255 caractères maximum.")
     private String adresseNumeroVoie;
 
+    /* Les @Pattern acceptent un champ vide (« \\s*| ») : un champ vide n'affiche que le message de @NotBlank,
+       au lieu de « obligatoire » et « invalide » l'un sous l'autre. */
     @NotBlank(message = "Le code postal est obligatoire.")
-    @Pattern(regexp = "\\d{5}", message = "Code postal invalide : 5 chiffres attendus.")
+    @Pattern(regexp = "\\s*|\\d{5}", message = "Code postal invalide : 5 chiffres attendus.")
     private String codePostal;
 
     @NotBlank(message = "La ville est obligatoire.")
@@ -35,7 +37,7 @@ public class ClientFormulaire {
     private String ville;
 
     @NotBlank(message = "Le téléphone est obligatoire.")
-    @Pattern(regexp = "(\\d{2} ?){4}\\d{2}", message = "Numéro invalide : 10 chiffres attendus.")
+    @Pattern(regexp = "\\s*|(\\d{2} ?){4}\\d{2}", message = "Numéro invalide : 10 chiffres attendus.")
     private String telephone;
 
     @Email(message = "Adresse e-mail invalide.")

@@ -3,6 +3,8 @@
 <body>
 <!--
   Ligne du tableau des clients : nom, adresse, ville, téléphone, nombre de commandes, actions (composant utils actionsLigne).
+  « Supprimer » ouvre la modale de liste.html ; grisé si des commandes sont rattachées au client
+  (la base refuserait la suppression).
   Paramètre client : ListeClientsVue.Ligne (id, nom, adresse, ville, telephone, commandes)
 -->
 <tr th:fragment="ligneClient(client)">
@@ -12,7 +14,12 @@
     <td th:text="${client.telephone}">05 65 42 18 90</td>
     <td class="tableau__nombre" th:text="${client.commandes}">1</td>
     <td class="tableau__actions">
-        <span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(urlModifier=${'/atelier/clients/' + client.id}, urlSupprimer=${'/atelier/clients/' + client.id + '/supprimer'})}"></span>
+        <span th:replace="~{component/utils/actionsLigne/actionsLigne :: actionsLigne(
+                  urlModifier=${'/atelier/clients/' + client.id},
+                  urlSupprimer=${'/atelier/clients/' + client.id + '/supprimer'},
+                  modaleSupprimer='modale-suppression-client',
+                  titreSuppression=${'Supprimer « ' + client.nom + ' » ?'},
+                  raisonNonSupprimable=${client.commandes == 0 ? null : (client.commandes == 1 ? 'Suppression impossible : 1 commande lui est rattachée' : 'Suppression impossible : ' + client.commandes + ' commandes lui sont rattachées')})}"></span>
     </td>
 </tr>
 </body>

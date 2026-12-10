@@ -9,3 +9,9 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create-drop            # schéma généré depuis les entités pour chaque contexte de test
+
+tgv:
+  geocodage:
+    actif: false                       # pas d'appel à OpenStreetMap pendant les tests
+  jwt:
+    secret: secret-de-test-uniquement-au-moins-32-caracteres   # valeur bidon, réservée aux tests

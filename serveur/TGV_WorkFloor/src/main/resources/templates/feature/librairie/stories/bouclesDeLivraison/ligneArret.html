@@ -11,25 +11,25 @@
     <section class="carte" style="width: 100%">
         <table class="tableau">
             <tbody>
-                <tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${bouclesExemple.boucle.arrets[0]})}"></tr>
+                <tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${bouclesExemple.boucle.arrets[0]}, 1)}"></tr>
             </tbody>
         </table>
     </section>
 </th:block>
 <code th:fragment="arretCode">&lt;!-- arret : BouclesVue.Arret, dans le &lt;tbody&gt; du tableauListe des arrêts --&gt;
-&lt;tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${arret})}"&gt;&lt;/tr&gt;</code>
+&lt;tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${arret}, ${rang.count})}"&gt;&lt;/tr&gt;</code>
 
 <th:block th:fragment="retour">
     <section class="carte" style="width: 100%">
         <table class="tableau">
             <tbody>
-                <tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${bouclesExemple.boucle.retour})}"></tr>
+                <tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${bouclesExemple.boucle.retour}, null)}"></tr>
             </tbody>
         </table>
     </section>
 </th:block>
 <code th:fragment="retourCode">&lt;!-- retour à l'atelier : numero = 0 --&gt;
-&lt;tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${boucle.retour})}"&gt;&lt;/tr&gt;</code>
+&lt;tr th:replace="~{feature/bouclesDeLivraison/ligneArret :: ligneArret(${boucle.retour}, null)}"&gt;&lt;/tr&gt;</code>
 
 </body>
 </html>

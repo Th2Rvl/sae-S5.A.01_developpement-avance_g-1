@@ -1,7 +1,10 @@
 package com.tgv.tgv_workfloor.model.enums;
 
 /**
- * État d'une commande, aligné sur l'ENUM de la colonne COMMANDE.etat.
+ * État d'une commande, aligné sur la table de référence ETAT_COMMANDE (migration V5).
+ * L'ordre des constantes est figé : identifiant en base = position + 1 (voir IdentifiantEnumConverter),
+ * ne jamais réordonner, ajouter à la fin.
+ * <p>
  * Chaque état porte son affichage, commun à toutes les vues (liste A5, détail A6, tableau de bord A1) :
  * libellé du badge et ton du composant badge ('neutre', 'info', 'attention' ou 'succes').
  */
