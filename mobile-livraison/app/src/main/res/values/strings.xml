@@ -11,6 +11,12 @@
     <string name="hint_mot_de_passe">Mot de passe</string>
     <string name="chk_memoriser">Mémoriser ces informations</string>
     <string name="btn_se_connecter">Se connecter</string>
+    <string name="erreur_connexion_champs">Saisissez votre identifiant et votre mot de passe.</string>
+    <string name="erreur_connexion_identifiants">Identifiant ou mot de passe incorrect.</string>
+    <string name="erreur_connexion_role">Ce compte n’est pas un compte chauffeur.</string>
+    <string name="erreur_connexion_serveur">Serveur injoignable. Vérifiez votre connexion et réessayez.</string>
+    <string name="erreur_connexion_inattendue">La connexion a échoué. Réessayez.</string>
+    <string name="erreur_connexion_reseau_local">Autorisez l’accès au réseau local pour joindre le serveur de l’entreprise.</string>
 
     <!-- Écran 02 - Tournée du jour (Onglets) -->
     <string name="title_tournee_jour">Tournée du jour</string>

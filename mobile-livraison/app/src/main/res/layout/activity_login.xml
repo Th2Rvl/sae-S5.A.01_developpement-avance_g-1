@@ -74,7 +74,9 @@
                 android:id="@+id/et_identifiant"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="chauffeur01" />
+                android:inputType="text"
+                android:importantForAutofill="yes"
+                android:autofillHints="username" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -91,7 +93,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="textPassword"
-                android:text="1234" />
+                android:imeOptions="actionDone"
+                android:autofillHints="password" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <CheckBox
@@ -102,6 +105,16 @@
             android:text="@string/chk_memoriser"
             android:checked="true"
             android:textColor="@android:color/black" />
+
+        <!-- Message d'erreur de connexion (identifiants refusés, serveur injoignable…) -->
+        <TextView
+            android:id="@+id/tv_erreur_connexion"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:textColor="@color/erreur_connexion"
+            android:textSize="14sp"
+            android:visibility="gone" />
 
         <Space
             android:layout_width="match_parent"
@@ -116,5 +129,15 @@
             android:onClick="clicConnecter"
             app:backgroundTint="@color/bleu_nuit"
             app:cornerRadius="28dp" />
+
+        <!-- Affiché pendant l'appel à l'API -->
+        <ProgressBar
+            android:id="@+id/pb_connexion"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:indeterminateTint="@color/bleu_nuit"
+            android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

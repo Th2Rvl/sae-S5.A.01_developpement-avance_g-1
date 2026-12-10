@@ -3,6 +3,8 @@ package com.tgv.tgv_delivery;
 import android.content.Intent;
 import android.os.Bundle;
 
+import com.tgv.tgv_delivery.data.SessionStockage;
+
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -65,6 +67,7 @@ public class TourneeActivity extends AppCompatActivity {
                 } else if (id == R.id.nav_fin) {
                     startActivity(new Intent(this, FinTourneeActivity.class));
                 } else if (id == R.id.nav_logout) {
+                    new SessionStockage(this).deconnecter();
                     Intent intent = new Intent(this, LoginActivity.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);

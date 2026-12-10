@@ -5,6 +5,9 @@
     <!-- Permissions requises pour l'API Spring Boot (Volley) et OpenStreetMap -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 17 (SDK 37) : sans cette permission, l'accès au réseau local (API sur le PC ou le réseau
+         de l'entreprise, 10.0.2.2 depuis l'émulateur) est bloqué. Demandée à l'exécution par LoginActivity. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
     <!-- Permissions GPS pour la carte et la précision de livraison -->
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />

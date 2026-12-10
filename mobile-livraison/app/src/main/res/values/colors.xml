@@ -8,6 +8,7 @@
 
     <!-- Couleurs de fond et structure -->
     <color name="fond">#F2F4F8</color>
+    <color name="erreur_connexion">#B3261E</color>
     <color name="surface">#FFFFFF</color>
     <color name="contour">#C7C9CC</color>
     <color name="separateur">#E0E0E0</color>
