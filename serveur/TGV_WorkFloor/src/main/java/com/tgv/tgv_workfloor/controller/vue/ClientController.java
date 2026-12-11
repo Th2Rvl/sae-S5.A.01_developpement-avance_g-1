@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.tgv.tgv_workfloor.dto.ClientEnregistre;
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
 import com.tgv.tgv_workfloor.dto.MessageFlash;
 import com.tgv.tgv_workfloor.exception.ClientNonSupprimableException;
@@ -71,6 +72,7 @@ public class ClientController {
     /**
      * A3 : validation puis enregistrement (création si id est vide, sinon modification ; 404 si le client
      * n'existe plus). En cas d'erreur de saisie, le formulaire est réaffiché avec les messages.
+     * Si l'adresse n'a pas pu être localisée, le message d'enregistrement devient un avertissement.
      */
     @PostMapping
     public String enregistrer(@Valid @ModelAttribute("client") ClientFormulaire client,
@@ -79,8 +81,14 @@ public class ClientController {
             return pageFormulaire(model, client.getId() == null ? "Nouveau client" : libelleClient(client));
         }
         boolean creation = client.getId() == null;
-        String nom = clientService.enregistrer(client);
-        MessageFlash.succes("Client « " + nom + " » " + (creation ? "ajouté." : "enregistré.")).ajouterA(redirection);
+        ClientEnregistre resultat = clientService.enregistrer(client);
+        String message = "Client « " + resultat.nom() + " » " + (creation ? "ajouté" : "enregistré");
+        if (resultat.localise()) {
+            MessageFlash.succes(message + ".").ajouterA(redirection);
+        } else {
+            MessageFlash.avertissement(message + ", mais son adresse n’a pas pu être localisée : "
+                    + "vérifiez-la, sans quoi il ne pourra pas être placé sur la carte des boucles.").ajouterA(redirection);
+        }
         return REDIRECTION_LISTE;
     }
 

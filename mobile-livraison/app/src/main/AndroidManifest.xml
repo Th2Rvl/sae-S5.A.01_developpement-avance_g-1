@@ -2,6 +2,17 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Permissions requises pour l'API Spring Boot (Volley) et OpenStreetMap -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Android 17 (SDK 37) : sans cette permission, l'accès au réseau local (API sur le PC ou le réseau
+         de l'entreprise, 10.0.2.2 depuis l'émulateur) est bloqué. Demandée à l'exécution par LoginActivity. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <!-- Permissions GPS pour la carte et la précision de livraison -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -10,22 +21,25 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
+        android:usesCleartextTraffic="true"
         android:theme="@style/Theme.TGV_Delivery">
+
+        <!-- Écran 01 · Connexion (Activité de lancement) -->
         <activity
-            android:name=".TourneeActivity"
+            android:name=".LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".LoginActivity"
-            android:exported="false" />
+
         <activity
             android:name=".BonLivraisonActivity"
+            android:exported="false" />
+        <activity
+            android:name=".TourneeActivity"
             android:exported="false" />
         <activity
             android:name=".CarteLivraisonActivity"

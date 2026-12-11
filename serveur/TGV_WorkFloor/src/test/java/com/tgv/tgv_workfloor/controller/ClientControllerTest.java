@@ -26,6 +26,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.tgv.tgv_workfloor.controller.vue.ClientController;
+import com.tgv.tgv_workfloor.dto.ClientEnregistre;
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
 import com.tgv.tgv_workfloor.dto.ListeClientsVue;
 import com.tgv.tgv_workfloor.exception.ClientIntrouvableException;
@@ -79,7 +80,7 @@ class ClientControllerTest {
 
     @Test
     void enregistrer_creationValide_enregistreEtRevientALaListe() throws Exception {
-        when(clientService.enregistrer(any())).thenReturn("Scierie Marty");
+        when(clientService.enregistrer(any())).thenReturn(new ClientEnregistre("Scierie Marty", true));
 
         mockMvc.perform(post("/atelier/clients").with(csrf())
                         .param("nom", "Scierie Marty")
@@ -92,6 +93,21 @@ class ClientControllerTest {
                 .andExpect(flash().attribute("typeMessage", "succes"))
                 .andExpect(flash().attribute("message", "Client « Scierie Marty » ajouté."));
         verify(clientService).enregistrer(any(ClientFormulaire.class));
+    }
+
+    @Test
+    void enregistrer_adresseNonLocalisee_avertitQueLeClientNeSeraPasSurLaCarte() throws Exception {
+        when(clientService.enregistrer(any())).thenReturn(new ClientEnregistre("Scierie Marty", false));
+
+        mockMvc.perform(post("/atelier/clients").with(csrf())
+                        .param("nom", "Scierie Marty")
+                        .param("adresseNumeroVoie", "Lieu-dit La Roque")
+                        .param("codePostal", "12510")
+                        .param("ville", "Druelle")
+                        .param("telephone", "05 65 42 18 90"))
+                .andExpect(redirectedUrl("/atelier/clients"))
+                .andExpect(flash().attribute("typeMessage", "avertissement"))
+                .andExpect(flash().attribute("message", containsString("n’a pas pu être localisée")));
     }
 
     @Test

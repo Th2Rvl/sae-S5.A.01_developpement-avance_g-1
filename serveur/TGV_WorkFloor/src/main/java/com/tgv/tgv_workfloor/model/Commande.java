@@ -3,12 +3,12 @@ package com.tgv.tgv_workfloor.model;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import com.tgv.tgv_workfloor.model.converter.EtatCommandeConverter;
 import com.tgv.tgv_workfloor.model.enums.EtatCommande;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -38,8 +38,8 @@ public class Commande {
     @Column(name = "date_prevue", nullable = false)
     private LocalDate datePrevue;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "etat", nullable = false)
+    @Convert(converter = EtatCommandeConverter.class)
+    @Column(name = "id_etat_commande", nullable = false)
     private EtatCommande etat;
 
     /** Constructeur exigé par JPA. */

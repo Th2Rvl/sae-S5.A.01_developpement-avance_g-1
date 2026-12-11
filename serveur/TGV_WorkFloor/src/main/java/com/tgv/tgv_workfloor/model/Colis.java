@@ -2,12 +2,12 @@ package com.tgv.tgv_workfloor.model;
 
 import java.time.LocalDateTime;
 
+import com.tgv.tgv_workfloor.model.converter.StatutLivraisonConverter;
 import com.tgv.tgv_workfloor.model.enums.StatutLivraison;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -44,8 +44,8 @@ public class Colis {
     @Column(name = "ordre_chargement")
     private Integer ordreChargement;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "statut_livraison", nullable = false)
+    @Convert(converter = StatutLivraisonConverter.class)
+    @Column(name = "id_statut_livraison", nullable = false)
     private StatutLivraison statutLivraison;
 
     /** Établissement du bon de livraison. */

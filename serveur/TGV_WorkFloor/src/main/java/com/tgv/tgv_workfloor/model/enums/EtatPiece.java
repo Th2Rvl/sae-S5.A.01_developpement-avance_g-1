@@ -1,7 +1,7 @@
 package com.tgv.tgv_workfloor.model.enums;
 
 /**
- * État d'une pièce fabriquée pour une commande, aligné sur l'ENUM de la colonne EXEMPLAIRE.etat.
+ * État d'une pièce fabriquée pour une commande, aligné sur la table de référence ETAT_EXEMPLAIRE (migration V5).
  * L'ordre des valeurs est celui du cycle de fabrication : une pièce ne revient jamais en arrière.
  * <p>
  * Chaque état porte son affichage, commun à toutes les vues (suivi des pièces A7, pièces d'une commande A6) :
