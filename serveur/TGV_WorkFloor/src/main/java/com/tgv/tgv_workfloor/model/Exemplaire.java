@@ -50,6 +50,13 @@ public class Exemplaire {
     protected Exemplaire() {
     }
 
+    /** Pièce ajoutée à une commande : à fabriquer, pas encore dans un colis. */
+    public Exemplaire(Commande commande, PieceCatalogue piece) {
+        this.commande = commande;
+        this.piece = piece;
+        this.etat = EtatExemplaire.A_FAIRE;
+    }
+
     public Integer getId() {
         return id;
     }

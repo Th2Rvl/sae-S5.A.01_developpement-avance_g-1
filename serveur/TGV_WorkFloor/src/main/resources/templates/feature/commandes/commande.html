@@ -3,11 +3,12 @@
 <body>
 <!--
   Feature Commande et ses pièces (GET /atelier/commandes/{id}), insérée par app.html sous le header.
-  Données : ${commande} (CommandeVue), fournies par CommandeController.
+  Données : ${commande} (CommandeVue), fournies par CommandeController ;
+  message ${message} / ${typeMessage} : succès après un enregistrement, erreurs d'une saisie refusée (bandeauInterruption).
   Le titre « Commande CMD-0191 » + badge d'état est composé ici avec les composants communs
   (titre, reference, badge), dans le bandeau .commande__entete.
   Composants propres à la page, dans ce dossier :
-    formulaireCommande.html → carte « Informations » (client, livraison prévue, remarque)
+    formulaireCommande.html → carte « Informations » (client, livraison prévue)
     piecesCommande.html     → carte « Pièces (n) » (tableau des pièces)
     lignePiece.html         → une ligne du tableau des pièces
 -->
@@ -21,6 +22,10 @@
             <span th:replace="~{component/utils/badge/badge :: badge(libelle=${commande.etat}, ton=${commande.etatTon})}"></span>
         </th:block>
     </div>
+
+    <th:block th:if="${message != null}">
+        <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type=${typeMessage}, message=${message})}"></div>
+    </th:block>
 
     <div class="commande__corps">
         <form th:replace="~{feature/commandes/formulaireCommande :: formulaireCommande(${commande.formulaire})}"></form>

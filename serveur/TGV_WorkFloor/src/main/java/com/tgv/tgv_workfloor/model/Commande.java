@@ -46,6 +46,20 @@ public class Commande {
     protected Commande() {
     }
 
+    /** Nouvelle commande (US03) : elle part en fabrication. */
+    public Commande(Client client, LocalDateTime dateSaisie, LocalDate datePrevue) {
+        this.client = client;
+        this.dateSaisie = dateSaisie;
+        this.datePrevue = datePrevue;
+        this.etat = EtatCommande.EN_FABRICATION;
+    }
+
+    /** Modification (US04) : client et livraison prévue ; la date de saisie et l'état ne changent pas. */
+    public void modifier(Client client, LocalDate datePrevue) {
+        this.client = client;
+        this.datePrevue = datePrevue;
+    }
+
     public Integer getId() {
         return id;
     }
@@ -60,6 +74,11 @@ public class Commande {
 
     public LocalDate getDatePrevue() {
         return datePrevue;
+    }
+
+    /** Une pièce à fabriquer vient d'être ajoutée : la commande n'est plus prête. */
+    public void remettreEnFabrication() {
+        this.etat = EtatCommande.EN_FABRICATION;
     }
 
     public EtatCommande getEtat() {

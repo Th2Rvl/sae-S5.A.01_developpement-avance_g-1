@@ -470,3 +470,16 @@
         grid-template-columns: 1fr;
     }
 }
+
+.ajout-piece {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 16px 20px 20px;
+}
+
+.ajout-piece__choix {
+    flex: 1;
+    min-width: 240px;
+}

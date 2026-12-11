@@ -2,17 +2,16 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <body>
 <!--
-  Carte « Informations » : client (avec son adresse), livraison prévue, remarque, enregistrement et suppression.
+  Carte « Informations » : client (avec son adresse), livraison prévue, enregistrement et suppression.
   Paramètre formulaire : CommandeVue.Formulaire
 -->
-<form th:fragment="formulaireCommande(formulaire)" class="carte formulaire-commande"
+<form th:fragment="formulaireCommande(formulaire)" id="formulaire-commande" class="carte formulaire-commande"
       method="post" th:action="@{${formulaire.urlEnregistrement}}">
     <div th:replace="~{component/utils/titre/titre :: titre(texte='Informations', niveau=3)}"></div>
 
     <div class="formulaire-commande__champs">
         <div th:replace="~{component/utils/select/select :: select(id='client', nom='client', libelle='Client', options=${formulaire.clients}, valeur=${formulaire.client}, obligatoire=true, aide=${formulaire.adresseClient})}"></div>
         <div th:replace="~{component/utils/champ/champ :: champ(id='livraisonPrevue', nom='livraisonPrevue', libelle='Livraison prévue', type='date', valeur=${formulaire.livraisonPrevue}, obligatoire=true, aide='Les livraisons ont lieu le jeudi.')}"></div>
-        <div th:replace="~{component/utils/textArea/textarea :: textarea(id='remarque', nom='remarque', libelle='Remarque', facultatif=true, valeur=${formulaire.remarque})}"></div>
     </div>
 
     <div class="formulaire-commande__actions">

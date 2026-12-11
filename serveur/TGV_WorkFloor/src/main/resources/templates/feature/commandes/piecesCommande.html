@@ -34,6 +34,23 @@
         </tbody>
     </table>
 
+    <!-- Sur une commande existante, ce formulaire enregistre la pièce ; à la création, les champs
+         appartiennent au formulaire de la commande (attribut form). -->
+    <form th:if="${pieces['ajout'] != null}" class="ajout-piece" method="post"
+          th:action="${pieces.ajout.url != null} ? @{${pieces.ajout.url}} : @{/atelier/commandes}">
+        <div class="champ ajout-piece__choix">
+            <label th:replace="~{component/utils/label/label :: label(libelle='Ajouter une pièce du catalogue', pour='nouvellePiece')}"></label>
+            <select id="nouvellePiece" name="nouvellePiece"
+                    th:attr="form=${pieces.ajout.url == null ? 'formulaire-commande' : null}">
+                <option value="">Choisir une pièce du catalogue…</option>
+                <option th:each="option : ${pieces.ajout.catalogue}" th:value="${option.valeur}"
+                        th:text="${option.libelle}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn--contour" name="ajouter" value="oui" formnovalidate
+                th:attr="form=${pieces.ajout.url == null ? 'formulaire-commande' : null}">Ajouter la pièce</button>
+    </form>
+
 </section>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <!--
   Feature Liste des commandes (GET /atelier/commandes), insérée par app.html sous le header, à droite de la navbar.
   Données : ${commandes} (CommandesVue), fournies par CommandeController ;
-  message flash ${message} / ${typeMessage} (ex. après la validation de la préparation de la livraison).
+  message flash ${message} / ${typeMessage} après une suppression (bandeauInterruption).
   Composants propres à la page, dans ce dossier :
     filtresCommandes.html -> barre de filtres (client, état, livraison prévue)
   Composants communs : entetePage, tableauListe (+ pagination), tableauCommandes/ligneCommande (partagée avec le tableau de bord).
@@ -12,7 +12,7 @@
 <section th:fragment="contenu" class="contenu-feature">
     <link rel="stylesheet" th:href="@{/css/feature/commandes.css}">
 
-    <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Commandes', boutonSecondaireLibelle='Préparer la livraison', boutonSecondaireUrl='/atelier/commandes/preparation', boutonLibelle='Nouvelle commande', boutonUrl='/atelier/commandes/nouvelle', boutonIcone='plus')}"></div>
+    <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Commandes', boutonLibelle='Nouvelle commande', boutonUrl='/atelier/commandes/nouvelle', boutonIcone='plus')}"></div>
 
     <th:block th:if="${message != null}">
         <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type=${typeMessage}, message=${message})}"></div>

@@ -22,9 +22,9 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 /** Page Suivi de l'état des pièces (maquette A7) : onglets, pagination et changement d'état. */
@@ -39,6 +39,10 @@ class SuiviPieceControllerTest {
 
     @MockitoBean
     private UtilisateurDetailsService utilisateurDetailsService;
+
+    /** Commandes lues en base : simulées ici, une pièce s'affiche alors avec la seule référence de sa commande. */
+    @MockitoBean
+    private CommandeService commandeService;
 
     @Test
     void lister_sansFiltre_afficheLaPremierePageDeToutesLesPieces() throws Exception {

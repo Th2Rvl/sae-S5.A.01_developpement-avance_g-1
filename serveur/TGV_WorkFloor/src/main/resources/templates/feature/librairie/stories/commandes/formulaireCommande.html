@@ -8,7 +8,7 @@
 -->
 
 <th:block th:fragment="modification">
-    <div style="width: 370px" th:with="formulaire=${ {clients:{ {valeur:'1', libelle:'Ateliers du Lévézou'}, {valeur:'2', libelle:'SARL Vabre Agri'}, {valeur:'4', libelle:'Bâti-Rouergue'} }, client:'4', adresseClient:'Avenue de Rodez, 12510 Olemps', livraisonPrevue:'2026-10-08', remarque:'Accès chantier par l’arrière du bâtiment.', urlEnregistrement:'/atelier/commandes', urlSuppression:'/atelier/commandes/191/suppression'} }">
+    <div style="width: 370px" th:with="formulaire=${ {clients:{ {valeur:'1', libelle:'Ateliers du Lévézou'}, {valeur:'2', libelle:'SARL Vabre Agri'}, {valeur:'4', libelle:'Bâti-Rouergue'} }, client:'4', adresseClient:'Avenue de Rodez, 12510 Olemps', livraisonPrevue:'2026-10-08', urlEnregistrement:'/atelier/commandes', urlSuppression:'/atelier/commandes/191/suppression'} }">
         <form th:replace="~{feature/commandes/formulaireCommande :: formulaireCommande(${formulaire})}"></form>
     </div>
 </th:block>
@@ -16,7 +16,7 @@
 &lt;form th:replace="~{feature/commandes/formulaireCommande :: formulaireCommande(${commande.formulaire})}"&gt;&lt;/form&gt;</code>
 
 <th:block th:fragment="creation">
-    <div style="width: 370px" th:with="formulaire=${ {clients:{ {valeur:'1', libelle:'Ateliers du Lévézou'}, {valeur:'2', libelle:'SARL Vabre Agri'}, {valeur:'4', libelle:'Bâti-Rouergue'} }, client:null, adresseClient:null, livraisonPrevue:null, remarque:null, urlEnregistrement:'/atelier/commandes', urlSuppression:null} }">
+    <div style="width: 370px" th:with="formulaire=${ {clients:{ {valeur:'1', libelle:'Ateliers du Lévézou'}, {valeur:'2', libelle:'SARL Vabre Agri'}, {valeur:'4', libelle:'Bâti-Rouergue'} }, client:null, adresseClient:null, livraisonPrevue:null, urlEnregistrement:'/atelier/commandes', urlSuppression:null} }">
         <form th:replace="~{feature/commandes/formulaireCommande :: formulaireCommande(${formulaire})}"></form>
     </div>
 </th:block>

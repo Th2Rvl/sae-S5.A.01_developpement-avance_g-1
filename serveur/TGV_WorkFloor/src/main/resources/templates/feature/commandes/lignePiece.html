@@ -21,7 +21,15 @@
         <span th:if="${piece.colis == null}" class="piece__sans-colis" aria-label="Pas encore de colis">—</span>
     </td>
     <td>
-        <a th:replace="~{component/utils/lien/lien :: lien(libelle='Modifier', url=${piece.urlModification})}"></a>
+        <th:block th:if="${piece['idCatalogue'] == null}">
+            <a th:replace="~{component/utils/lien/lien :: lien(libelle='Modifier', url=${piece.urlModification})}"></a>
+        </th:block>
+        <!-- Pièce pas encore enregistrée (création) : elle voyage avec le formulaire de la commande. -->
+        <th:block th:if="${piece['idCatalogue'] != null}">
+            <input type="hidden" name="pieces" form="formulaire-commande" th:value="${piece['idCatalogue']}">
+            <button type="submit" class="btn btn--texte" form="formulaire-commande" formnovalidate
+                    name="retirer" th:value="${piece['idCatalogue']}">Retirer</button>
+        </th:block>
     </td>
 </tr>
 </body>
