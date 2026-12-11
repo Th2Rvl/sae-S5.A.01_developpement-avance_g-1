@@ -15,3 +15,8 @@
 .formulaire-piece__reference {
     grid-template-columns: 200px 1fr;
 }
+
+/* Poids seul sur sa ligne : même largeur que la référence, sous elle */
+.formulaire-piece__poids {
+    grid-template-columns: 200px;
+}

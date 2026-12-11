@@ -68,6 +68,11 @@ public class Commande {
 
     /** Référence affichée, ex. « CMD-0191 ». */
     public String getReference() {
+        return reference(id);
+    }
+
+    /** Référence affichée d'une commande à partir de son identifiant, ex. « CMD-0191 ». */
+    public static String reference(Integer id) {
         return "CMD-%04d".formatted(id);
     }
 }

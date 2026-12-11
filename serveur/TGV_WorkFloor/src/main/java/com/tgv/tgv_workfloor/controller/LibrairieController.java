@@ -1,6 +1,7 @@
 package com.tgv.tgv_workfloor.controller;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,9 +10,10 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
+import com.tgv.tgv_workfloor.dto.ListeCatalogueVue;
+import com.tgv.tgv_workfloor.dto.Onglet;
 import com.tgv.tgv_workfloor.dto.PieceFormulaire;
 import com.tgv.tgv_workfloor.service.BoucleService;
-import com.tgv.tgv_workfloor.service.CatalogueService;
 import com.tgv.tgv_workfloor.service.SuiviPieceService;
 
 /** Page de test des composants (style Storybook), réservée au développement. */
@@ -20,13 +22,10 @@ public class LibrairieController {
 
     private static final String FEATURE = "feature/librairie/librairie";
 
-    private final CatalogueService catalogueService;
     private final BoucleService boucleService;
     private final SuiviPieceService suiviPieceService;
 
-    public LibrairieController(CatalogueService catalogueService, BoucleService boucleService,
-                               SuiviPieceService suiviPieceService) {
-        this.catalogueService = catalogueService;
+    public LibrairieController(BoucleService boucleService, SuiviPieceService suiviPieceService) {
         this.boucleService = boucleService;
         this.suiviPieceService = suiviPieceService;
     }
@@ -67,14 +66,27 @@ public class LibrairieController {
     }
 
     /**
-     * Données du groupe Catalogue : la liste de la maquette A10 (les lignes ont la méthode verrouillee(),
-     * qu'une map ne peut pas imiter), une pièce à supprimer et un formulaire en erreur (poids au-delà de 50 kg).
+     * Données du groupe Catalogue : exemples de la maquette A10 (les lignes ont la méthode verrouillee(),
+     * qu'une map ne peut pas imiter), une pièce à retirer et un formulaire en erreur (poids au-delà de 50 kg).
+     * La librairie reste indépendante de la base : ces pièces ne sont pas enregistrées.
      */
     private void ajouterCatalogueExemple(Model model) {
-        model.addAttribute("catalogueExemple", catalogueService.lister(null, null, 1));
-        model.addAttribute("pieceExemple", catalogueService.trouver(102));
+        ListeCatalogueVue.Ligne verrouillee = new ListeCatalogueVue.Ligne(101, "CAT-101", "Platine de fixation",
+                "18 kg", "CMD-0191", 191);
+        ListeCatalogueVue.Ligne libre = new ListeCatalogueVue.Ligne(102, "CAT-102", "Platine acier 600 × 400",
+                "28 kg", null, null);
+        List<Onglet> onglets = List.of(
+                new Onglet("Toutes", 9L, "/atelier/catalogue?filtre=toutes", true),
+                new Onglet("Modifiables", 6L, "/atelier/catalogue?filtre=modifiables", false),
+                new Onglet("Sur commande en cours", 3L, "/atelier/catalogue?filtre=commande", false));
+        model.addAttribute("catalogueExemple",
+                new ListeCatalogueVue(List.of(verrouillee, libre), 2, 1, 1, null, "toutes", onglets));
+        model.addAttribute("pieceExemple", libre);
 
-        PieceFormulaire piece = catalogueService.formulaire(105);
+        PieceFormulaire piece = new PieceFormulaire();
+        piece.setId(105);
+        piece.setReference("CAT-105");
+        piece.setDesignation("Équerre renforcée 200 mm");
         piece.setPoids(new BigDecimal("54.5"));
         BindingResult erreurs = new BeanPropertyBindingResult(piece, "piece");
         erreurs.rejectValue("poids", "DecimalMax", "Poids maximum d’une pièce : 50 kg.");
