@@ -5,7 +5,7 @@
   Carte « Informations » : client (avec son adresse), livraison prévue, enregistrement et suppression.
   Paramètre formulaire : CommandeVue.Formulaire
 -->
-<form th:fragment="formulaireCommande(formulaire)" class="carte formulaire-commande"
+<form th:fragment="formulaireCommande(formulaire)" id="formulaire-commande" class="carte formulaire-commande"
       method="post" th:action="@{${formulaire.urlEnregistrement}}">
     <div th:replace="~{component/utils/titre/titre :: titre(texte='Informations', niveau=3)}"></div>
 

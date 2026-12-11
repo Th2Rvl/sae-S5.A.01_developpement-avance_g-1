@@ -7,6 +7,7 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -254,6 +255,39 @@ class CommandeServiceTest {
                 .hasMessage("La commande CMD-0183 est « en livraison » : elle ne peut plus être supprimée.");
         assertThatThrownBy(() -> service.supprimer(183)).isInstanceOf(CommandeRefuseeException.class);
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM COMMANDE WHERE id_commande = 183", Integer.class)).isOne();
+    }
+
+    // ---------------------------------------------------------------- Pièces d'une commande
+
+    @Test
+    void creer_avecPieces_creeUnExemplaireAFaireParPiece() {
+        // Les identifiants des pièces d'exemple sont libérés : la base les réattribue.
+        jdbc.update("DELETE FROM EXEMPLAIRE");
+
+        LigneCommande creee = service.creer(new SaisieCommande("2", "2026-10-01", List.of(1, 1)));
+        entityManager.flush();
+
+        assertThat(creee.poids()).isEqualTo("36 kg");
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM EXEMPLAIRE WHERE id_etat_exemplaire = ?",
+                Integer.class, identifiant(EtatExemplaire.A_FAIRE))).isEqualTo(2);
+    }
+
+    @Test
+    void ajouterPiece_commandePrete_repasseEnPreparation() {
+        jdbc.update("DELETE FROM EXEMPLAIRE");
+
+        assertThat(service.ajouterPiece(193, 1)).isEqualTo("Platine de fixation");
+        entityManager.flush();
+
+        assertThat(jdbc.queryForObject("SELECT id_etat_commande FROM COMMANDE WHERE id_commande = 193",
+                Integer.class)).isEqualTo(identifiant(EtatCommande.EN_FABRICATION));
+    }
+
+    @Test
+    void ajouterPiece_commandeEnLivraisonOuPieceInconnue_estRefuse() {
+        assertThatThrownBy(() -> service.ajouterPiece(183, 1))
+                .hasMessage("La commande CMD-0183 est « en livraison » : elle ne peut plus être complétée.");
+        assertThatThrownBy(() -> service.ajouterPiece(191, 99)).hasMessage("Choisissez une pièce du catalogue.");
     }
 
     // ---------------------------------------------------------------- Données

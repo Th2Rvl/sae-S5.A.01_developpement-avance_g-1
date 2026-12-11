@@ -62,8 +62,6 @@ import com.tgv.tgv_workfloor.service.UtilisateurDetailsService;
 @WebMvcTest(CommandeController.class)
 @Import({SecurityConfig.class, JwtConfig.class, CommandeService.class, PreparationLivraisonService.class, PreparationEnCours.class, HorlogeConfig.class})
 @ActiveProfiles("test")   // tgv.jwt.secret pour JwtConfig (décodeur exigé par la chaîne /api/**)
-@Import({SecurityConfig.class, JwtConfig.class})   // JwtConfig : décodeur JWT exigé par la chaîne /api/**
-@ActiveProfiles("test")                             // fournit tgv.jwt.secret (application-test.yaml)
 @WithMockUser
 class CommandeControllerTest {
 

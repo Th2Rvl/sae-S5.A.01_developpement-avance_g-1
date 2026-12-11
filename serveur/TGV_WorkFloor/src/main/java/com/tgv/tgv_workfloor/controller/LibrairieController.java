@@ -1,7 +1,5 @@
 package com.tgv.tgv_workfloor.controller;
 
-import java.math.BigDecimal;
-import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -10,29 +8,13 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
-import com.tgv.tgv_workfloor.dto.ListeCatalogueVue;
-import com.tgv.tgv_workfloor.dto.Onglet;
 import com.tgv.tgv_workfloor.dto.PieceFormulaire;
-import com.tgv.tgv_workfloor.service.BoucleService;
-import com.tgv.tgv_workfloor.service.CatalogueService;
-import com.tgv.tgv_workfloor.service.SuiviPieceService;
 
 /** Page de test des composants (style Storybook), réservée au développement. */
 @Controller
 public class LibrairieController {
 
     private static final String FEATURE = "feature/librairie/librairie";
-
-    private final CatalogueService catalogueService;
-    private final BoucleService boucleService;
-    private final SuiviPieceService suiviPieceService;
-
-    public LibrairieController(CatalogueService catalogueService, BoucleService boucleService,
-                               SuiviPieceService suiviPieceService) {
-        this.catalogueService = catalogueService;
-        this.boucleService = boucleService;
-        this.suiviPieceService = suiviPieceService;
-    }
 
     @GetMapping("/librairie")
     public String afficher(Model model) {
@@ -44,8 +26,8 @@ public class LibrairieController {
         // Boucles de la maquette A9 (données d'exemple : les stories ne dépendent pas de la base)
         model.addAttribute("bouclesExemple", ExemplesBoucles.vue());
         // Groupe Suivi des pièces : première page (toutes les pièces) et onglet Livrées
-        model.addAttribute("suiviExemple", suiviPieceService.lister(null, 1));
-        model.addAttribute("suiviLivreesExemple", suiviPieceService.lister("LIVREE", 1));
+        model.addAttribute("suiviExemple", ExemplesPieces.toutes());
+        model.addAttribute("suiviLivreesExemple", ExemplesPieces.livrees());
         return "app";
     }
 
@@ -74,11 +56,10 @@ public class LibrairieController {
      * qu'une map ne peut pas imiter), une pièce à supprimer et un formulaire en erreur (poids au-delà de 50 kg).
      */
     private void ajouterCatalogueExemple(Model model) {
-        model.addAttribute("catalogueExemple", catalogueService.lister(null, null, 1));
-        model.addAttribute("pieceExemple", catalogueService.trouver(102));
+        model.addAttribute("catalogueExemple", ExemplesCatalogue.liste());
+        model.addAttribute("pieceExemple", ExemplesCatalogue.piece());
 
-        PieceFormulaire piece = catalogueService.formulaire(105);
-        piece.setPoids(new BigDecimal("54.5"));
+        PieceFormulaire piece = ExemplesCatalogue.formulaire();
         BindingResult erreurs = new BeanPropertyBindingResult(piece, "piece");
         erreurs.rejectValue("poids", "DecimalMax", "Poids maximum d’une pièce : 50 kg.");
 

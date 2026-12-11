@@ -76,6 +76,11 @@ public class Commande {
         return datePrevue;
     }
 
+    /** Une pièce à fabriquer vient d'être ajoutée : la commande n'est plus prête. */
+    public void remettreEnFabrication() {
+        this.etat = EtatCommande.EN_FABRICATION;
+    }
+
     public EtatCommande getEtat() {
         return etat;
     }

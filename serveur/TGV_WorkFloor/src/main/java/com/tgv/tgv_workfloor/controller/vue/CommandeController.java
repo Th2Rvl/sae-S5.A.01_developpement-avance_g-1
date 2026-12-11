@@ -1,6 +1,7 @@
 package com.tgv.tgv_workfloor.controller.vue;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -110,8 +111,25 @@ public class CommandeController {
     @PostMapping("/atelier/commandes")
     public String creer(@RequestParam(required = false) String client,
                         @RequestParam(required = false) String livraisonPrevue,
+                        @RequestParam(required = false) List<Integer> pieces,
+                        @RequestParam(required = false) Integer nouvellePiece,
+                        @RequestParam(required = false) String ajouter,
+                        @RequestParam(required = false) Integer retirer,
                         Model model, RedirectAttributes redirection) {
-        SaisieCommande saisie = new SaisieCommande(client, livraisonPrevue);
+        List<Integer> choisies = pieces == null ? new ArrayList<>() : new ArrayList<>(pieces);
+        // « Ajouter la pièce » et « Retirer » réaffichent le formulaire sans rien enregistrer.
+        if (ajouter != null || retirer != null) {
+            if (ajouter != null && nouvellePiece != null) {
+                choisies.add(nouvellePiece);
+            }
+            if (retirer != null) {
+                choisies.remove(retirer);
+            }
+            model.addAttribute("commande", commandeService.saisieRefusee(null,
+                    new SaisieCommande(client, livraisonPrevue, choisies)));
+            return pageCreation(model);
+        }
+        SaisieCommande saisie = new SaisieCommande(client, livraisonPrevue, choisies);
         try {
             LigneCommande commande = commandeService.creer(saisie);
             MessageFlash.succes("Commande " + commande.reference() + " créée.").ajouterA(redirection);
@@ -143,6 +161,19 @@ public class CommandeController {
     }
 
     /** US04 : page de confirmation (pas de fenêtre modale) ; refusée si la commande est partie en livraison. */
+    @PostMapping("/atelier/commandes/{id}/pieces")
+    public String ajouterPiece(@PathVariable int id,
+                               @RequestParam(required = false) Integer nouvellePiece,
+                               RedirectAttributes redirection) {
+        try {
+            String designation = commandeService.ajouterPiece(id, nouvellePiece);
+            MessageFlash.succes("Pièce « " + designation + " » ajoutée à la commande.").ajouterA(redirection);
+        } catch (CommandeRefuseeException e) {
+            MessageFlash.erreur(e.getMessage()).ajouterA(redirection);
+        }
+        return "redirect:/atelier/commandes/" + id;
+    }
+
     @GetMapping("/atelier/commandes/{id}/suppression")
     public String confirmerSuppression(@PathVariable int id, Model model, RedirectAttributes redirection) {
         try {

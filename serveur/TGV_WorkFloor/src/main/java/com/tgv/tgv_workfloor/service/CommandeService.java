@@ -44,6 +44,9 @@ import com.tgv.tgv_workfloor.repository.ClientRepository;
 import com.tgv.tgv_workfloor.repository.ColisRepository;
 import com.tgv.tgv_workfloor.repository.CommandeRepository;
 import com.tgv.tgv_workfloor.repository.ExemplaireRepository;
+import com.tgv.tgv_workfloor.repository.PieceCatalogueRepository;
+import com.tgv.tgv_workfloor.model.PieceCatalogue;
+import com.tgv.tgv_workfloor.dto.CommandeVue.Ajout;
 
 /**
  * Pages Commandes de l'interface Atelier, sur la base MySQL : liste filtrée (A5), détail (A6),
@@ -69,14 +72,17 @@ public class CommandeService {
     private final ClientRepository clientRepository;
     private final ExemplaireRepository exemplaireRepository;
     private final ColisRepository colisRepository;
+    private final PieceCatalogueRepository catalogueRepository;
     private final Clock horloge;
 
     public CommandeService(CommandeRepository commandeRepository, ClientRepository clientRepository,
-                           ExemplaireRepository exemplaireRepository, ColisRepository colisRepository, Clock horloge) {
+                           ExemplaireRepository exemplaireRepository, ColisRepository colisRepository, PieceCatalogueRepository catalogueRepository,
+                           Clock horloge) {
         this.commandeRepository = commandeRepository;
         this.clientRepository = clientRepository;
         this.exemplaireRepository = exemplaireRepository;
         this.colisRepository = colisRepository;
+        this.catalogueRepository = catalogueRepository;
         this.horloge = horloge;
     }
 
@@ -124,7 +130,7 @@ public class CommandeService {
     public CommandeVue nouvelle() {
         Formulaire formulaire = new Formulaire(optionsClients(), null, null, prochainJeudi().toString(),
                 URL_LISTE, null);
-        return new CommandeVue(null, null, null, formulaire, new Pieces(poids(BigDecimal.ZERO), List.of()));
+        return new CommandeVue(null, null, null, formulaire, piecesChoisies(List.of()));
     }
 
     /**
@@ -136,7 +142,7 @@ public class CommandeService {
         if (id == null) {
             Formulaire formulaire = new Formulaire(optionsClients(), saisie.client(), adresseDuClient(saisie.client()),
                     saisie.livraisonPrevue(), URL_LISTE, null);
-            return new CommandeVue(null, null, null, formulaire, new Pieces(poids(BigDecimal.ZERO), List.of()));
+            return new CommandeVue(null, null, null, formulaire, piecesChoisies(saisie.pieces()));
         }
         return versDetail(trouver(id), saisie);
     }
@@ -147,9 +153,51 @@ public class CommandeService {
     @Transactional
     public LigneCommande creer(SaisieCommande saisie) {
         SaisieValide valide = verifier(saisie, null);
+        List<PieceCatalogue> choisies = saisie.pieces().stream().map(this::pieceActive).toList();
         Commande commande = commandeRepository.save(new Commande(valide.client(), LocalDateTime.now(horloge),
                 valide.datePrevue()));
-        return versLigne(commande, List.of());
+        List<Exemplaire> exemplaires = choisies.stream()
+                .map(piece -> exemplaireRepository.save(new Exemplaire(commande, piece)))
+                .toList();
+        return versLigne(commande, exemplaires);
+    }
+
+    /** Ajoute une pièce du catalogue à une commande encore modifiable (A6). */
+    @Transactional
+    public String ajouterPiece(int id, Integer idPiece) {
+        Commande commande = trouverModifiable(id, "complétée");
+        PieceCatalogue piece = pieceActive(idPiece);
+        exemplaireRepository.save(new Exemplaire(commande, piece));
+        commande.remettreEnFabrication();
+        return piece.getDesignation();
+    }
+
+    private PieceCatalogue pieceActive(Integer idPiece) {
+        return Optional.ofNullable(idPiece)
+                .flatMap(catalogueRepository::findById)
+                .filter(PieceCatalogue::isActif)
+                .orElseThrow(() -> new CommandeRefuseeException("Choisissez une pièce du catalogue."));
+    }
+
+    /** Pièces choisies sur le formulaire de création, pas encore enregistrées. */
+    private Pieces piecesChoisies(List<Integer> ids) {
+        List<PieceCatalogue> choisies = ids.stream()
+                .map(catalogueRepository::findById)
+                .flatMap(Optional::stream)
+                .toList();
+        List<LignePiece> lignes = choisies.stream()
+                .map(p -> new LignePiece(p.getReference(), p.getDesignation(), poids(p.getPoids()),
+                        EtatExemplaire.A_FAIRE.getLibelle(), EtatExemplaire.A_FAIRE.getTon(), null, null, p.getId()))
+                .toList();
+        BigDecimal total = choisies.stream().map(PieceCatalogue::getPoids).reduce(BigDecimal.ZERO, BigDecimal::add);
+        return new Pieces(poids(total), lignes, new Ajout(optionsCatalogue(), null));
+    }
+
+    private List<Option> optionsCatalogue() {
+        return catalogueRepository.findByActifTrueOrderByReferenceAsc().stream()
+                .map(p -> new Option(String.valueOf(p.getId()),
+                        p.getReference() + " — " + p.getDesignation() + " (" + poids(p.getPoids()) + ")"))
+                .toList();
     }
 
     /** US04 : modifie le client et la livraison prévue d'une commande pas encore partie en livraison. */
@@ -264,7 +312,8 @@ public class CommandeService {
                 .toList();
 
         return new CommandeVue(c.getReference(), c.getEtat().getLibelle(), c.getEtat().getTon(), formulaire,
-                new Pieces(poids(poidsTotal(exemplaires)), lignes));
+                new Pieces(poids(poidsTotal(exemplaires)), lignes,
+                        c.getEtat().estModifiable() ? new Ajout(optionsCatalogue(), url + "/pieces") : null));
     }
 
     /** Exemplaires des commandes, rangés par commande (une seule requête pour la page). */
