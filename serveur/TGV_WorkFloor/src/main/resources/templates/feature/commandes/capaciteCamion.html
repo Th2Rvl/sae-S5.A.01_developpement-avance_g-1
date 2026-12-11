@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Compteur de colis du camion (A11) : une case par place sur le camion, pleine si un colis l'occupe,
+  suivi de « n / max colis » (en rouge si le camion est trop chargé).
+  Paramètres : nombreColis (colis composés), colisMax (places sur le camion)
+-->
+<div th:fragment="capaciteCamion(nombreColis, colisMax)" class="capacite-camion"
+     role="img" th:attr="aria-label=|${nombreColis} colis sur ${colisMax} places|">
+    <span class="capacite-camion__cases" aria-hidden="true">
+        <span th:each="place : ${#numbers.sequence(1, colisMax)}"
+              class="capacite-camion__case" th:classappend="${place <= nombreColis} ? 'capacite-camion__case--pleine'"></span>
+    </span>
+    <span class="capacite-camion__texte" th:classappend="${nombreColis > colisMax} ? 'capacite-camion__texte--depasse'"
+          th:text="|${nombreColis} / ${colisMax} colis|">5 / 8 colis</span>
+</div>
+</body>
+</html>

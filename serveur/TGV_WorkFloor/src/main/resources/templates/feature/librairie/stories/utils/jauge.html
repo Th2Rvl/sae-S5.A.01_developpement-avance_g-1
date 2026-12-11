@@ -24,5 +24,12 @@
 <code th:fragment="pleineLargeurCode">&lt;!-- la jauge prend la largeur de son conteneur --&gt;
 &lt;span th:replace="~{component/utils/jauge/jauge :: jauge(valeur=3, max=7, libelle='Arrêts livrés')}"&gt;&lt;/span&gt;</code>
 
+<th:block th:fragment="danger">
+    <div style="width: 116px">
+        <span th:replace="~{component/utils/jauge/jauge :: jauge(valeur=60, max=50, libelle='Poids du colis', tonJauge='danger')}"></span>
+    </div>
+</th:block>
+<code th:fragment="dangerCode">&lt;span th:replace="~{component/utils/jauge/jauge :: jauge(valeur=60, max=50, libelle='Poids du colis', tonJauge='danger')}"&gt;&lt;/span&gt;</code>
+
 </body>
 </html>

@@ -27,5 +27,12 @@
 </th:block>
 <code th:fragment="sousTitreCode">&lt;div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Catalogue des pièces', sousTitre='Pièces que l’atelier est en mesure de fabriquer…', boutonLibelle='Nouvelle pièce', boutonUrl='/atelier/catalogue/nouveau', boutonIcone='plus')}"&gt;&lt;/div&gt;</code>
 
+<th:block th:fragment="deuxBoutons">
+    <div style="width: 100%">
+        <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Commandes', boutonSecondaireLibelle='Préparer la livraison', boutonSecondaireUrl='/atelier/commandes/preparation', boutonLibelle='Nouvelle commande', boutonUrl='/atelier/commandes/nouvelle', boutonIcone='plus')}"></div>
+    </div>
+</th:block>
+<code th:fragment="deuxBoutonsCode">&lt;div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Commandes', boutonSecondaireLibelle='Préparer la livraison', boutonSecondaireUrl='/atelier/commandes/preparation', boutonLibelle='Nouvelle commande', boutonUrl='/atelier/commandes/nouvelle', boutonIcone='plus')}"&gt;&lt;/div&gt;</code>
+
 </body>
 </html>

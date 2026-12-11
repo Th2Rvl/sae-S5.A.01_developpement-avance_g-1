@@ -14,6 +14,7 @@
                     (navigation, ex. « Voir la boucle sur la carte »)
     couleur, rayon: surcharge de la couleur principale et de l'arrondi
     desactive, type, id, classes : attributs HTML (desactive et type : <button> uniquement)
+    nomEnvoi, valeurEnvoi : name et value du <button> (ex. plusieurs boutons d'envoi dans un même formulaire)
   Usage : <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Nouveau client', icone='plus')}"></button>
           <a th:replace="~{component/utils/button/bouton :: bouton(libelle='Voir la boucle', variante='contour', url='/atelier/boucles')}"></a>
 -->
@@ -29,6 +30,8 @@
     <button th:if="${url == null}"
             th:type="${type} ?: 'button'"
             th:id="${id}"
+            th:name="${nomEnvoi}"
+            th:value="${valeurEnvoi}"
             th:disabled="${desactive}"
             th:class="${classeBouton}"
             th:style="${styleBouton}">

@@ -23,6 +23,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.tgv.tgv_workfloor.controller.vue.ClientController;
@@ -31,12 +32,14 @@ import com.tgv.tgv_workfloor.dto.ClientFormulaire;
 import com.tgv.tgv_workfloor.dto.ListeClientsVue;
 import com.tgv.tgv_workfloor.exception.ClientIntrouvableException;
 import com.tgv.tgv_workfloor.exception.ClientNonSupprimableException;
+import com.tgv.tgv_workfloor.config.JwtConfig;
 import com.tgv.tgv_workfloor.security.SecurityConfig;
 import com.tgv.tgv_workfloor.service.ClientService;
 import com.tgv.tgv_workfloor.service.UtilisateurDetailsService;
 
 @WebMvcTest(ClientController.class)
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, JwtConfig.class})
+@ActiveProfiles("test")   // tgv.jwt.secret pour JwtConfig (décodeur exigé par la chaîne /api/**)
 @WithMockUser
 class ClientControllerTest {
 

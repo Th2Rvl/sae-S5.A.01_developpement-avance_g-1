@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du compteur de colis du camion (feature/commandes/capaciteCamion.html).
+  Les données sont des maps qui imitent les records de PreparationLivraisonVue (mêmes noms de champs).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="partiel">
+    <div  th:with="rien=${null}">
+        <div th:replace="~{feature/commandes/capaciteCamion :: capaciteCamion(5, 8)}"></div>
+    </div>
+</th:block>
+<code th:fragment="partielCode">&lt;div th:replace="~{feature/commandes/capaciteCamion :: capaciteCamion(${preparation.nombreColis}, ${preparation.colisMax})}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="plein">
+    <div  th:with="rien=${null}">
+        <div th:replace="~{feature/commandes/capaciteCamion :: capaciteCamion(8, 8)}"></div>
+    </div>
+</th:block>
+<code th:fragment="pleinCode">&lt;div th:replace="~{feature/commandes/capaciteCamion :: capaciteCamion(8, 8)}"&gt;&lt;/div&gt;</code>
+
+<th:block th:fragment="depasse">
+    <div  th:with="rien=${null}">
+        <div th:replace="~{feature/commandes/capaciteCamion :: capaciteCamion(9, 8)}"></div>
+    </div>
+</th:block>
+<code th:fragment="depasseCode">&lt;div th:replace="~{feature/commandes/capaciteCamion :: capaciteCamion(9, 8)}"&gt;&lt;/div&gt;</code>
+
+</body>
+</html>
