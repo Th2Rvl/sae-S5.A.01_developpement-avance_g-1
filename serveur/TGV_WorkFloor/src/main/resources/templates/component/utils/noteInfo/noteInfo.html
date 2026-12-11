@@ -3,10 +3,12 @@
 <body>
 <!--
   Note d'information sous un contenu (maquette A10 : règles du catalogue), avec l'icône « i ».
-  Paramètre nommé : texteNote
+  Paramètres nommés :
+    texteNote : texte de la note (obligatoire)
+    varianteNote : null (texte discret) | 'bandeau' (encadré bleu, en haut de page, maquette A11)
   Usage : <p th:replace="~{component/utils/noteInfo/noteInfo :: noteInfo(texteNote='Poids maximum d’une pièce : 50 kg.')}"></p>
 -->
-<p th:fragment="noteInfo" class="note-info">
+<p th:fragment="noteInfo" th:class="${varianteNote} == 'bandeau' ? 'note-info note-info--bandeau' : 'note-info'">
     <svg th:replace="~{component/utils/icon/icon :: icon('info')}"></svg>
     <span th:text="${texteNote}">Information.</span>
 </p>

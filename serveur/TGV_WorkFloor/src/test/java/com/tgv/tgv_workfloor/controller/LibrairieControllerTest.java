@@ -5,6 +5,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.tgv.tgv_workfloor.config.JwtConfig;
 import com.tgv.tgv_workfloor.security.SecurityConfig;
 import com.tgv.tgv_workfloor.service.BoucleService;
 import com.tgv.tgv_workfloor.service.CatalogueService;
@@ -17,6 +18,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 /**
@@ -24,7 +26,8 @@ import org.springframework.test.web.servlet.MockMvc;
  * features présentées. Une erreur dans un composant ou une story fait échouer ce test.
  */
 @WebMvcTest(LibrairieController.class)
-@Import({SecurityConfig.class, CatalogueService.class, SuiviPieceService.class, CommandeService.class})
+@Import({SecurityConfig.class, JwtConfig.class, CatalogueService.class, SuiviPieceService.class, CommandeService.class})
+@ActiveProfiles("test")   // tgv.jwt.secret pour JwtConfig (décodeur exigé par la chaîne /api/**)
 @WithMockUser
 class LibrairieControllerTest {
 

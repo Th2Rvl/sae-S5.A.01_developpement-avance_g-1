@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Ligne d'une commande prête à livrer (carte « Commandes prêtes à livrer », A11) :
+  case « retenir », référence, client, nombre de pièces, poids, date de la pièce la plus ancienne en stock
+  (avec un badge quand elle attend depuis plus d'une semaine).
+  Paramètre commande : PreparationLivraisonVue.CommandePrete
+-->
+<tr th:fragment="ligneCommandePrete(commande)" th:classappend="${commande.retenue} ? 'ligne-commande-prete--retenue'">
+    <td>
+        <label th:replace="~{component/utils/checkbox/checkbox :: checkbox(id=|commande-${commande.id}|, name='commandes', valeur=${commande.id}, coche=${commande.retenue}, label=|Retenir ${commande.reference}|, libelleMasque=true)}"></label>
+    </td>
+    <td>
+        <a th:replace="~{component/utils/reference/reference :: reference(texte=${commande.reference}, url=${commande.url}, classes=null)}"></a>
+    </td>
+    <td class="tableau__principal" th:text="${commande.client}">Scierie Marty</td>
+    <td class="tableau__nombre" th:text="${commande.pieces}">3</td>
+    <td class="tableau__nombre" th:text="${commande.poids}">82 kg</td>
+    <td>
+        <span class="ligne-commande-prete__stock">
+            <span class="tableau__secondaire" th:text="${commande.enStockDepuis}">10/09</span>
+            <th:block th:if="${commande.anciennete != null}">
+                <span th:replace="~{component/utils/badge/badge :: badge(libelle=${commande.anciennete}, ton='attention', classes=null, icone=null)}"></span>
+            </th:block>
+        </span>
+    </td>
+</tr>
+</body>
+</html>

@@ -106,3 +106,367 @@
     clip-path: inset(50%);
     white-space: nowrap;
 }
+
+/* =====================================================================
+   Préparation de la livraison du jeudi (preparation.html, maquette A11)
+   La page ne défile pas : les deux cartes prennent la hauteur restante
+   et leurs listes défilent à l'intérieur.
+   ===================================================================== */
+/* Zone du message flash, remplacée sans rechargement : sans message, elle ne prend pas de place */
+.preparation__message:not(:has(*)) {
+    display: none;
+}
+
+/* Envoi en cours (js/feature/preparation.js) */
+.preparation__corps[aria-busy="true"] {
+    cursor: progress;
+}
+
+.preparation__corps {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(440px, 520px) 1fr;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.preparation__corps > .carte {
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+    min-height: 0;
+}
+
+/* ---------- Carte « Commandes prêtes à livrer » (commandesPretes.html, ligneCommandePrete.html) ---------- */
+.commandes-pretes__defilement {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.commandes-pretes .tableau th,
+.commandes-pretes .tableau td {
+    padding: 0 10px;
+}
+
+.commandes-pretes .tableau th:first-child,
+.commandes-pretes .tableau td:first-child {
+    width: 18px;
+    padding-left: 20px;
+}
+
+.commandes-pretes .tableau th:last-child,
+.commandes-pretes .tableau td:last-child {
+    padding-right: 20px;
+}
+
+.commandes-pretes .tableau thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.ligne-commande-prete--retenue td {
+    background: #F5F8FC;
+}
+
+.ligne-commande-prete__stock {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.commandes-pretes__pied {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 20px 18px;
+    border-top: 1px solid var(--separateur, #DCE1E8);
+}
+
+.commandes-pretes__actualiser {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Mise à jour automatique (js/feature/preparation.js) : le bouton n'est plus utile */
+.preparation--dynamique .commandes-pretes__actualiser {
+    display: none;
+}
+
+.commandes-pretes__pied p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* ---------- Carte « Colis du camion » (colisCamion.html) ---------- */
+/* Zone qui défile : liste des colis puis pièces à emballer (l'en-tête et la validation restent fixes) */
+.colis-camion__defilement {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.colis-camion__liste {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 8px 20px 16px;
+    list-style: none;
+}
+
+.colis-camion__vide {
+    padding: 16px 0;
+    font-size: 14px;
+    color: var(--texte-secondaire, #56606B);
+    text-align: center;
+}
+
+.colis-camion__a-emballer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px 20px 16px;
+    border-top: 1px solid var(--separateur, #DCE1E8);
+    background: #FAFBFC;
+}
+
+.colis-camion__sous-titre {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.colis-camion__pieces {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.colis-camion__validation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 20px 20px;
+    border-top: 1px solid var(--separateur, #DCE1E8);
+}
+
+.colis-camion__erreurs {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--erreur, #B3261E);
+}
+
+.colis-camion__erreurs p,
+.colis-camion__erreurs ul {
+    margin: 0;
+}
+
+.colis-camion__erreurs ul {
+    padding-left: 18px;
+}
+
+.colis-camion__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.colis-camion__resume {
+    margin: 0;
+    font-size: 14px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+/* ---------- Compteur de colis (capaciteCamion.html) ---------- */
+.capacite-camion {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 10px;
+    margin-top: 4px;
+}
+
+.capacite-camion__cases {
+    display: flex;
+    gap: 3px;
+}
+
+.capacite-camion__case {
+    width: 14px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--separateur, #DCE1E8);
+}
+
+.capacite-camion__case--pleine {
+    background: var(--tgv-bleu, #1E3A5F);
+}
+
+.capacite-camion__texte {
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.capacite-camion__texte--depasse {
+    color: var(--erreur, #B3261E);
+}
+
+/* ---------- Un colis (colisPreparation.html) ---------- */
+.colis-preparation {
+    display: grid;
+    grid-template-columns: 140px 1fr 116px;
+    gap: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--separateur, #DCE1E8);
+    border-radius: 8px;
+    background: var(--surface, #FFFFFF);
+}
+
+.colis-preparation--depasse {
+    border-color: var(--erreur, #B3261E);
+    background: #FDF0EF;
+}
+
+.colis-preparation__nom {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.colis-preparation__commande {
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--texte-secondaire, #56606B);
+}
+
+.colis-preparation__pieces {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+}
+
+.colis-preparation__pieces li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.colis-preparation__pieces .reference {
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+/* La désignation passe à la ligne si besoin ; référence, poids et « Retirer » gardent leur largeur */
+.colis-preparation__designation {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.colis-preparation__poids-piece,
+.colis-preparation__retirer {
+    flex-shrink: 0;
+}
+
+.colis-preparation__poids-piece {
+    color: var(--texte-secondaire, #56606B);
+    white-space: nowrap;
+}
+
+.colis-preparation__retirer {
+    white-space: nowrap;
+}
+
+/* « Retirer » (une pièce) et « Retirer le colis » : boutons texte discrets */
+.colis-preparation__retirer,
+.colis-preparation__retirer-colis {
+    height: auto;
+    padding: 0;
+    font-size: 13px;
+}
+
+.colis-preparation__retirer-colis {
+    margin-top: 6px;
+    color: var(--erreur, #B3261E);
+}
+
+.colis-preparation__poids {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.colis-preparation__valeur {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.colis-preparation--depasse .colis-preparation__valeur,
+.colis-preparation__alerte {
+    color: var(--erreur, #B3261E);
+}
+
+.colis-preparation__alerte {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ---------- Pièce à emballer (pieceAEmballer.html) ---------- */
+.piece-a-emballer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.piece-a-emballer__piece {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    font-size: 14px;
+}
+
+.piece-a-emballer__detail {
+    font-size: 13px;
+    color: var(--texte-secondaire, #56606B);
+    white-space: nowrap;
+}
+
+.piece-a-emballer__choix {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.piece-a-emballer__select {
+    width: 150px;
+}
+
+@media (max-width: 1100px) {
+    .preparation__corps {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories d’un colis en préparation (feature/commandes/colisPreparation.html).
+  Les données sont des maps qui imitent les records de PreparationLivraisonVue (mêmes noms de champs).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="conforme">
+    <div style="width: 544px" th:with="unColis=${ {id:1, numero:1, commande:'CMD-0181', client:'Scierie Marty', pieces:{ {id:2031, reference:'P-2031', designation:'Platine acier 600 × 400', poids:'28 kg'}, {id:2032, reference:'P-2032', designation:'Lot de visserie M16', poids:'6 kg'} }, poids:34, depasse:false} }">
+        <article th:replace="~{feature/commandes/colisPreparation :: colisPreparation(${unColis}, 50)}"></article>
+    </div>
+</th:block>
+<code th:fragment="conformeCode">&lt;!-- unColis : PreparationLivraisonVue.Colis --&gt;
+&lt;article th:replace="~{feature/commandes/colisPreparation :: colisPreparation(${unColis}, ${preparation.poidsMaxColis})}"&gt;&lt;/article&gt;</code>
+
+<th:block th:fragment="depasse">
+    <div style="width: 544px" th:with="unColis=${ {id:5, numero:5, commande:'CMD-0189', client:'Hydro Aveyron', pieces:{ {id:2057, reference:'P-2057', designation:'Garde-corps 2,5 m', poids:'42 kg'}, {id:2059, reference:'P-2059', designation:'Platine de fixation', poids:'18 kg'} }, poids:60, depasse:true} }">
+        <article th:replace="~{feature/commandes/colisPreparation :: colisPreparation(${unColis}, 50)}"></article>
+    </div>
+</th:block>
+<code th:fragment="depasseCode">&lt;!-- unColis : PreparationLivraisonVue.Colis --&gt;
+&lt;article th:replace="~{feature/commandes/colisPreparation :: colisPreparation(${unColis}, ${preparation.poidsMaxColis})}"&gt;&lt;/article&gt;</code>
+
+</body>
+</html>

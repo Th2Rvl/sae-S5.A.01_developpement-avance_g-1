@@ -11,5 +11,12 @@
 </th:block>
 <code th:fragment="simpleCode">&lt;p th:replace="~{component/utils/noteInfo/noteInfo :: noteInfo(texteNote='Poids maximum d’une pièce : 50 kg.')}"&gt;&lt;/p&gt;</code>
 
+<th:block th:fragment="bandeau">
+    <div style="width: 100%">
+        <p th:replace="~{component/utils/noteInfo/noteInfo :: noteInfo(texteNote='À valider au plus tard mercredi en fin d’après-midi.', varianteNote='bandeau')}"></p>
+    </div>
+</th:block>
+<code th:fragment="bandeauCode">&lt;p th:replace="~{component/utils/noteInfo/noteInfo :: noteInfo(texteNote='À valider au plus tard mercredi en fin d’après-midi.', varianteNote='bandeau')}"&gt;&lt;/p&gt;</code>
+
 </body>
 </html>

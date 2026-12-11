@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories d’une pièce à emballer (feature/commandes/pieceAEmballer.html).
+  Les données sont des maps qui imitent les records de PreparationLivraisonVue (mêmes noms de champs).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="simple">
+    <div style="width: 544px" th:with="piece=${ {id:2058, reference:'P-2058', designation:'Grille de protection 1 × 2 m', poids:'31 kg', commande:'CMD-0189', options:{ {valeur:'4', libelle:'Colis 4'}, {valeur:'5', libelle:'Colis 5'}, {valeur:'nouveau', libelle:'Nouveau colis'} }, colisPropose:'nouveau'} }">
+        <ul class="colis-camion__pieces"><li th:replace="~{feature/commandes/pieceAEmballer :: pieceAEmballer(${piece})}"></li></ul>
+    </div>
+</th:block>
+<code th:fragment="simpleCode">&lt;!-- piece : PreparationLivraisonVue.PieceAEmballer --&gt;
+&lt;li th:replace="~{feature/commandes/pieceAEmballer :: pieceAEmballer(${piece})}"&gt;&lt;/li&gt;</code>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories du composant case à cocher (component/utils/checkbox/checkbox.html).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="libelle">
+    <label th:replace="~{component/utils/checkbox/checkbox :: checkbox(id='story-rester-connecte', name='remember-me', label='Rester connecté sur ce poste')}"></label>
+</th:block>
+<code th:fragment="libelleCode">&lt;label th:replace="~{component/utils/checkbox/checkbox :: checkbox(id='resterConnecte', name='remember-me', label='Rester connecté sur ce poste')}"&gt;&lt;/label&gt;</code>
+
+<th:block th:fragment="cochee">
+    <label th:replace="~{component/utils/checkbox/checkbox :: checkbox(id='story-commande-181', name='commandes', valeur=181, coche=true, label='Retenir CMD-0181')}"></label>
+</th:block>
+<code th:fragment="cocheeCode">&lt;label th:replace="~{component/utils/checkbox/checkbox :: checkbox(id='commande-181', name='commandes', valeur=181, coche=true, label='Retenir CMD-0181')}"&gt;&lt;/label&gt;</code>
+
+<th:block th:fragment="libelleMasque">
+    <label th:replace="~{component/utils/checkbox/checkbox :: checkbox(id='story-commande-192', name='commandes', valeur=192, label='Retenir CMD-0192', libelleMasque=true)}"></label>
+</th:block>
+<code th:fragment="libelleMasqueCode">&lt;!-- case seule (ex. ligne de tableau) : le libellé reste lu par les lecteurs d'écran --&gt;
+&lt;label th:replace="~{component/utils/checkbox/checkbox :: checkbox(id='commande-192', name='commandes', valeur=192, label='Retenir CMD-0192', libelleMasque=true)}"&gt;&lt;/label&gt;</code>
+
+</body>
+</html>

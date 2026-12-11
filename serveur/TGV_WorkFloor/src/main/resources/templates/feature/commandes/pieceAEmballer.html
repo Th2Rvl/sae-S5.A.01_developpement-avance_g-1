@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Pièce d'une commande retenue qui n'est encore dans aucun colis (A11) : choix du colis
+  (un colis de la même commande ou un nouveau colis ; le colis proposé est celui où la pièce tient sous
+  le poids maximum) et bouton « Emballer » (action=emballer-<id>).
+  Paramètre piece : PreparationLivraisonVue.PieceAEmballer
+-->
+<li th:fragment="pieceAEmballer(piece)" class="piece-a-emballer">
+    <span class="piece-a-emballer__piece">
+        <span th:replace="~{component/utils/reference/reference :: reference(texte=${piece.reference}, url=null, classes=null)}"></span>
+        <span th:text="${piece.designation}">Grille de protection 1 × 2 m</span>
+        <span class="piece-a-emballer__detail" th:text="|${piece.poids} · ${piece.commande}|">31 kg · CMD-0189</span>
+    </span>
+    <span class="piece-a-emballer__choix">
+        <label class="visuellement-cache" th:for="|colis-piece-${piece.id}|" th:text="|Colis de la pièce ${piece.reference}|">Colis de la pièce</label>
+        <div th:replace="~{component/utils/select/select :: select(id=|colis-piece-${piece.id}|, nom=|colisPiece${piece.id}|, options=${piece.options}, valeur=${piece.colisPropose}, taille='compact', libelle=null, classes='piece-a-emballer__select', champ=null, vide=null, erreur=null, aide=null)}"></div>
+        <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Emballer', variante='contour', taille='petit', type='submit', nomEnvoi='action', valeurEnvoi=|emballer-${piece.id}|, desactive=null)}"></button>
+    </span>
+</li>
+</body>
+</html>

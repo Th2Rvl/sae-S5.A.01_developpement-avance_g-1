@@ -64,7 +64,8 @@ public class ClientService {
         List<ListeClientsVue.Ligne> lignes = resultat.getContent().stream()
                 .map(c -> ligne(c, commandes.getOrDefault(c.getId(), 0L)))
                 .toList();
-        return new ListeClientsVue(lignes, resultat.getTotalElements(), resultat.getNumber() + 1,
+        int pageAffichee = resultat.getTotalPages() == 0 ? 1 : resultat.getNumber() + 1;   // aucun client : page 1 sur 1
+        return new ListeClientsVue(lignes, resultat.getTotalElements(), pageAffichee,
                 Math.max(1, resultat.getTotalPages()), filtre.isEmpty() ? null : filtre);
     }
 

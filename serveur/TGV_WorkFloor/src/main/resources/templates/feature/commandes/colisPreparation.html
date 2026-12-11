@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Colis en cours de préparation (A11) : numéro, commande et client, pièces emballées,
+  poids sur le maximum avec une jauge (rouge et message si le colis est trop lourd).
+  Chaque pièce a un bouton « Retirer » (action=retirer-<id>) qui la remet dans les pièces à emballer ;
+  « Retirer le colis » (action=retirer-colis-<id>) défait le colis entier, sans décocher la commande.
+  Paramètres : unColis (PreparationLivraisonVue.Colis), poidsMax (poids maximum d'un colis, en kg)
+-->
+<article th:fragment="colisPreparation(unColis, poidsMax)"
+         th:class="${unColis.depasse} ? 'colis-preparation colis-preparation--depasse' : 'colis-preparation'">
+    <div class="colis-preparation__titre">
+        <h4 class="colis-preparation__nom" th:text="|Colis ${unColis.numero}|">Colis 1</h4>
+        <p class="colis-preparation__commande" th:text="|${unColis.commande} · ${unColis.client}|">CMD-0181 · Scierie Marty</p>
+        <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Retirer le colis', variante='texte', taille='petit', type='submit', nomEnvoi='action', valeurEnvoi=|retirer-colis-${unColis.id}|, classes='colis-preparation__retirer-colis', desactive=null)}"></button>
+    </div>
+    <ul class="colis-preparation__pieces">
+        <li th:each="piece : ${unColis.pieces}">
+            <span th:replace="~{component/utils/reference/reference :: reference(texte=${piece.reference}, url=null, classes=null)}"></span>
+            <span class="colis-preparation__designation" th:text="${piece.designation}">Platine acier 600 × 400</span>
+            <span class="colis-preparation__poids-piece" th:text="${piece.poids}">28 kg</span>
+            <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Retirer', variante='texte', taille='petit', type='submit', nomEnvoi='action', valeurEnvoi=|retirer-${piece.id}|, classes='colis-preparation__retirer', desactive=null)}"></button>
+        </li>
+    </ul>
+    <div class="colis-preparation__poids">
+        <span class="colis-preparation__valeur" th:text="|${unColis.poids} / ${poidsMax} kg|">34 / 50 kg</span>
+        <span th:replace="~{component/utils/jauge/jauge :: jauge(valeur=${unColis.poids}, max=${poidsMax}, libelle=|Poids du colis ${unColis.numero}|, tonJauge=${unColis.depasse ? 'danger' : null}, classes=null)}"></span>
+        <span th:if="${unColis.depasse}" class="colis-preparation__alerte" th:text="|Dépasse ${poidsMax} kg|">Dépasse 50 kg</span>
+    </div>
+</article>
+</body>
+</html>
