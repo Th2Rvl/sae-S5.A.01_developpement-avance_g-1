@@ -37,6 +37,26 @@ public class PieceCatalogue {
     protected PieceCatalogue() {
     }
 
+    /** Nouvelle pièce, proposée dans la saisie des commandes. */
+    public PieceCatalogue(String reference, String designation, BigDecimal poids) {
+        this.reference = reference;
+        this.designation = designation;
+        this.poids = poids;
+        this.actif = true;
+    }
+
+    /** Met à jour la référence, la désignation et le poids de la pièce. */
+    public void modifier(String reference, String designation, BigDecimal poids) {
+        this.reference = reference;
+        this.designation = designation;
+        this.poids = poids;
+    }
+
+    /** Retire la pièce du catalogue sans la supprimer : les commandes passées gardent leur historique. */
+    public void desactiver() {
+        this.actif = false;
+    }
+
     public Integer getId() {
         return id;
     }

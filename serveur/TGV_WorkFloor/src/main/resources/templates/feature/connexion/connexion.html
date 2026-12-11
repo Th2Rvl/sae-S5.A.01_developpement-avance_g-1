@@ -35,7 +35,7 @@
             <form class="connexion__formulaire" th:action="@{/connexion}" method="post">
                 <div th:replace="~{component/utils/input/textInput :: textInput('identifiant', 'username', 'Identifiant', 'text', 'ex. j.fabre', 'username')}"></div>
                 <div th:replace="~{component/utils/input/passwordInput :: passwordInput('motDePasse', 'password', 'Mot de passe', 'current-password')}"></div>
-                <label th:replace="~{component/utils/checkbox/checkbox :: checkbox('resterConnecte', 'remember-me', 'Rester connecté sur ce poste')}"></label>
+                <label th:replace="~{component/utils/checkbox/checkbox :: checkbox(id='resterConnecte', name='remember-me', label='Rester connecté sur ce poste')}"></label>
                 <button th:replace="~{component/utils/button/primaryButton :: primaryButton('Se connecter', 'submit')}"></button>
             </form>
 

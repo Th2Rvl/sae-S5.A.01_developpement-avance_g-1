@@ -70,6 +70,11 @@
                      {id:'itineraire', nom:'Itinéraire sur fond OpenStreetMap'},
                      {id:'sansCarte', nom:'Sans JavaScript (liste des points)'}
                  }},
+                 {id:'checkbox', nom:'Case à cocher', variantes:{
+                     {id:'libelle', nom:'Avec libellé'},
+                     {id:'cochee', nom:'Cochée, avec valeur'},
+                     {id:'libelleMasque', nom:'Libellé masqué'}
+                 }},
                  {id:'champ', nom:'Champ', variantes:{
                      {id:'simple', nom:'Libellé et placeholder'},
                      {id:'types', nom:'Types tel, email, number'},
@@ -93,14 +98,16 @@
                  {id:'entetePage', nom:'En-tête de page', variantes:{
                      {id:'bouton', nom:'Titre et bouton'},
                      {id:'titreSeul', nom:'Titre seul'},
-                     {id:'sousTitre', nom:'Avec sous-titre'}
+                     {id:'sousTitre', nom:'Avec sous-titre'},
+                     {id:'deuxBoutons', nom:'Deux boutons'}
                  }},
                  {id:'formulaire', nom:'Formulaire', variantes:{
                      {id:'miseEnPage', nom:'Mise en page, erreurs et actions'}
                  }},
                  {id:'jauge', nom:'Jauge', variantes:{
                      {id:'valeurs', nom:'Valeurs'},
-                     {id:'pleineLargeur', nom:'Pleine largeur'}
+                     {id:'pleineLargeur', nom:'Pleine largeur'},
+                     {id:'danger', nom:'Ton danger (au-delà du maximum)'}
                  }},
                  {id:'label', nom:'Label', variantes:{
                      {id:'simple', nom:'Libellé de champ'},
@@ -118,7 +125,8 @@
                      {id:'declencheur', nom:'Ouverte par un bouton'}
                  }},
                  {id:'noteInfo', nom:'Note d’information', variantes:{
-                     {id:'simple', nom:'Simple'}
+                     {id:'simple', nom:'Simple'},
+                     {id:'bandeau', nom:'Bandeau'}
                  }},
                  {id:'ongletsFiltre', nom:'Onglets de filtre', variantes:{
                      {id:'simple', nom:'Avec nombres'},
@@ -249,6 +257,28 @@
                      {id:'creation', nom:'Nouvelle commande'},
                      {id:'suppression', nom:'Confirmation de suppression (US04)'}
                  }},
+                 {id:'preparation', nom:'Feature complète : préparation de la livraison', variantes:{
+                     {id:'erreurs', nom:'Règles non respectées (A11)'},
+                     {id:'validable', nom:'Prête à valider'}
+                 }},
+                 {id:'capaciteCamion', nom:'Capacité du camion', variantes:{
+                     {id:'partiel', nom:'5 colis sur 8'},
+                     {id:'plein', nom:'Camion plein'},
+                     {id:'depasse', nom:'Trop de colis'}
+                 }},
+                 {id:'colisCamion', nom:'Colis du camion', variantes:{
+                     {id:'erreurs', nom:'Avec erreurs'},
+                     {id:'validable', nom:'Prête à valider'},
+                     {id:'vide', nom:'Aucun colis'}
+                 }},
+                 {id:'colisPreparation', nom:'Colis en préparation', variantes:{
+                     {id:'conforme', nom:'Conforme'},
+                     {id:'depasse', nom:'Trop lourd'}
+                 }},
+                 {id:'commandesPretes', nom:'Commandes prêtes à livrer', variantes:{
+                     {id:'avecCommandes', nom:'Avec commandes'},
+                     {id:'vide', nom:'Aucune commande prête'}
+                 }},
                  {id:'filtresCommandes', nom:'Filtres des commandes', variantes:{
                      {id:'vide', nom:'Vides'},
                      {id:'remplis', nom:'Remplis'}
@@ -257,9 +287,16 @@
                      {id:'modification', nom:'Modification'},
                      {id:'creation', nom:'Création'}
                  }},
+                 {id:'ligneCommandePrete', nom:'Ligne de commande prête', variantes:{
+                     {id:'retenueAncienne', nom:'Retenue, en stock depuis 4 semaines'},
+                     {id:'nonRetenue', nom:'Non retenue'}
+                 }},
                  {id:'lignePiece', nom:'Ligne de pièce', variantes:{
                      {id:'avecColis', nom:'Avec colis'},
                      {id:'sansColis', nom:'Sans colis'}
+                 }},
+                 {id:'pieceAEmballer', nom:'Pièce à emballer', variantes:{
+                     {id:'simple', nom:'Avec choix du colis'}
                  }},
                  {id:'piecesCommande', nom:'Pièces de la commande', variantes:{
                      {id:'avecPieces', nom:'Avec pièces'},

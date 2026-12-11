@@ -1,20 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     tools:context=".TourneeActivity">
 
-    <com.google.android.material.tabs.TabLayout
-        android:id="@+id/tab_layout"
+    <!-- Contenu principal -->
+    <LinearLayout
+        android:id="@+id/main"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/activity_main_viewpager"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+        <!-- AppBar + Menu de la tournée -->
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@color/bleu_nuit"
+            app:title="@string/title_tournee_jour"
+            app:subtitle="@string/date_tournee"
+            app:titleTextColor="@android:color/white"
+            app:subtitleTextColor="#B0BEC5"
+            app:navigationIcon="@drawable/ic_menu"
+            app:navigationIconTint="@android:color/white"
+            app:menu="@menu/menu_tournee_top" />
 
-</LinearLayout>
+        <!-- Navigation par Onglets stylisée -->
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/tab_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/bleu_nuit"
+            app:tabTextColor="#B0BEC5"
+            app:tabSelectedTextColor="@android:color/white"
+            app:tabIndicatorColor="@color/orange_tu"
+            app:tabIndicatorHeight="3dp" />
+
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/activity_main_viewpager"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+    </LinearLayout>
+
+    <!-- Menu latéral (Drawer) -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/nav_view"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        app:headerLayout="@layout/nav_header"
+        app:menu="@menu/nav_menu"
+        app:itemShapeAppearanceOverlay="@style/ShapeAppearanceOverlay.NavigationView.Item" />
+
+</androidx.drawerlayout.widget.DrawerLayout>

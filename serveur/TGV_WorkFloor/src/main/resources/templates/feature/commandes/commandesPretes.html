@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Carte « Commandes prêtes à livrer » de la préparation (A11) : l'opérateur coche les commandes à livrer jeudi.
+  Les commandes sont triées par ancienneté en stock (pièces fabriquées depuis le plus longtemps d'abord).
+  « Mettre à jour les colis » renvoie le formulaire (action=actualiser) pour recomposer les colis ;
+  il est masqué quand JavaScript met à jour les colis dès qu'une case change.
+  Paramètre preparation : PreparationLivraisonVue
+-->
+<section th:fragment="commandesPretes(preparation)" class="carte commandes-pretes">
+    <header th:replace="~{component/utils/carte/carteEntete :: carteEntete(
+                titre='Commandes prêtes à livrer',
+                sousTitre='Triées par ancienneté en stock : priorité aux pièces fabriquées depuis le plus longtemps.',
+                badgeLibelle=|${preparation.retenues} retenue${preparation.retenues > 1 ? 's' : ''} sur ${#lists.size(preparation.commandes)}|,
+                badgeTon='neutre', lienLibelle=null)}"></header>
+
+    <div class="commandes-pretes__defilement">
+        <table class="tableau">
+            <thead>
+                <tr>
+                    <th scope="col"><span class="visuellement-cache">Retenir</span></th>
+                    <th scope="col">N°</th>
+                    <th scope="col">Client</th>
+                    <th scope="col" class="tableau__nombre">Pièces</th>
+                    <th scope="col" class="tableau__nombre">Poids</th>
+                    <th scope="col">En stock depuis</th>
+                </tr>
+            </thead>
+            <tbody>
+                <th:block th:each="commande : ${preparation.commandes}">
+                    <tr th:replace="~{feature/commandes/ligneCommandePrete :: ligneCommandePrete(${commande})}"></tr>
+                </th:block>
+                <tr th:if="${#lists.isEmpty(preparation.commandes)}">
+                    <td colspan="6" class="tableau__vide">Aucune commande n’est prête à être livrée.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="commandes-pretes__pied">
+        <p>Les commandes non retenues restent « prêtes à être livrées » pour les semaines suivantes.</p>
+        <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Mettre à jour les colis', variante='contour', taille='petit', type='submit', nomEnvoi='action', valeurEnvoi='actualiser', classes='commandes-pretes__actualiser')}"></button>
+    </footer>
+</section>
+</body>
+</html>

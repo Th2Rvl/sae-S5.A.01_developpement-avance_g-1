@@ -29,8 +29,8 @@ import org.springframework.test.web.servlet.MockMvc;
 
 /** Page Suivi de l'état des pièces (maquette A7) : onglets, pagination et changement d'état. */
 @WebMvcTest(SuiviPieceController.class)
-@Import({SecurityConfig.class, JwtConfig.class, SuiviPieceService.class})
-@ActiveProfiles("test")                             // fournit tgv.jwt.secret (application-test.yaml)
+@Import({SecurityConfig.class, JwtConfig.class, SuiviPieceService.class, CommandeService.class})
+@ActiveProfiles("test")   // tgv.jwt.secret pour JwtConfig (décodeur exigé par la chaîne /api/**)
 @WithMockUser
 class SuiviPieceControllerTest {
 

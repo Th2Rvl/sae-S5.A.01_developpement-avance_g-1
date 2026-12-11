@@ -12,3 +12,20 @@
 .note-info .icon {
     margin-top: 1px;
 }
+
+/* Variante bandeau : encadré bleu en haut de page (maquette A11) */
+.note-info--bandeau {
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #E3EDF9;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--tgv-bleu, #1E3A5F);
+}
+
+.note-info--bandeau .icon {
+    margin-top: 0;
+    color: #1E5AA8;
+}

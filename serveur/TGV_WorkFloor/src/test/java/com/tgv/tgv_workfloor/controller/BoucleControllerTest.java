@@ -16,6 +16,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.tgv.tgv_workfloor.controller.vue.BoucleController;
@@ -27,8 +28,8 @@ import com.tgv.tgv_workfloor.service.BoucleService;
 import com.tgv.tgv_workfloor.service.UtilisateurDetailsService;
 
 @WebMvcTest(BoucleController.class)
-@Import({SecurityConfig.class, JwtConfig.class})   // JwtConfig : décodeur JWT exigé par la chaîne /api/**
-@ActiveProfiles("test")                             // fournit tgv.jwt.secret (application-test.yaml)
+@Import({SecurityConfig.class, JwtConfig.class})
+@ActiveProfiles("test")   // tgv.jwt.secret pour JwtConfig (décodeur exigé par la chaîne /api/**)
 @WithMockUser
 class BoucleControllerTest {
 

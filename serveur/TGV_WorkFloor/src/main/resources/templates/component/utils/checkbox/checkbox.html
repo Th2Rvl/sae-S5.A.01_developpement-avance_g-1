@@ -3,16 +3,21 @@
 <body>
 <!--
   Atome : case à cocher avec son libellé (tout le libellé est cliquable).
-  Paramètres :
-    id    : identifiant HTML
-    name  : nom envoyé avec le formulaire (la valeur envoyée est "on" si cochée)
-    label : libellé affiché à droite de la case
+  Paramètres nommés :
+    id           : identifiant HTML (obligatoire)
+    name         : nom envoyé avec le formulaire
+    label        : libellé (obligatoire, lu par les lecteurs d'écran même s'il est masqué)
+    valeur       : valeur envoyée si la case est cochée ("on" par défaut)
+    coche        : true = case cochée à l'affichage
+    libelleMasque: true = libellé masqué à l'écran (case seule, ex. dans une ligne de tableau)
   Styles : /css/component/utils/checkbox.css
-  Usage : <label th:replace="~{component/utils/checkbox/checkbox :: checkbox('resterConnecte', 'remember-me', 'Rester connecté sur ce poste')}"></label>
+  Usage : <label th:replace="~{component/utils/checkbox/checkbox :: checkbox(id='resterConnecte', name='remember-me', label='Rester connecté sur ce poste')}"></label>
+          <label th:replace="~{component/utils/checkbox/checkbox :: checkbox(id='commande-181', name='commandes', valeur=181, coche=true, label='Retenir CMD-0181', libelleMasque=true)}"></label>
 -->
-<label th:fragment="checkbox(id, name, label)" class="checkbox" th:for="${id}">
-    <input class="checkbox__case" type="checkbox" th:id="${id}" th:name="${name}">
-    <span class="checkbox__label" th:text="${label}">Libellé</span>
+<label th:fragment="checkbox" class="checkbox" th:for="${id}">
+    <input class="checkbox__case" type="checkbox" th:id="${id}" th:name="${name}"
+           th:value="${valeur != null ? valeur : 'on'}" th:checked="${coche}">
+    <span class="checkbox__label" th:classappend="${libelleMasque} ? 'checkbox__label--masque'" th:text="${label}">Libellé</span>
 </label>
 </body>
 </html>

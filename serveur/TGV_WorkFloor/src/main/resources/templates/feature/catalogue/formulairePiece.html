@@ -17,8 +17,7 @@
         <div th:replace="~{component/utils/champ/champ :: champ(champ='designation', libelle='Désignation', placeholder='ex. Équerre renforcée 200 mm')}"></div>
     </div>
 
-    <div class="formulaire__ligne">
-        <div th:replace="~{component/utils/champ/champ :: champ(champ='matiere', libelle='Matière', facultatif=true, placeholder='ex. Acier S355')}"></div>
+    <div class="formulaire__ligne formulaire-piece__poids">
         <div th:replace="~{component/utils/champ/champ :: champ(champ='poids', libelle='Poids unitaire (kg)', type='number', min='0.01', max='50', step='0.01', modeSaisie='decimal', aide='50 kg maximum.')}"></div>
     </div>
 

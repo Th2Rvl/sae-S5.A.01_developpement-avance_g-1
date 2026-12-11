@@ -6,15 +6,25 @@ import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.flash;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
+import com.tgv.tgv_workfloor.config.HorlogeConfig;
+import com.tgv.tgv_workfloor.controller.vue.CommandeController;
+import com.tgv.tgv_workfloor.config.JwtConfig;
+import com.tgv.tgv_workfloor.security.SecurityConfig;
+import com.tgv.tgv_workfloor.service.CommandeService;
+import com.tgv.tgv_workfloor.service.PreparationEnCours;
+import com.tgv.tgv_workfloor.service.PreparationLivraisonService;
+import com.tgv.tgv_workfloor.service.UtilisateurDetailsService;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,8 +33,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.mock.web.MockHttpSession;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.tgv.tgv_workfloor.controller.vue.CommandeController;
@@ -48,6 +60,8 @@ import com.tgv.tgv_workfloor.service.UtilisateurDetailsService;
  * le service est simulé, ses règles sont testées par CommandeServiceTest.
  */
 @WebMvcTest(CommandeController.class)
+@Import({SecurityConfig.class, JwtConfig.class, CommandeService.class, PreparationLivraisonService.class, PreparationEnCours.class, HorlogeConfig.class})
+@ActiveProfiles("test")   // tgv.jwt.secret pour JwtConfig (décodeur exigé par la chaîne /api/**)
 @Import({SecurityConfig.class, JwtConfig.class})   // JwtConfig : décodeur JWT exigé par la chaîne /api/**
 @ActiveProfiles("test")                             // fournit tgv.jwt.secret (application-test.yaml)
 @WithMockUser
@@ -190,6 +204,62 @@ class CommandeControllerTest {
         mockMvc.perform(post("/atelier/commandes/191/suppression").with(csrf()))
                 .andExpect(redirectedUrl("/atelier/commandes"))
                 .andExpect(flash().attribute("message", "Commande CMD-0191 supprimée."));
+    }
+
+    @Test
+    void afficherListe_proposeLaPreparationDeLaLivraison() throws Exception {
+        mockMvc.perform(get("/atelier/commandes"))
+                .andExpect(content().string(containsString("/atelier/commandes/preparation")))
+                .andExpect(content().string(containsString("Préparer la livraison")));
+    }
+
+    @Test
+    void afficherPreparation_afficheCommandesColisEtReglesNonRespectees() throws Exception {
+        mockMvc.perform(get("/atelier/commandes/preparation"))
+                .andExpect(status().isOk())
+                .andExpect(view().name("app"))
+                .andExpect(model().attribute("feature", "feature/commandes/preparation"))
+                .andExpect(content().string(containsString("Commandes prêtes à livrer")))
+                .andExpect(content().string(containsString("CMD-0181")))
+                .andExpect(content().string(containsString("5 / 8 colis")))
+                .andExpect(content().string(containsString("60 / 50 kg")))
+                .andExpect(content().string(containsString("Le colis 5 pèse 60 kg (maximum 50 kg).")))
+                .andExpect(content().string(containsString("Pièces à emballer (1)")))
+                .andExpect(content().string(containsString("Valider la préparation")));
+    }
+
+    @Test
+    void traiterPreparation_emballer_redirigeEtGardeLaPreparationEnSession() throws Exception {
+        MockHttpSession session = new MockHttpSession();
+
+        mockMvc.perform(post("/atelier/commandes/preparation").session(session).with(csrf())
+                        .param("commandes", "181", "186", "189")
+                        .param("colisPiece2058", "nouveau")
+                        .param("action", "emballer-2058"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/atelier/commandes/preparation"));
+
+        mockMvc.perform(get("/atelier/commandes/preparation").session(session))
+                .andExpect(content().string(containsString("6 / 8 colis")))
+                .andExpect(content().string(not(containsString("Pièces à emballer"))));
+    }
+
+    @Test
+    void traiterPreparation_validerNonConforme_afficheLErreur() throws Exception {
+        mockMvc.perform(post("/atelier/commandes/preparation").with(csrf())
+                        .param("commandes", "181", "186", "189")
+                        .param("action", "valider"))
+                .andExpect(redirectedUrl("/atelier/commandes/preparation"))
+                .andExpect(flash().attribute("typeMessage", "erreur"));
+    }
+
+    @Test
+    void traiterPreparation_validerConforme_retourneALaListe() throws Exception {
+        mockMvc.perform(post("/atelier/commandes/preparation").with(csrf())
+                        .param("commandes", "181", "186")
+                        .param("action", "valider"))
+                .andExpect(redirectedUrl("/atelier/commandes"))
+                .andExpect(flash().attribute("typeMessage", "succes"));
     }
 
     @Test

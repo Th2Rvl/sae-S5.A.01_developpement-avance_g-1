@@ -27,8 +27,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
 }
 
@@ -37,7 +37,10 @@ dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
+    implementation(libs.osmdroid.android)
+    implementation(libs.volley)
     testImplementation(libs.junit)
+    testImplementation(libs.org.json)   // org.json d'Android n'est qu'un bouchon dans les tests JUnit locaux
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
 }

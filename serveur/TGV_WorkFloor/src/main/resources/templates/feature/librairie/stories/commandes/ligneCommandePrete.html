@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Stories d’une ligne de commande prête (feature/commandes/ligneCommandePrete.html).
+  Les données sont des maps qui imitent les records de PreparationLivraisonVue (mêmes noms de champs).
+  Pour chaque variante : un fragment d'aperçu <id> et un fragment de code <id>Code.
+-->
+
+<th:block th:fragment="retenueAncienne">
+    <div class="carte commandes-pretes" style="width: 520px" th:with="commande=${ {id:181, reference:'CMD-0181', url:'/atelier/commandes/181', client:'Scierie Marty', pieces:3, poids:'82 kg', enStockDepuis:'10/09', anciennete:'4 sem.', retenue:true} }">
+        <table class="tableau"><tbody><tr th:replace="~{feature/commandes/ligneCommandePrete :: ligneCommandePrete(${commande})}"></tr></tbody></table>
+    </div>
+</th:block>
+<code th:fragment="retenueAncienneCode">&lt;!-- commande : PreparationLivraisonVue.CommandePrete --&gt;
+&lt;tr th:replace="~{feature/commandes/ligneCommandePrete :: ligneCommandePrete(${commande})}"&gt;&lt;/tr&gt;</code>
+
+<th:block th:fragment="nonRetenue">
+    <div class="carte commandes-pretes" style="width: 520px" th:with="commande=${ {id:192, reference:'CMD-0192', url:'/atelier/commandes/192', client:'Métallerie Causse', pieces:2, poids:'66 kg', enStockDepuis:'29/09', anciennete:null, retenue:false} }">
+        <table class="tableau"><tbody><tr th:replace="~{feature/commandes/ligneCommandePrete :: ligneCommandePrete(${commande})}"></tr></tbody></table>
+    </div>
+</th:block>
+<code th:fragment="nonRetenueCode">&lt;!-- commande : PreparationLivraisonVue.CommandePrete --&gt;
+&lt;tr th:replace="~{feature/commandes/ligneCommandePrete :: ligneCommandePrete(${commande})}"&gt;&lt;/tr&gt;</code>
+
+</body>
+</html>
