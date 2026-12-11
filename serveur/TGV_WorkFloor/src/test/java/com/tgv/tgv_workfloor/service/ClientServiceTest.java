@@ -3,6 +3,7 @@ package com.tgv.tgv_workfloor.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.clearInvocations;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -166,6 +167,7 @@ class ClientServiceTest {
     @Test
     void enregistrer_modificationSansChangerLAdresse_gardeLaPosition() {
         int id = creerAvecPosition("Scierie Marty");
+        clearInvocations(geocodage);   // la création du client a déjà interrogé le géocodeur
 
         ClientFormulaire formulaire = service.formulaire(id);
         formulaire.setTelephone("05 65 00 00 01");

@@ -14,3 +14,8 @@
     border-radius: 3px;
     background: var(--tgv-bleu, #1E3A5F);
 }
+
+/* Ton danger : valeur au-delà du maximum (ex. colis de plus de 50 kg) */
+.jauge--danger .jauge__remplissage {
+    background: var(--erreur, #B3261E);
+}

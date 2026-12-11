@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Carte « Colis du camion » de la préparation (A11) : compteur de colis, liste des colis composés,
+  pièces restant à emballer, puis règles non respectées et bouton « Valider la préparation »
+  (désactivé tant qu'une règle est enfreinte).
+  Paramètre preparation : PreparationLivraisonVue
+-->
+<section th:fragment="colisCamion(preparation)" class="carte colis-camion">
+    <header class="carte-entete">
+        <div th:replace="~{component/utils/titre/titre :: titre(texte='Colis du camion', niveau=3,
+                 sousTitre=|Regroupez les pièces d’une même commande dans un ou plusieurs colis. Poids maximum d’un colis : ${preparation.poidsMaxColis} kg.|, classes=null)}"></div>
+        <div th:replace="~{feature/commandes/capaciteCamion :: capaciteCamion(${preparation.nombreColis}, ${preparation.colisMax})}"></div>
+    </header>
+
+    <!-- Colis et pièces à emballer défilent ensemble : l'en-tête et la validation restent visibles -->
+    <div class="colis-camion__defilement">
+    <ol class="colis-camion__liste">
+        <li th:each="unColis : ${preparation.colis}">
+            <article th:replace="~{feature/commandes/colisPreparation :: colisPreparation(${unColis}, ${preparation.poidsMaxColis})}"></article>
+        </li>
+        <li th:if="${#lists.isEmpty(preparation.colis)}" class="colis-camion__vide">
+            Aucun colis : retenez des commandes puis emballez leurs pièces.
+        </li>
+    </ol>
+
+    <section th:if="${!#lists.isEmpty(preparation.piecesAEmballer)}" class="colis-camion__a-emballer">
+        <h4 class="colis-camion__sous-titre" th:text="|Pièces à emballer (${#lists.size(preparation.piecesAEmballer)})|">Pièces à emballer (1)</h4>
+        <ul class="colis-camion__pieces">
+            <th:block th:each="piece : ${preparation.piecesAEmballer}">
+                <li th:replace="~{feature/commandes/pieceAEmballer :: pieceAEmballer(${piece})}"></li>
+            </th:block>
+        </ul>
+    </section>
+    </div>
+
+    <footer class="colis-camion__validation">
+        <div th:if="${!#lists.isEmpty(preparation.erreurs)}" class="colis-camion__erreurs" role="alert">
+            <p>Validation impossible :</p>
+            <ul>
+                <li th:each="erreur : ${preparation.erreurs}" th:text="${erreur}">Le colis 5 pèse 60 kg (maximum 50 kg).</li>
+            </ul>
+        </div>
+        <div class="colis-camion__actions">
+            <p class="colis-camion__resume" th:text="|${preparation.nombreColis} colis · ${preparation.poidsEmballe} emballés|">5 colis · 228 kg emballés</p>
+            <button th:replace="~{component/utils/button/bouton :: bouton(libelle='Valider la préparation', type='submit', nomEnvoi='action', valeurEnvoi='valider', desactive=${!preparation.validable}, variante=null, taille=null)}"></button>
+        </div>
+    </footer>
+</section>
+</body>
+</html>

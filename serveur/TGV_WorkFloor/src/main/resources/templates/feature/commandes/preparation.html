@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Feature Préparer la livraison du jeudi (GET /atelier/commandes/preparation, maquette A11),
+  insérée par app.html sous le header.
+  Données : ${preparation} (PreparationLivraisonVue), fournies par CommandeController.
+  L'opérateur retient les commandes prêtes et répartit leurs pièces en colis ; l'application vérifie
+  le nombre de colis du camion et le poids de chaque colis (annexe du cahier des charges, § 2.2).
+  Un seul formulaire (POST, puis redirection) : chaque bouton d'envoi porte name="action"
+  (actualiser, emballer-<id>, retirer-<id>, retirer-colis-<id>, valider).
+  Avec JavaScript (js/feature/preparation.js), les envois se font sans recharger la page : la réponse
+  remplace le formulaire et la zone de message, et cocher une commande met à jour les colis aussitôt.
+  Sans JavaScript, le formulaire est envoyé normalement (bouton « Mettre à jour les colis »).
+  Message flash ${message} / ${typeMessage} (ex. validation refusée).
+  Composants propres à la page, dans ce dossier :
+    commandesPretes.html    → carte « Commandes prêtes à livrer »
+    ligneCommandePrete.html → une ligne de cette carte (case à cocher, ancienneté en stock)
+    colisCamion.html        → carte « Colis du camion » (colis, pièces à emballer, validation)
+    capaciteCamion.html     → compteur « n / 8 colis » en cases
+    colisPreparation.html   → un colis (pièces, poids et jauge sur 50 kg)
+    pieceAEmballer.html     → une pièce à mettre dans un colis
+  Composants communs : titre, badge, noteInfo (bandeau), carte, checkbox, reference, jauge, select, bouton.
+-->
+<section th:fragment="contenu" class="contenu-feature preparation">
+    <link rel="stylesheet" th:href="@{/css/feature/commandes.css}">
+
+    <div class="commande__entete">
+        <div th:replace="~{component/utils/titre/titre :: titre(texte='Préparer la livraison')}"></div>
+        <span th:replace="~{component/utils/badge/badge :: badge(libelle=${preparation.dateLivraison})}"></span>
+    </div>
+
+    <p th:replace="~{component/utils/noteInfo/noteInfo :: noteInfo(texteNote='À valider au plus tard mercredi en fin d’après-midi. Les commandes retenues passent « en cours de livraison » ; le livreur pourra ensuite calculer sa boucle.', varianteNote='bandeau')}"></p>
+
+    <div class="preparation__message" data-zone-message>
+        <th:block th:if="${message != null}">
+            <div th:replace="~{component/utils/bandeauInterruption/bandeauInterruption :: bandeauInterruption(type=${typeMessage}, message=${message})}"></div>
+        </th:block>
+    </div>
+
+    <form class="preparation__corps" method="post" th:action="@{/atelier/commandes/preparation}" data-envoi-auto>
+        <section th:replace="~{feature/commandes/commandesPretes :: commandesPretes(${preparation})}"></section>
+        <section th:replace="~{feature/commandes/colisCamion :: colisCamion(${preparation})}"></section>
+    </form>
+    <script th:src="@{/js/feature/preparation.js}" defer></script>
+</section>
+</body>
+</html>

@@ -9,13 +9,20 @@
     sousTitre    : phrase sous le titre (facultative), ex. le rôle de la page (maquette A10)
     boutonLibelle, boutonUrl : bouton à droite (lien) ; absent = pas de bouton
     boutonIcone  : icône du bouton (ex. 'plus')
+    boutonSecondaireLibelle, boutonSecondaireUrl : second bouton (contour), à gauche du premier
+                   (ex. « Préparer la livraison » à côté de « Nouvelle commande »)
   Usage : <div th:replace="~{component/utils/entetePage/entetePage :: entetePage(titre='Clients', boutonLibelle='Nouveau client', boutonUrl='/atelier/clients/nouveau', boutonIcone='plus')}"></div>
 -->
 <div th:fragment="entetePage" class="entete-page">
     <div th:replace="~{component/utils/titre/titre :: titre(texte=${titre}, sousTitre=${sousTitre})}"></div>
-    <th:block th:if="${boutonLibelle != null}">
-        <a th:replace="~{component/utils/button/bouton :: bouton(libelle=${boutonLibelle}, url=${boutonUrl}, icone=${boutonIcone})}"></a>
-    </th:block>
+    <div th:if="${boutonLibelle != null or boutonSecondaireLibelle != null}" class="entete-page__actions">
+        <th:block th:if="${boutonSecondaireLibelle != null}">
+            <a th:replace="~{component/utils/button/bouton :: bouton(libelle=${boutonSecondaireLibelle}, url=${boutonSecondaireUrl}, variante='contour', icone=null)}"></a>
+        </th:block>
+        <th:block th:if="${boutonLibelle != null}">
+            <a th:replace="~{component/utils/button/bouton :: bouton(libelle=${boutonLibelle}, url=${boutonUrl}, icone=${boutonIcone}, variante=null)}"></a>
+        </th:block>
+    </div>
 </div>
 </body>
 </html>

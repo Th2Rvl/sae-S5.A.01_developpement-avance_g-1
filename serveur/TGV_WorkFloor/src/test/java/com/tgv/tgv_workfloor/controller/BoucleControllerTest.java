@@ -15,17 +15,20 @@ import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 
 import com.tgv.tgv_workfloor.controller.vue.BoucleController;
 import com.tgv.tgv_workfloor.dto.BouclesVue;
 import com.tgv.tgv_workfloor.exception.BoucleIntrouvableException;
+import com.tgv.tgv_workfloor.config.JwtConfig;
 import com.tgv.tgv_workfloor.security.SecurityConfig;
 import com.tgv.tgv_workfloor.service.BoucleService;
 import com.tgv.tgv_workfloor.service.UtilisateurDetailsService;
 
 @WebMvcTest(BoucleController.class)
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, JwtConfig.class})
+@ActiveProfiles("test")   // tgv.jwt.secret pour JwtConfig (décodeur exigé par la chaîne /api/**)
 @WithMockUser
 class BoucleControllerTest {
 
