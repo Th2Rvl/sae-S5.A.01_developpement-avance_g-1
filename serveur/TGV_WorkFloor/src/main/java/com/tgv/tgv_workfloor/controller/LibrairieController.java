@@ -1,6 +1,7 @@
 package com.tgv.tgv_workfloor.controller;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -9,7 +10,10 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import com.tgv.tgv_workfloor.dto.ClientFormulaire;
+import com.tgv.tgv_workfloor.dto.ListeCatalogueVue;
+import com.tgv.tgv_workfloor.dto.Onglet;
 import com.tgv.tgv_workfloor.dto.PieceFormulaire;
+import com.tgv.tgv_workfloor.service.BoucleService;
 import com.tgv.tgv_workfloor.service.CatalogueService;
 import com.tgv.tgv_workfloor.service.SuiviPieceService;
 
@@ -20,10 +24,13 @@ public class LibrairieController {
     private static final String FEATURE = "feature/librairie/librairie";
 
     private final CatalogueService catalogueService;
+    private final BoucleService boucleService;
     private final SuiviPieceService suiviPieceService;
 
-    public LibrairieController(CatalogueService catalogueService, SuiviPieceService suiviPieceService) {
+    public LibrairieController(CatalogueService catalogueService, BoucleService boucleService,
+                               SuiviPieceService suiviPieceService) {
         this.catalogueService = catalogueService;
+        this.boucleService = boucleService;
         this.suiviPieceService = suiviPieceService;
     }
 

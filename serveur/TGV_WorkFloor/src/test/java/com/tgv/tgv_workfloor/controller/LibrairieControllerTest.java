@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.tgv.tgv_workfloor.config.JwtConfig;
 import com.tgv.tgv_workfloor.security.SecurityConfig;
+import com.tgv.tgv_workfloor.service.BoucleService;
 import com.tgv.tgv_workfloor.service.CatalogueService;
 import com.tgv.tgv_workfloor.service.CommandeService;
 import com.tgv.tgv_workfloor.service.SuiviPieceService;

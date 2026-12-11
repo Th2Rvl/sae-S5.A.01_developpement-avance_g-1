@@ -51,7 +51,7 @@
     white-space: nowrap;
 }
 
-/* Cellules : texte principal de la ligne (nom, désignation) et texte discret (adresse, matière) */
+/* Cellules : texte principal de la ligne (nom, désignation) et texte discret (adresse, référence) */
 .tableau__principal {
     font-weight: 500;
 }

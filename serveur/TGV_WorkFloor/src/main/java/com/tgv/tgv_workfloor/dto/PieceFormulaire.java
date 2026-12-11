@@ -13,7 +13,6 @@ import jakarta.validation.constraints.Size;
  * Données du formulaire « Nouvelle pièce » / « Modifier la pièce » (feature/catalogue/formulaire.html).
  * Champs alignés sur la table PIECE_CATALOGUE (migration V1) : reference (unique), designation,
  * poids (DECIMAL(10,2), &gt; 0, 50 kg maximum : paramètre POIDS_MAX_PIECE).
- * La matière (maquette A10) n'existe pas encore en base : facultative en attendant sa migration.
  */
 public class PieceFormulaire {
 
@@ -30,9 +29,6 @@ public class PieceFormulaire {
     @NotBlank(message = "La désignation est obligatoire.")
     @Size(max = 150, message = "150 caractères maximum.")
     private String designation;
-
-    @Size(max = 100, message = "100 caractères maximum.")
-    private String matiere;
 
     @NotNull(message = "Le poids est obligatoire.")
     @DecimalMin(value = "0", inclusive = false, message = "Le poids doit être supérieur à 0 kg.")
@@ -63,14 +59,6 @@ public class PieceFormulaire {
 
     public void setDesignation(String designation) {
         this.designation = designation;
-    }
-
-    public String getMatiere() {
-        return matiere;
-    }
-
-    public void setMatiere(String matiere) {
-        this.matiere = matiere;
     }
 
     public BigDecimal getPoids() {
