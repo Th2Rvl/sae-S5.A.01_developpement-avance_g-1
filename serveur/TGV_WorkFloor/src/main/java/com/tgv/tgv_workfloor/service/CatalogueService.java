@@ -3,24 +3,37 @@ package com.tgv.tgv_workfloor.service;
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
 import java.util.function.Predicate;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.util.UriComponentsBuilder;
 
 import com.tgv.tgv_workfloor.dto.ListeCatalogueVue;
 import com.tgv.tgv_workfloor.dto.Onglet;
 import com.tgv.tgv_workfloor.dto.PieceFormulaire;
 import com.tgv.tgv_workfloor.exception.PieceIntrouvableException;
+import com.tgv.tgv_workfloor.exception.PieceNonSupprimableException;
+import com.tgv.tgv_workfloor.exception.PieceVerrouilleeException;
+import com.tgv.tgv_workfloor.exception.ReferenceDejaUtiliseeException;
+import com.tgv.tgv_workfloor.model.Commande;
+import com.tgv.tgv_workfloor.model.PieceCatalogue;
+import com.tgv.tgv_workfloor.model.enums.EtatCommande;
+import com.tgv.tgv_workfloor.repository.PieceCatalogueRepository;
+import com.tgv.tgv_workfloor.repository.PieceEnCommande;
 
 /**
- * Données des pages Catalogue des pièces.
- * TODO : remplacer ces données par l'entité PieceCatalogue et son repository (table PIECE_CATALOGUE) ;
- * « sur commande en cours » = la pièce figure sur une ligne d'une commande non encore livrée.
+ * Pages Catalogue des pièces : liste (recherche, onglets, pagination), création, modification et retrait,
+ * lues et enregistrées dans la table PIECE_CATALOGUE.
+ * « Sur commande en cours » = la pièce figure sur un exemplaire d'une commande non livrée (table EXEMPLAIRE).
  */
 @Service
+@Transactional(readOnly = true)
 public class CatalogueService {
 
     /** Pièces par page : la liste tient à l'écran sans défilement (comme la liste des clients). */
@@ -32,17 +45,11 @@ public class CatalogueService {
 
     private static final String URL_LISTE = "/atelier/catalogue";
 
-    /** Pièces de la maquette A10, triées par référence. */
-    private static final List<PieceExemple> PIECES = List.of(
-            new PieceExemple(101, "CAT-101", "Platine de fixation", "Acier S235", new BigDecimal("18"), "CMD-0191", 191),
-            new PieceExemple(102, "CAT-102", "Platine acier 600 × 400", "Acier S235", new BigDecimal("28"), null, null),
-            new PieceExemple(103, "CAT-103", "Lot de visserie M16", "Acier zingué", new BigDecimal("6"), null, null),
-            new PieceExemple(104, "CAT-104", "Garde-corps 2,5 m", "Acier galvanisé", new BigDecimal("42"), "CMD-0191", 191),
-            new PieceExemple(105, "CAT-105", "Équerre renforcée 200 mm", "Acier S355", new BigDecimal("4.5"), null, null),
-            new PieceExemple(106, "CAT-106", "Couvercle de cuve Ø 800", "Inox 304L", new BigDecimal("35"), "CMD-0192", 192),
-            new PieceExemple(107, "CAT-107", "Timon de remorque", "Acier S355", new BigDecimal("48"), "CMD-0193", 193),
-            new PieceExemple(108, "CAT-108", "Support de palier", "Fonte GS", new BigDecimal("22"), null, null),
-            new PieceExemple(109, "CAT-109", "Grille de protection 1 × 2 m", "Acier galvanisé", new BigDecimal("31"), null, null));
+    private final PieceCatalogueRepository pieceRepository;
+
+    public CatalogueService(PieceCatalogueRepository pieceRepository) {
+        this.pieceRepository = pieceRepository;
+    }
 
     /**
      * Liste paginée du catalogue, filtrée par référence ou désignation (recherche) et par onglet (filtre).
@@ -52,27 +59,30 @@ public class CatalogueService {
     public ListeCatalogueVue lister(String recherche, String filtre, int page) {
         String texte = recherche == null ? "" : recherche.trim();
         String texteMinuscule = texte.toLowerCase(Locale.FRENCH);
-        List<PieceExemple> trouvees = PIECES.stream()
+        List<PieceCatalogue> trouvees = pieceRepository.findByActifTrueOrderByReferenceAsc().stream()
                 .filter(p -> texte.isEmpty()
-                        || p.reference().toLowerCase(Locale.FRENCH).contains(texteMinuscule)
-                        || p.designation().toLowerCase(Locale.FRENCH).contains(texteMinuscule))
+                        || p.getReference().toLowerCase(Locale.FRENCH).contains(texteMinuscule)
+                        || p.getDesignation().toLowerCase(Locale.FRENCH).contains(texteMinuscule))
                 .toList();
+        Map<Integer, Integer> commandes = commandesNonLivrees(trouvees);
 
         String filtreActif = switch (filtre == null ? "" : filtre) {
             case FILTRE_MODIFIABLES -> FILTRE_MODIFIABLES;
             case FILTRE_COMMANDE -> FILTRE_COMMANDE;
             default -> FILTRE_TOUTES;
         };
-        Predicate<PieceExemple> condition = switch (filtreActif) {
-            case FILTRE_MODIFIABLES -> p -> p.commande() == null;
-            case FILTRE_COMMANDE -> p -> p.commande() != null;
+        Predicate<PieceCatalogue> condition = switch (filtreActif) {
+            case FILTRE_MODIFIABLES -> p -> !commandes.containsKey(p.getId());
+            case FILTRE_COMMANDE -> p -> commandes.containsKey(p.getId());
             default -> p -> true;
         };
-        List<PieceExemple> resultat = trouvees.stream().filter(condition).toList();
-        long nbSurCommande = trouvees.stream().filter(p -> p.commande() != null).count();
+        List<PieceCatalogue> resultat = trouvees.stream().filter(condition).toList();
+        long nbSurCommande = trouvees.stream().filter(p -> commandes.containsKey(p.getId())).count();
 
-        PageDeListe<PieceExemple> decoupage = PageDeListe.decouper(resultat, page, TAILLE_PAGE);
-        List<ListeCatalogueVue.Ligne> lignes = decoupage.elements().stream().map(CatalogueService::ligne).toList();
+        PageDeListe<PieceCatalogue> decoupage = PageDeListe.decouper(resultat, page, TAILLE_PAGE);
+        List<ListeCatalogueVue.Ligne> lignes = decoupage.elements().stream()
+                .map(p -> ligne(p, commandes.get(p.getId())))
+                .toList();
 
         String rechercheGardee = texte.isEmpty() ? null : texte;
         List<Onglet> onglets = List.of(
@@ -87,7 +97,7 @@ public class CatalogueService {
     /** Onglet de filtre : il garde la recherche en cours et mène à la première page de la liste filtrée. */
     private static Onglet onglet(String libelle, long nombre, String recherche, String filtre, String filtreActif) {
         String url = UriComponentsBuilder.fromPath(URL_LISTE)
-                .queryParamIfPresent("q", java.util.Optional.ofNullable(recherche))
+                .queryParamIfPresent("q", Optional.ofNullable(recherche))
                 .queryParam("filtre", filtre)
                 .encode()
                 .toUriString();
@@ -96,19 +106,66 @@ public class CatalogueService {
 
     /** Ligne de la pièce, ou PieceIntrouvableException (404). */
     public ListeCatalogueVue.Ligne trouver(Integer id) {
-        return ligne(exemple(id));
+        PieceCatalogue piece = piece(id);
+        return ligne(piece, commandesNonLivrees(List.of(piece)).get(id));
     }
 
     /** Formulaire pré-rempli avec les informations de la pièce. */
     public PieceFormulaire formulaire(Integer id) {
-        PieceExemple p = exemple(id);
+        PieceCatalogue p = piece(id);
         PieceFormulaire formulaire = new PieceFormulaire();
-        formulaire.setId(p.id());
-        formulaire.setReference(p.reference());
-        formulaire.setDesignation(p.designation());
-        formulaire.setMatiere(p.matiere());
-        formulaire.setPoids(p.poids());
+        formulaire.setId(p.getId());
+        formulaire.setReference(p.getReference());
+        formulaire.setDesignation(p.getDesignation());
+        formulaire.setPoids(p.getPoids());
         return formulaire;
+    }
+
+    /**
+     * Crée la pièce (id null) ou met à jour la pièce existante, à partir d'un formulaire déjà validé.
+     * La référence est unique (les pièces retirées du catalogue la réservent aussi, pour l'historique).
+     * @return la désignation enregistrée
+     * @throws ReferenceDejaUtiliseeException si une autre pièce porte déjà la référence
+     * @throws PieceVerrouilleeException si la pièce figure sur une commande non livrée
+     * @throws PieceIntrouvableException si la pièce à modifier n'existe pas ou est retirée
+     */
+    @Transactional
+    public String enregistrer(PieceFormulaire formulaire) {
+        String reference = nettoyer(formulaire.getReference());
+        String designation = nettoyer(formulaire.getDesignation());
+
+        PieceCatalogue existante = formulaire.getId() == null ? null : piece(formulaire.getId());
+        if (existante != null) {
+            Integer idCommande = commandesNonLivrees(List.of(existante)).get(existante.getId());
+            if (idCommande != null) {
+                throw new PieceVerrouilleeException(messageVerrouillee(ligne(existante, idCommande)));
+            }
+        }
+        verifierReferenceDisponible(reference, formulaire.getId());
+
+        if (existante == null) {
+            pieceRepository.save(new PieceCatalogue(reference, designation, formulaire.getPoids()));
+        } else {
+            existante.modifier(reference, designation, formulaire.getPoids());
+        }
+        return designation;
+    }
+
+    /**
+     * Retire la pièce du catalogue (colonne actif = false) : les commandes passées gardent leur historique.
+     * @return la désignation de la pièce retirée
+     * @throws PieceIntrouvableException si la pièce n'existe pas ou est déjà retirée
+     * @throws PieceNonSupprimableException si la pièce figure sur une commande non livrée
+     */
+    @Transactional
+    public String supprimer(Integer id) {
+        PieceCatalogue piece = piece(id);
+        Integer idCommande = commandesNonLivrees(List.of(piece)).get(id);
+        if (idCommande != null) {
+            throw new PieceNonSupprimableException(messageVerrouillee(ligne(piece, idCommande)));
+        }
+        piece.desactiver();
+        return piece.getDesignation();
     }
 
     /** Message affiché quand une pièce figure sur une commande non livrée (ni modification ni suppression). */
@@ -123,18 +180,47 @@ public class CatalogueService {
         return format.format(poids) + " kg";
     }
 
-    private static ListeCatalogueVue.Ligne ligne(PieceExemple p) {
-        return new ListeCatalogueVue.Ligne(p.id(), p.reference(), p.designation(), p.matiere(), poidsAffiche(p.poids()),
-                p.commande(), p.commandeId());
-    }
-
-    private PieceExemple exemple(Integer id) {
-        return PIECES.stream().filter(p -> p.id().equals(id)).findFirst()
+    private PieceCatalogue piece(Integer id) {
+        return pieceRepository.findById(id)
+                .filter(PieceCatalogue::isActif)
                 .orElseThrow(() -> new PieceIntrouvableException(id));
     }
 
-    /** Pièce de démonstration (données de la maquette) ; commande : commande non livrée qui la contient, ou null. */
-    private record PieceExemple(Integer id, String reference, String designation, String matiere, BigDecimal poids,
-                                String commande, Integer commandeId) {
+    /**
+     * Première commande non livrée de chaque pièce (la plus ancienne, les commandes étant triées par id).
+     * Une pièce absente de la map n'est sur aucune commande en cours.
+     */
+    private Map<Integer, Integer> commandesNonLivrees(List<PieceCatalogue> pieces) {
+        if (pieces.isEmpty()) {
+            return Map.of();
+        }
+        Map<Integer, Integer> parPiece = new HashMap<>();
+        for (PieceEnCommande pieceEnCommande : pieceRepository.trouverCommandesNonLivrees(
+                pieces.stream().map(PieceCatalogue::getId).toList(), EtatCommande.LIVREE)) {
+            parPiece.putIfAbsent(pieceEnCommande.idPiece(), pieceEnCommande.idCommande());
+        }
+        return parPiece;
+    }
+
+    private void verifierReferenceDisponible(String reference, Integer id) {
+        boolean dejaUtilisee = id == null
+                ? pieceRepository.existsByReferenceIgnoreCase(reference)
+                : pieceRepository.existsByReferenceIgnoreCaseAndIdNot(reference, id);
+        if (dejaUtilisee) {
+            throw new ReferenceDejaUtiliseeException(
+                    "La référence " + reference + " est déjà utilisée par une autre pièce.");
+        }
+    }
+
+    private static ListeCatalogueVue.Ligne ligne(PieceCatalogue p, Integer idCommande) {
+        return new ListeCatalogueVue.Ligne(p.getId(), p.getReference(), p.getDesignation(),
+                poidsAffiche(p.getPoids()),
+                idCommande == null ? null : Commande.reference(idCommande),
+                idCommande);
+    }
+
+    /** Espaces en trop retirés : «  Platine   de fixation » → « Platine de fixation ». */
+    private static String nettoyer(String texte) {
+        return texte.trim().replaceAll("\\s+", " ");
     }
 }

@@ -7,7 +7,6 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.tgv.tgv_workfloor.security.SecurityConfig;
 import com.tgv.tgv_workfloor.service.BoucleService;
-import com.tgv.tgv_workfloor.service.CatalogueService;
 import com.tgv.tgv_workfloor.service.CommandeService;
 import com.tgv.tgv_workfloor.service.SuiviPieceService;
 import com.tgv.tgv_workfloor.service.UtilisateurDetailsService;
@@ -24,8 +23,7 @@ import org.springframework.test.web.servlet.MockMvc;
  * features présentées. Une erreur dans un composant ou une story fait échouer ce test.
  */
 @WebMvcTest(LibrairieController.class)
-@Import({SecurityConfig.class, CatalogueService.class, BoucleService.class, SuiviPieceService.class,
-        CommandeService.class})
+@Import({SecurityConfig.class, BoucleService.class, SuiviPieceService.class, CommandeService.class})
 @WithMockUser
 class LibrairieControllerTest {
 
